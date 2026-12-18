@@ -1,0 +1,480 @@
+================================================================================
+PATIENTS MODULE — BACKEND KO JO CHAHIYE (missing endpoints) + jo UI mein hai
+Generated: 2026-11-26   |   Swagger reference: SanoNodeApis v1
+================================================================================
+
+0. EK LINE MEIN
+--------------------------------------------------------------------------------
+Frontend **poora API par lag chuka hai** — koi button "sirf toast" nahi karta
+(jahan API nahi hai, wahan button imandaari se bolta hai "API mein maujood nahi").
+Neeche list un cheezon ki hai jo FRONTEND ko chahiye magar server par nahi hain.
+
+**Sab se pehle ye 3 cheezein theek karein (inke baghair writes fail hongi):**
+
+  (A) `version` har read response mein wapas bhejein
+      Writes `expectedVersion` bhejti hain (swagger ke mutabiq). List/detail
+      responses mein `version` na ho to frontend khali string bhejta hai →
+      server 428 ya 409 dega.
+
+  (B) List responses ka ek hi envelope
+      Frontend ye shapes samajhta hai (jo pehla mile):
+        [ ... ]  |  { items: [...] }  |  { rows: [...] }  |  { data: [...] }
+      Recommend: { "items": [...], "total": 0, "page": 1, "pageSize": 50 }
+
+  (C) GET endpoints par query params allow karein (optional)
+      Is module ka `request()` function jaan boojh kar path mein `?` **reject**
+      karta hai (security rule). Is liye frontend ab query ke baghair call karta
+      hai aur paging/filter client par karta hai. Agar server-side paging chahiye
+      to `request()` mein `params` option add karna hoga (frontend ka chhota kaam)
+      — batayein to kar denge.
+
+--------------------------------------------------------------------------------
+1. MERGE  (UI: Merge Tool card / modal — pehle jhoota success tha)
+--------------------------------------------------------------------------------
+Chahiye:
+  POST /api/Patient/MergePatients
+  body:
+    {
+      "primaryPatientId": 123,
+      "secondaryPatientId": 456,
+      "expectedVersionPrimary": "3",
+      "expectedVersionSecondary": "7",
+      "fieldPreference": { "patientEmail": "primary", "patientPhoneNumber": "secondary" },
+      "idempotencyKey": "uuid"
+    }
+  response: 200 { "mergedPatientId": 123, "movedSections": ["notes","documents"], "auditId": 991 }
+  Abhi UI: modal khul jata hai, duplicate check chalta hai, merge par saaf message.
+
+--------------------------------------------------------------------------------
+2. HARD DELETE  (UI: row ka delete icon)   ✔ ab API-backed (soft delete)
+--------------------------------------------------------------------------------
+UI ab ye karta hai:  POST /Patient/UpdatePatientRegistration
+  body { patientId, expectedVersion, idempotencyKey, changes: { inActive: true } }
+(pehle UI `/Patient/DeletePatientById` call karta tha — wo swagger mein **nahi** hai;
+ ab wo path hata diya gaya hai, is liye 404/500 nahi aayega.)
+Agar HIPAA erasure chahiye to:
+  DELETE /api/Patient/{patientId}
+  body { "expectedVersion": "3", "idempotencyKey": "uuid", "reason": "patient request" }
+  response 200 { deleted: true, auditId }
+
+--------------------------------------------------------------------------------
+3. MRN GENERATE  (abhi MRN addPatient ke response se aata hai)
+--------------------------------------------------------------------------------
+  GET /api/Patient/generateMrn  ->  { "mrn": "MRN-2026-100123" }
+  (agar alag endpoint chahiye; warna kuch nahi chahiye)
+
+--------------------------------------------------------------------------------
+4. PATIENT PHOTO READ
+--------------------------------------------------------------------------------
+Abhi: upload  POST /Patient/UploadPatientImage  (base64 JSON — chal raha hai)
+      read    GET  /Patient/Files/{fileId}
+Chahiye: getPatientById ke response mein `photoFileId` ya `photoUrl` ho.
+Agar nahi hai to UI har photo read par extra request karta rehega.
+
+--------------------------------------------------------------------------------
+5. APPOINTMENT RESCHEDULE (single call)
+--------------------------------------------------------------------------------
+Abhi UI 2 calls karta hai: cancel + naya booking (kyunki reschedule endpoint nahi).
+  Chahiye: POST /api/Patient/{patientId}/appointments/{appointmentId}/reschedule
+    body { "expectedVersion": "4", "idempotencyKey": "uuid",
+           "date": "2026-12-20", "startTime": "09:30", "endTime": "10:00", "reason": "patient request" }
+    response 200 { "appointmentId": 501, "status": "upcoming", "version": "5" }
+
+--------------------------------------------------------------------------------
+6. WAITLIST + RECURRING (frontend already call karta hai — confirm karein)
+--------------------------------------------------------------------------------
+  POST /api/Scheduler/waitlist        body { patientId, providerId, priority, preferredWindow, note, idempotencyKey }
+  POST /api/Scheduler/recurring-appointments  body { patientId, providerId, appointmentTypeId, startDate, startTime, endTime, frequency, sessions, visitType, reason, idempotencyKey }
+  GET  /api/Scheduler/appointment-types  -> { items: [ { id, name } ] }
+  (Swagger mein maujood hain — sirf response shape confirm karein.)
+
+--------------------------------------------------------------------------------
+7. CLINICAL JO UI DIKHATA HAI MAGAR API NAHI
+--------------------------------------------------------------------------------
+7.1 LABS — structured results + acknowledge
+    Abhi: labs = documents jinki category "lab" hai (GET /Patient/{id}/documents).
+    Chahiye:
+      GET  /api/Patient/{patientId}/labs          -> [{ id, testName, result, unit, collectedAt, refRange, abnormal, acknowledged }]
+      POST /api/Patient/{patientId}/labs/{labId}/acknowledge   body { expectedVersion, idempotencyKey, note }
+    UI: "Acknowledge" button iske baghair info message dikhata hai.
+
+7.2 BILLING / LEDGER
+    Abhi: GET /Claims/getPatientClaims (claim level). Ledger (charge/paid/balance
+    per line item) swagger mein nahi.
+    Chahiye: GET /api/Billing/patientLedger?patientId=  -> [{ id, date, description, charge, paid, balance }]
+
+7.3 TIMELINE
+    GET /Patient/{id}/timeline chal raha hai — sirf shape confirm karein:
+    [{ id, type, date|occurredAt, text|description }]
+    (abhi code `summary` nahi padhta; `text`/`description` chahiye)
+
+7.4 CONSENTS
+    GET + PUT /Patient/{id}/consents chal raha hai. Body: { idempotencyKey, expectedVersion, changes: { hipaa, roi, telehealth } }
+
+--------------------------------------------------------------------------------
+8. MEDICATIONS — jo UI mein hai magar API nahi
+--------------------------------------------------------------------------------
+8.1 PDMP CHECK
+    POST /api/Patient/{patientId}/pdmp-check  -> { checkedAt, source, findings: [] }
+8.2 PBM HISTORY IMPORT
+    POST /api/Patient/{patientId}/medications/import-pbm  body { source, idempotencyKey } -> { imported: 4 }
+8.3 ePA (prior authorization) SUBMIT
+    POST /api/Patient/{patientId}/medications/{medId}/epa  body { expectedVersion, idempotencyKey } -> { status: "submitted" }
+8.4 EPCS (controlled substance 2FA sign)
+    POST /api/Patient/{patientId}/medications/{medId}/epcs-sign  body { otpToken, idempotencyKey }
+8.5 PHARMACY DIRECTORY (NCPDP)
+    GET /api/Pharmacy/search?q=  -> [{ ncpdpId, name, address, erx, epcs }]
+    PUT /api/Patient/{patientId}/preferred-pharmacy  body { ncpdpId }
+  UI: ye 5 buttons maujood hain (design same) — click par saaf info: "API mein nahi".
+  Jab endpoints ban jayein, frontend mein 1-1 line lag jayegi.
+
+--------------------------------------------------------------------------------
+9. MESSAGES
+--------------------------------------------------------------------------------
+9.1 AI DRAFT — POST /api/Messages/AiDraft  body { patientId, category, context } -> { draft }
+9.2 SMS/EMAIL NOTIFICATION — abhi UI checkbox bhejta hai (`notifySmsEmail`)
+    server ise ignore karta hai to confirm karein; warna:
+    POST /api/Messages/Notify  body { patientId, channel, templateId, noPhi: true }
+
+--------------------------------------------------------------------------------
+10. APPOINTMENTS
+--------------------------------------------------------------------------------
+10.1 REMINDER STATUS — UI "Reminder: sent/—" dikhata hai. Response mein
+     `reminderStatus` bhejein, ya: GET /api/Scheduler/appointments/{id}/reminders
+10.2 BULK APPOINTMENT (Actions menu) — koi endpoint nahi
+     POST /api/Scheduler/bulk-appointments  body { patientIds: [], providerId, date, visitType, idempotencyKey }
+
+--------------------------------------------------------------------------------
+11. NOTES — SAVE / DRAFT   ✔ ab laga hua hai (confirm chahiye)
+--------------------------------------------------------------------------------
+  read      POST /FormBuilder/GetPatientClinicalNotes
+  save #1   POST /FormBuilder/SaveDraft         body: SaveFormRequest
+            { formId, versionId, expectedRowVersion, idempotencyKey, form: { noteType, patientId, answers, formDate } }
+  save #2   POST /FormBuilder/UpdateClinicalNote body: UpdateClinicalNoteRequest
+            { responseId, expectedRevision, answers, formDate, signature, changeReason, idempotencyKey }
+  actions   POST /Patient/{id}/notes/{noteId}/{sign|cosign|pin|addendum}
+  revisions GET  /FormBuilder/GetClinicalNoteRevisions   ← NOTE: query string chahiye
+            (?responseId=...). request() path mein '?' reject karta hai, is liye abhi
+            query ke baghair call hoti hai — ya `params` support dein ya path param.
+
+  UI behaviour: editor 900ms debounce ke baad khud save karta hai (naya note → SaveDraft,
+  mojood note → UpdateClinicalNote). Badge: "Unsaved changes…" → "Saving…" → "Auto-Saved".
+  Confirm karein: SaveFormRequest.form ka andar ka shape (answers keys) kya hai?
+
+--------------------------------------------------------------------------------
+12. DOCUMENTS
+--------------------------------------------------------------------------------
+✔ GET/POST/DELETE/esign/share/annotations/download — sab lag chuke hain.
+Chahiye sirf confirm:
+  · POST /Patient/{id}/documents = multipart field ka naam `file` hai?
+  · DELETE body allowed hai? (frontend { expectedVersion, idempotencyKey } bhejta hai)
+  · share response mein `shareUrl` (ya `url`) ho — UI wohi dikhata hai.
+
+--------------------------------------------------------------------------------
+13. TAGS (bulk)
+--------------------------------------------------------------------------------
+Abhi BulkUpdate ke `changes` mein sirf { status, flags } hain.
+Chahiye (agar tag feature chahiye): changes.tags: string[]  ya
+  POST /api/Patient/bulk-tags   body { patientIds: [], tags: [], mode: "add"|"remove", idempotencyKey }
+
+--------------------------------------------------------------------------------
+14. FHIR / C-CDA
+--------------------------------------------------------------------------------
+  GET  /api/Patient/{patientId}/fhir?version=r4      -> Bundle
+  POST /api/Patient/fhir-import                      (multipart)
+  GET  /api/Patient/{patientId}/ccda                 -> XML
+  (Actions menu ke buttons abhi saaf info dikhate hain.)
+
+--------------------------------------------------------------------------------
+15. VERIFICATION (frontend par kya test hua — aap reproduce kar sakte hain)
+--------------------------------------------------------------------------------
+Notes      POST /FormBuilder/GetPatientClinicalNotes, POST /Patient/{id}/notes/{n}/sign   → 200
+Documents  GET/POST /Patient/{id}/documents, POST .../esign|annotations|share, DELETE   → 200
+Appts      GET/POST /Patient/{id}/appointments, .../copay|no-show, GET /Scheduler/appointment-types → 200
+Messages   GET/POST /Patient/{id}/messages                                              → 200
+Meds       GET/POST /Patient/{id}/medications, .../discontinue, GET/POST /allergies      → 200
+Clinical   GET /problems|/vitals|/immunizations|/consents|/timeline, POST problems|vitals|immunizations, PUT consents, GET /Claims/getPatientClaims → 200
+List       POST /Patient/SearchPatients, GET /Providers, POST /Insurance/GetInsuranceList → 200
+Har call par page error 0, snackbar max 1-3 (flood control).
+
+================================================================================
+END — sawal ho to pooch lein, main frontend side par foran adjust kar dunga.
+================================================================================
+
+================================================================================
+16. FINAL COVERAGE (2026-11-26, swagger 221 paths / 238 operations ke mukable)
+================================================================================
+API layer: 64 tarah ke calls → 63 swagger endpoints se exactly match (method + path).
+1 "non-swagger" entry sirf helper hai (notes ke 4 actions: sign/cosign/pin/addendum —
+wo chaar alag-alag swagger paths hain, script unhein ek family samajhta hai).
+
+UI ke wo buttons jo API nahi bulate (JAAN BOOJH KAR — click par saaf message,
+jhoota success nahi). Ye sab backend tasks hain (upar sections):
+  1  Merge (Merge Tool → Open → Confirm Merge)
+  3  Auto-generate MRN
+  5  Reschedule (abhi cancel + book = 2 calls)
+  7.1 Lab Acknowledge
+  8  PDMP Check · Import PBM History · ePA · EPCS · Pharmacy Directory
+  9  AI Draft Reply
+  10 Notification (bulk) · Bulk Appointment
+  13 Add tag (bulk)
+  14 FHIR Export/Import · C-CDA Export
+
+Browser-only (koi API nahi, aur zaroorat bhi nahi):
+  PDF · Generate Audit Report (window.print), tabs/filters/search ke local toggles,
+  CSV Export (client par rows se — server endpoint nahi).
+
+
+################################################################################
+17. BACKEND KO YE ENDPOINTS CHAHIYE — poora contract (naam + payload)
+    Frontend in sab par PEHLE SE laga hua hai (patientsApi.js → BACKEND CONTRACT block).
+    Endpoint ban jaye to sirf `LIVE = { <key>: true }` karna hai — UI ka code same rahega.
+################################################################################
+
+Har POST request ka common rule (baqi module ki tarah):
+  Headers: Content-Type: application/json
+           X-CSRF-TOKEN: <resolveCsrf() se>
+           Idempotency-Key: <client generate karta hai>
+  Response: 200 + JSON body; ghalti par 400/403/409/422/428/500 + { message }
+
+17.1  MERGE                                    LIVE.merge   (UI: Merge Tool → Confirm Merge)
+  function: patientsApi.mergePatients(payload)
+  POST /api/Patient/MergePatients
+  Request:
+  {
+    "sourcePatientId": 70,                 // jo merge ho kar khatam ho jaye
+    "targetPatientId": 68,                 // jo bacha rahega
+    "sourceVersion": "AAAAAA==",           // optimistic lock (428 par frontend reload karata hai)
+    "targetVersion": "AAAAAAA==",
+    "fieldChoices": {                      // per-field faisla: 'source' | 'target'
+      "demographics": "source",
+      "insurance":    "target",
+      "notes":        "source",
+      "medications":  "target",
+      "appointments": "target"
+    },
+    "idempotencyKey": "merge-1732456789-ab12cd"
+  }
+  Response 200:
+  { "mergedPatientId": 68, "movedRecords": { "notes": 4, "documents": 2, "appointments": 3 },
+    "deactivatedPatientId": 70, "auditId": "..." }
+  Notes: target ki values default rehti hain (fieldChoices na bhejein to). Source par
+  inActive=true set karein (hard delete nahi). Documents/notes ka ownership transfer zaroori.
+
+17.2  BULK NOTIFICATION                        LIVE.notify  (UI: Actions → Notification)
+  function: patientsApi.notifyPatients(payload)
+  POST /api/Patient/BulkNotify
+  Request:
+  {
+    "patientIds": [68, 70],
+    "channel": "portal",                   // 'portal' | 'email' | 'sms'
+    "subject": "Message from your care team",
+    "message": "",
+    "templateKey": "",                     // optional — server-side template
+    "idempotencyKey": "notify-1732456789-ab12cd"
+  }
+  Response 200: { "queued": 2, "failed": 0, "failures": [{ "patientId": 70, "reason": "..." }] }
+  Note: /api/Notifications (jo swagger mein hai) staff ki apni inbox hai — patients ko
+  bhejne ke liye ye endpoint alag chahiye.
+
+17.3  TAGS                                    LIVE.tags    (UI: Bulk → Add tag)
+  function: patientsApi.updatePatientTags(payload)
+  POST /api/Patient/UpdatePatientTags
+  Request:
+  {
+    "patientIds": [68, 70],
+    "addTags": ["high-risk"],
+    "removeTags": [],
+    "versions": { "68": "AAAAAA==", "70": "AAAAAAA==" },
+    "idempotencyKey": "tags-1732456789-ab12cd"
+  }
+  Response 200: { "updated": 2, "etags": { "68": "AAAAAAQ==", "70": "AAAAAAU==" } }
+  Note: abhi BulkUpdate ka `changes` object tags accept nahi karta — ya to ye endpoint dein,
+  ya UpdatePatientRegistration ke changes mein `tags: string[]` add kar dein.
+
+17.4  LAB ACKNOWLEDGE                          LIVE.labAck  (UI: Clinical → Labs → Acknowledge)
+  function: patientsApi.acknowledgeLabResult(payload)
+  POST /api/Patient/AcknowledgeLabResult
+  Request:
+  {
+    "patientId": 68,
+    "labResultId": "LR-2291",              // ya numeric id — jo GetLabs return kare
+    "acknowledged": true,
+    "note": "",
+    "idempotencyKey": "lab-ack-1732456789-ab12cd"
+  }
+  Response 200: { "labResultId": "LR-2291", "acknowledgedAt": "2026-11-26T09:12:00Z", "acknowledgedBy": "user-14" }
+
+17.5  PDMP CHECK                               LIVE.pdmp    (UI: Medications → PDMP Check)
+  function: patientsApi.checkPdmp(payload)
+  POST /api/Patient/PdmpCheck
+  Request:
+  { "patientId": 68, "state": "PA", "fromDate": "", "toDate": "", "purpose": "clinical" }
+  Response 200:
+  { "state": "PA", "checkedAt": "...", "reports": [ { "pharmacy": "...", "filledAt": "...",
+    "drug": "...", "quantity": 30, "prescriber": "..." } ] }
+  Note: state/credentials server side se aayein — frontend kabhi PDMP credential nahi bhejta.
+
+17.6  PBM HISTORY IMPORT                       LIVE.pbm     (UI: Medications → Import PBM History)
+  function: patientsApi.importPbmHistory(payload)
+  POST /api/Patient/ImportPbmHistory
+  Request:
+  { "patientId": 68, "pharmacyNcpdpId": "", "fromDate": "2025-11-26", "toDate": "2026-11-26",
+    "idempotencyKey": "pbm-1732456789-ab12cd" }
+  Response 200: { "imported": 12, "skipped": 3, "medicationsAdded": 5 }
+
+17.7  PRIOR AUTHORIZATION (ePA)                LIVE.epa     (UI: Medications → ePA)
+  function: patientsApi.submitEpa(payload)
+  POST /api/Patient/SubmitEpa
+  Request:
+  {
+    "patientId": 68,
+    "medicationId": "MED-901",
+    "payerId": "INS-3",
+    "diagnosisCodes": ["E11.9"],
+    "justification": "Tried metformin 3 months, HbA1c 9.1",
+    "idempotencyKey": "epa-1732456789-ab12cd"
+  }
+  Response 200: { "authorizationId": "PA-77812", "status": "Pending", "submittedAt": "..." }
+
+17.8  AI DRAFT REPLY                           LIVE.ai      (UI: Messages → AI Draft Reply)
+  function: patientsApi.aiDraftReply(payload)
+  POST /api/Patient/AiDraftReply
+  Request:
+  { "patientId": 68, "threadId": "T-55", "tone": "concise", "lastMessages": ["...", "..."] }
+  Response 200: { "draft": "Aap ke lab results ready hain ...", "model": "...", "tokens": 412 }
+  Note: PHI server par hi rahe; frontend sirf draft text leta hai. Audit trail zaroori.
+
+17.9  FHIR / C-CDA EXPORT                      LIVE.export  (UI: Actions → FHIR Export / C-CDA Export)
+  function: patientsApi.exportPatientRecords({ patientIds, format })
+  POST /api/Patient/ExportFhir       body { "patientIds": [68, 70] }
+  POST /api/Patient/ExportCcda       body { "patientIds": [68, 70] }
+  Response 200: FHIR Bundle JSON (application/fhir+json) ya C-CDA XML (application/xml).
+  (Alternative: 202 + { "jobId": "..." } + polling endpoint — frontend ko bata dein.)
+
+17.10 FHIR IMPORT                              (UI: Actions → FHIR Import)  — contract tayyar nahi
+  Chahiye: POST /api/Patient/ImportFhir  multipart/form-data ya { "bundle": {...} }
+  Response: { "created": 1, "updated": 0, "issues": [] }
+
+17.11 EPCS / PHARMACY DIRECTORY / CONTROLLED SUBSTANCE checks
+  UI mein buttons hain, magar inka flow regulatory hai (2FA, hard token). Endpoint milte hi
+  alag se plan karenge — abhi click par saaf message aata hai.
+
+================================================================================
+FRONTEND SIDE READY (aaj verify kiya, mocks par):
+  Merge · Notification · Tag · Lab ack · PDMP · PBM · ePA · AI draft · FHIR/C-CDA export
+  — sab buttons asli function call karte hain; endpoint na hone par saaf info toast,
+  jhoota "success" kahin nahi. Page errors: 0.
+
+################################################################################
+18. UPDATED POLICY (Round 14) — in sab par ASLI REQUEST jati hai
+################################################################################
+Pehle UI "X API mein maujood nahi hai" toast deta tha aur koi request nahi bhejta tha.
+Ab AISA NAHI HAI: har missing feature ka button dabate hi request jati hai, taake backend
+team Network tab se URL + payload + response copy kar le.
+
+  Request kahan se jati hai:
+    base  = VITE_API_URL (env) — code mein `/api` likha nahi
+    path  = `/Patient/MergePatients` etc. (contract §17)
+    hdrs  = Content-Type: application/json · X-CSRF-TOKEN (resolveCsrf) ·
+            aur body ke andar `idempotencyKey` (client UUID)
+
+  Abhi (endpoint na hone par) response:
+    404/405/501 → UI honest error dikhata hai ("The service is unavailable…" /
+    "Server is action ko allow nahi karta (405)"). Koi jhoota success nahi.
+    Endpoint ban jaye → wahi button kaam karna shuru kar dega, frontend change ZERO.
+
+  Neeche har feature ka Network-tab checklist (method + path + exact body):
+
+  1) Merge              POST  /Patient/MergePatients
+       {"sourcePatientId":70,"targetPatientId":68,"sourceVersion":"","targetVersion":"",
+        "fieldChoices":{},"idempotencyKey":"<uuid>"}
+  2) Bulk notify        POST  /Patient/BulkNotify
+       {"patientIds":[68,70],"channel":"portal","subject":"...","message":"",
+        "templateKey":"","idempotencyKey":"<uuid>"}
+  3) Tags               POST  /Patient/UpdatePatientTags
+       {"patientIds":[68,70],"addTags":["high-risk"],"removeTags":[],
+        "versions":{"68":"","70":""},"idempotencyKey":"<uuid>"}
+  4) Lab acknowledge    POST  /Patient/AcknowledgeLabResult
+       {"patientId":68,"labResultId":901,"acknowledged":true,"note":"","idempotencyKey":"<uuid>"}
+  5) PDMP               POST  /Patient/PdmpCheck
+       {"patientId":68,"state":"","fromDate":"","toDate":"","purpose":"clinical"}
+  6) PBM import         POST  /Patient/ImportPbmHistory
+       {"patientId":68,"pharmacyNcpdpId":"","fromDate":"","toDate":"","idempotencyKey":"<uuid>"}
+  7) ePA                POST  /Patient/SubmitEpa
+       {"patientId":68,"medicationId":61,"payerId":"","diagnosisCodes":[],"justification":"",
+        "idempotencyKey":"<uuid>"}
+  8) AI draft           POST  /Patient/AiDraftReply
+       {"patientId":68,"threadId":71,"tone":"concise","lastMessages":["..."]}
+  9) FHIR export        POST  /Patient/ExportFhir        {"patientIds":[68,70]}
+ 10) C-CDA export       POST  /Patient/ExportCcda        {"patientIds":[68,70]}
+ 11) FHIR import        POST  /Patient/ImportFhir        {"patientId":null,"bundle":{...},"idempotencyKey":"<uuid>"}
+ 12) Bulk appointment   POST  /Scheduler/BulkAppointments
+       {"patientIds":[68,70],"appointmentTypeId":"","startDate":"2026-11-26T15:13:22Z",
+        "durationMinutes":30,"providerId":"","notes":"","idempotencyKey":"<uuid>"}
+ 13) EPCS sign          POST  /Patient/SignControlledMedication
+       {"patientId":68,"medication":{"drugName":"...","dose":"...","route":"...",
+        "frequency":"...","indication":"...","controlled":true},"twoFactorCode":"",
+        "idempotencyKey":"<uuid>"}
+ 14) Generate MRN       POST  /Patient/GenerateMrn
+       {"practiceId":"","prefix":"","idempotencyKey":"<uuid>"}
+
+  !! EPCS ka `twoFactorCode` abhi khaali jata hai — real signing ke liye DEA compliant
+     2FA/hard-token flow chahiye (regulatory, server side). Baqi 13 endpoints straightforward.
+
+VERIFIED (live, mock par — request page ke andar se capture ki):
+  MergePatients · BulkNotify · ExportFhir · ExportCcda · BulkAppointments · PdmpCheck ·
+  ImportPbmHistory · SubmitEpa · AiDraftReply · AcknowledgeLabResult  → sab request gayi,
+  payload upar wale shape mein. Page errors: 0.
+
+################################################################################
+19. AUDIT REPORT / PDF (Round 15) — client-side, koi API nahi chahiye
+################################################################################
+"Generate Audit Report" pehle `window.print()` karta tha → poora module (sidebar, rows,
+buttons) print ho jata tha. Ab ek alag print window banti hai jis mein sirf report hoti hai:
+
+  Section 1  Notes summary   (visit date, note type, author, Signed/Draft, version)
+  Section 2  Change history  ← GET /api/Patient/{patientId}/audit-history
+                              (field names: changedAt|timestamp|occurredAt, action|event,
+                               field|property, oldValue|newValue, changedBy|userName)
+  Section 3  Note contents   (problem list, outcomes, goals, chronic, environmental,
+                              cognitive, caregiver, messages)
+  + signature lines (Clinician / Compliance review)
+
+Same print window print dialog kholta hai → user PDF save kar sakta hai.
+Notes tab ka "PDF" button ab sirf SELECTED note print karta hai (same style).
+
+IMPORTANT (backend ke liye):
+  · Report ke liye koi naya endpoint nahi chahiye — data already loaded hai
+    (notes + audit-history).
+  · Audit history endpoint 404 de raha ho to report phir bhi banti hai, section 2 mein
+    likha aata hai: "No change history returned by the server for this patient."
+  · Popup blocked ho to user ko saaf message: "The report window was blocked."
+
+################################################################################
+20. API LOG (diagnostics modal) — Round 16
+################################################################################
+Results card ke header mein "API Log" button (Actions ke bilkul bagal) → modal khulta hai.
+
+Kya dikhta hai (per call):
+  Time · Method · Endpoint · Context · Status · Duration (ms + bar) · Error code · Correlation ID
+Header summary: total calls · failed · cancelled · slow · avg ms · slowest call + path
+Filters: All · Errors · Slow (>500 ms) · Pending · text search
+Actions: Copy JSON (clipboard) · Clear · Close/Esc
+Row click → detail: status, duration, correlationId, server message, payload SHAPE
+
+Error codes: validation · unauthorized · forbidden · not-found · method-not-allowed ·
+  conflict · version-required · rate-limited · not-implemented · server-error · network · cancelled
+
+PRIVACY NOTE (important): body ki VALUES store nahi hoti — sirf shape (`key: type(length)`).
+Isi liye patient ka naam/phone/address log mein nahi aata. Sirf contract endpoints
+(§17/§18 — jinke backend endpoints nahi hain) ka debug payload dikhaya jata hai:
+ids, versions, tags, dates — naam/address nahi.
+
+REMOVE KARNE KA TAREEQA (jab kaam ho jaye):
+  1) index.jsx: `import PatientsApiLog` + `apiLogOpen` state + "API Log" button + <PatientsApiLog …/>
+  2) components/PatientsApiLog.jsx delete
+  3) patientsApi.js: logStart/logEnd/notifyLog/subscribeApiLog block + `const logId = logStart(...)` line
+  (baqi code untouched rehta hai — kuch aur depend nahi karta)
+
+Kapre: max 400 entries, memory only, koi network call nahi.

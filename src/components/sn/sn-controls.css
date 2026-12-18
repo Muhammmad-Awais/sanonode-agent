@@ -1,0 +1,51 @@
+/* ============================================================================
+   sn-controls.css — the shared controls (SnSelect · SnMaskedInput)
+   ----------------------------------------------------------------------------
+   Only what react-select cannot express in its `styles` object: the wrapper's
+   width, the reserved message lane under a dropdown, and the vertical rhythm
+   that makes a dropdown the same height as `.form-control`.
+   Colours live in SnSelect's inline styles so a portalled menu inherits them.
+   ============================================================================ */
+
+.sn-select {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.sn-select .sn-select__control {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Required is the only marker on a label: a red asterisk. No "optional" chips —
+   an unmarked field is simply not mandatory. */
+.sn-field__required {
+  margin-left: 0.25rem;
+  color: var(--sn-danger, #d92d20);
+  font-weight: 700;
+}
+
+/* The error takes the same lane as .sn-field__error, so nothing jumps. */
+.sn-select__error {
+  margin: 0.3rem 0 0;
+  min-height: 1rem;
+  font-size: 0.72rem;
+  color: var(--usr-danger, #b42318);
+}
+
+/* A cleared dropdown sits exactly where a filled one did. */
+.sn-select .sn-select__value-container--is-multi {
+  gap: 2px;
+}
+
+/* Menus are portalled to <body>; keep them above dialogs and toasts. */
+.sn-select__menu-portal,
+div[class*='sn-select__menu'] {
+  z-index: 3000;
+}
+
+@media (max-width: 575px) {
+  .sn-select {
+    width: 100%;
+  }
+}

@@ -1,0 +1,593 @@
+/* =============================================================================
+   API Log — navbar section (Notifications ke bilkul saath).
+   Theme-aware: colours :root tokens se aate hain, is liye per-user theme ke
+   saath khud badal jata hai. Ye block topnav.css ke AAKHIR mein append ho jata
+   hai — upar ka koi rule change nahi hota.
+   ========================================================================== */
+
+/* ---- bell ki tarah trigger icon --------------------------------------- */
+.hk-apilog__dot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #d92d20;
+  box-shadow: 0 0 0 2px var(--card-bg, #fff);
+}
+.hk-apilog .feather-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+/* ---- dropdown shell ---------------------------------------------------- */
+.hk-navbar .dropdown-menu.hk-apilog__menu {
+  /* width: bari screen par 46rem tak, chhoti par viewport ke andar */
+  width: min(72rem, calc(100vw - 1.5rem));
+  max-width: none;
+  /* height: navbar (6rem) + thora sa margin — is se panel kabhi screen se
+     neeche nahi jata; andar ki list scroll hoti hai, footer fixed rehta hai. */
+  max-height: calc(100vh - 5.5rem);
+  max-height: calc(100dvh - 5.5rem);
+  /* display sirf `.show` par flex hota hai — warna bootstrap ka display:none
+     override ho jata hai aur panel band hone par bhi dikhta rehta hai. */
+  display: none;
+  padding: 0;
+  margin-top: 0.6rem;
+  border: 1px solid var(--card-border, #e5ded4);
+  border-radius: 1rem;
+  background: var(--card-bg, #fffdfc);
+  box-shadow: 0 1.25rem 2.5rem rgba(16, 24, 40, 0.14), 0 0.25rem 0.5rem rgba(16, 24, 40, 0.06);
+  overflow: hidden;
+  animation: hk-apilog-in 0.16s ease-out;
+}
+
+.hk-navbar .dropdown-menu.hk-apilog__menu.show {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fixed rhne wale hisse (header, bands, toolbar, analysis toggle, footer) */
+.hk-apilog__head,
+.hk-apilog__bands,
+.hk-apilog__toolbar,
+.hk-apilog__analysis,
+.hk-apilog__foot {
+  flex: 0 0 auto;
+}
+
+/* Sirf list bachi hui jagah leti hai — yahi scroll karti hai */
+.hk-apilog__list {
+  flex: 1 1 auto;
+  min-height: 9rem;
+  max-height: none;
+}
+@keyframes hk-apilog-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- header ------------------------------------------------------------ */
+.hk-apilog__head {
+  padding: 0.85rem 1rem 0.7rem;
+  border-bottom: 1px solid var(--card-border, #e5ded4);
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--brand-primary, #d6531b) 12%, transparent), transparent 60%),
+    var(--brand-primary-soft, #f5efe9);
+}
+.hk-apilog__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary, #1f2a28);
+}
+.hk-apilog__count {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--card-border, #e5ded4);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-secondary, #66756f);
+}
+.hk-apilog__stats {
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary, #66756f);
+}
+
+/* ---- toolbar (filters + search) --------------------------------------- */
+.hk-apilog__toolbar {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--card-border, #e5ded4);
+  background: var(--page-bg, #faf8f5);
+}
+.hk-apilog__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.hk-apilog__chip {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--card-border, #e5ded4);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary, #66756f);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.hk-apilog__chip:hover { border-color: color-mix(in srgb, var(--brand-primary, #d6531b) 40%, transparent); }
+.hk-apilog__chip.is-active {
+  background: var(--brand-primary, #d6531b);
+  border-color: var(--brand-primary, #d6531b);
+  color: #fff;
+}
+.hk-apilog__search {
+  width: 100%;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--card-border, #e5ded4);
+  border-radius: 0.55rem;
+  background: #fff;
+  font-size: 0.78rem;
+  color: var(--text-primary, #1f2a28);
+}
+.hk-apilog__search:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--brand-primary, #d6531b) 45%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary, #d6531b) 16%, transparent);
+}
+
+/* ---- list -------------------------------------------------------------- */
+.hk-apilog__list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.hk-apilog__empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 2rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary, #66756f);
+}
+
+.hk-apilog__row {
+  display: grid;
+  grid-template-columns: 4.1rem 3.1rem minmax(0, 1fr) 2.7rem 3.6rem;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--card-border, #e5ded4) 60%, transparent);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.hk-apilog__row:hover,
+.hk-apilog__row:focus-visible {
+  background: var(--brand-primary-soft, #f5efe9);
+  outline: none;
+}
+.hk-apilog__row.is-open {
+  background: var(--brand-primary-soft, #f5efe9);
+}
+.hk-apilog__time {
+  font-size: 0.68rem;
+  color: var(--text-secondary, #8a8378);
+  font-variant-numeric: tabular-nums;
+}
+.hk-apilog__method {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-align: center;
+  padding: 0.1rem 0;
+  border-radius: 0.35rem;
+  border: 1px solid var(--card-border, #e5ded4);
+  background: #fff;
+  color: var(--text-secondary, #66756f);
+}
+.hk-apilog__method.is-post { color: #1f7a4d; border-color: #bfe3cf; background: #eef8f2; }
+.hk-apilog__method.is-put { color: #b4600f; border-color: #f0d3ae; background: #fdf3e7; }
+.hk-apilog__method.is-patch { color: #7a4d00; border-color: #f0d3ae; background: #fdf6ea; }
+.hk-apilog__method.is-delete { color: #b42318; border-color: #f3b4ad; background: #fdecea; }
+
+.hk-apilog__path {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-primary, #1f2a28);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hk-apilog__status {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.1rem 0;
+  border-radius: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.hk-apilog__status.is-ok { color: #1f7a4d; background: #e2f3ea; }
+.hk-apilog__status.is-warn { color: #b4600f; background: #fdeedd; }
+.hk-apilog__status.is-bad { color: #b42318; background: #fdecea; }
+.hk-apilog__status.is-pending { color: #5b3fb3; background: #ece6fa; }
+.hk-apilog__status.is-neutral { color: var(--text-secondary, #66756f); background: #efece6; }
+.hk-apilog__ms {
+  white-space: nowrap;
+  font-size: 0.68rem;
+  text-align: right;
+  color: var(--text-secondary, #8a8378);
+  font-variant-numeric: tabular-nums;
+}
+.hk-apilog__ms.is-slow { color: #b4600f; font-weight: 700; }
+
+/* ---- expanded detail --------------------------------------------------- */
+.hk-apilog__detail {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.55rem 0.75rem 0.7rem;
+  border-bottom: 1px solid var(--card-border, #e5ded4);
+  background: var(--page-bg, #faf8f5);
+}
+.hk-apilog__detail-row {
+  display: grid;
+  grid-template-columns: 7.6rem minmax(0, 1fr);
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--text-primary, #1f2a28);
+}
+.hk-apilog__detail-row strong {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-secondary, #66756f);
+}
+.hk-apilog__detail-row code {
+  font-size: 0.7rem;
+  color: #b64b20;
+  word-break: break-word;
+}
+.hk-apilog__detail-row span { word-break: break-word; }
+.hk-apilog__hint {
+  font-size: 0.68rem;
+  font-style: italic;
+  color: var(--text-secondary, #8a8378);
+}
+
+/* ---- footer ------------------------------------------------------------ */
+.hk-apilog__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--card-border, #e5ded4);
+  background: var(--page-bg, #faf8f5);
+  font-size: 0.68rem;
+  color: var(--text-secondary, #8a8378);
+}
+.hk-apilog__foot .btn {
+  white-space: nowrap;
+  --bs-btn-padding-y: 0.15rem;
+  --bs-btn-padding-x: 0.45rem;
+  --bs-btn-font-size: 0.68rem;
+}
+
+/* ---- header row: title + Download PDF (top-right) ---------------------- */
+.hk-apilog__head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.hk-apilog__pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--brand-primary, #d6531b);
+  border-radius: 0.5rem;
+  background: var(--brand-primary, #d6531b);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+.hk-apilog__pdf-btn:hover:not(:disabled) { filter: brightness(0.94); }
+.hk-apilog__pdf-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.hk-apilog__pdf-btn svg { flex: 0 0 auto; }
+
+/* ---- percentiles (average nahi: p50 / p95 / p99) ----------------------- */
+.hk-apilog__percentiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+.hk-apilog__pct-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.4rem;
+  background: #fff;
+  border: 1px solid var(--card-border, #e5ded4);
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--text-secondary, #66756f);
+  font-variant-numeric: tabular-nums;
+}
+.hk-apilog__pct-item strong {
+  font-size: 0.72rem;
+  color: var(--text-primary, #1f2a28);
+}
+.hk-apilog__pct-item strong.is-over { color: #b42318; }
+.hk-apilog__target {
+  margin-left: auto;
+  font-size: 0.62rem;
+  color: var(--text-secondary, #8a8378);
+}
+
+/* ---- speed band cards (Fast / Good / Slow / Slowest / Critical) -------- */
+.hk-apilog__bands {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--card-border, #e5ded4);
+  background: var(--page-bg, #faf8f5);
+}
+.hk-apilog__band {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.35rem 0.4rem 0.3rem;
+  border: 1px solid var(--card-border, #e5ded4);
+  border-radius: 0.6rem;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.hk-apilog__band:hover { border-color: color-mix(in srgb, var(--brand-primary, #d6531b) 40%, transparent); }
+.hk-apilog__band.is-active { box-shadow: inset 0 0 0 1px currentColor; }
+.hk-apilog__band.is-zero { opacity: 0.45; }
+.hk-apilog__band-count {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary, #1f2a28);
+}
+.hk-apilog__band-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.hk-apilog__band-rule {
+  font-size: 0.56rem;
+  line-height: 1.15;
+  color: var(--text-secondary, #8a8378);
+}
+.hk-apilog__band-bar {
+  display: block;
+  height: 3px;
+  margin-top: 0.15rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  overflow: hidden;
+}
+.hk-apilog__band-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: currentColor;
+  transition: width 0.2s ease;
+}
+
+/* band ke rang (label + bar + active ring ke liye currentColor) */
+.hk-apilog__band.is-fast { color: #1f7a4d; }
+.hk-apilog__band.is-good { color: #3f7d20; }
+.hk-apilog__band.is-slow { color: #b4600f; }
+.hk-apilog__band.is-slowest { color: #c2410c; }
+.hk-apilog__band.is-critical { color: #b42318; }
+
+/* ---- per-row duration ka rang (category ke mutabiq) -------------------- */
+.hk-apilog__ms.is-fast { color: #1f7a4d; font-weight: 600; }
+.hk-apilog__ms.is-good { color: var(--text-secondary, #66756f); }
+.hk-apilog__ms.is-slow { color: #b4600f; font-weight: 700; }
+.hk-apilog__ms.is-slowest { color: #c2410c; font-weight: 700; }
+.hk-apilog__ms.is-critical { color: #b42318; font-weight: 700; }
+.hk-apilog__ms.is-pending { color: var(--text-secondary, #8a8378); }
+
+/* ---- band tag (small pill: Fast / Slow / …) --------------------------- */
+.hk-apilog__bandtag {
+  display: inline-block;
+  padding: 0.02rem 0.35rem;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.hk-apilog__bandtag.is-fast { color: #1f7a4d; background: #e2f3ea; }
+.hk-apilog__bandtag.is-good { color: #3f7d20; background: #eef6e4; }
+.hk-apilog__bandtag.is-slow { color: #b4600f; background: #fdeedd; }
+.hk-apilog__bandtag.is-slowest { color: #c2410c; background: #fde7d6; }
+.hk-apilog__bandtag.is-critical { color: #b42318; background: #fdecea; }
+
+.hk-apilog__detail-soft {
+  font-size: 0.68rem;
+  color: var(--text-secondary, #8a8378);
+}
+
+/* ---- speed analysis (endpoint rollup) --------------------------------- */
+.hk-apilog__analysis {
+  border-top: 1px solid var(--card-border, #e5ded4);
+  background: var(--page-bg, #faf8f5);
+}
+.hk-apilog__analysis-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-primary, #1f2a28);
+  cursor: pointer;
+}
+.hk-apilog__analysis-toggle:hover { color: var(--brand-primary, #d6531b); }
+.hk-apilog__analysis-meta {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--text-secondary, #8a8378);
+}
+.hk-apilog__analysis-body {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0 0.6rem 0.6rem;
+  max-height: min(24rem, 46vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.hk-apilog__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+}
+.hk-apilog__table th {
+  position: sticky;
+  top: 0;
+  padding: 0.25rem 0.3rem;
+  background: #fff;
+  border-bottom: 1px solid var(--card-border, #e5ded4);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--text-secondary, #8a8378);
+}
+.hk-apilog__table th:first-child { text-align: left; width: 32%; }
+.hk-apilog__table th:nth-child(2) { width: 7%; }
+.hk-apilog__table th:nth-child(3),
+.hk-apilog__table th:nth-child(4),
+.hk-apilog__table th:nth-child(5),
+.hk-apilog__table th:nth-child(6) { width: 9%; }
+.hk-apilog__table th:nth-child(7) { width: 16%; }
+.hk-apilog__table td:last-child { text-align: right; }
+.hk-apilog__table .hk-apilog__bandtag {
+  font-size: 0.54rem;
+  padding: 0.02rem 0.28rem;
+}
+.hk-apilog__table td {
+  padding: 0.25rem 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 1px solid color-mix(in srgb, var(--card-border, #e5ded4) 55%, transparent);
+  text-align: right;
+  color: var(--text-primary, #1f2a28);
+}
+.hk-apilog__table td:first-child { text-align: left; }
+.hk-apilog__table td.hk-apilog__table-path {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.hk-apilog__table .hk-apilog__method {
+  flex: 0 0 auto;
+  min-width: 2.6rem;
+  padding: 0.05rem 0.2rem;
+}
+.hk-apilog__table-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.hk-apilog__table td.is-fast { color: #1f7a4d; font-weight: 700; }
+.hk-apilog__table td.is-good { color: #3f7d20; font-weight: 700; }
+.hk-apilog__table td.is-slow { color: #b4600f; font-weight: 700; }
+.hk-apilog__table td.is-slowest { color: #c2410c; font-weight: 700; }
+.hk-apilog__table td.is-critical { color: #b42318; font-weight: 700; }
+
+/* Tablet / chhoti laptop (576–1200 px): panel 3 column bands ke saath */
+@media (min-width: 576px) and (max-width: 1200px) {
+  .hk-navbar .dropdown-menu.hk-apilog__menu {
+  }
+  .hk-apilog__band-rule { display: none; }
+}
+
+/* Short screens (laptop 768 px height waghera): bands compact, rules chhupao */
+@media (max-height: 820px) and (min-width: 576px) {
+  .hk-apilog__band-rule { display: none; }
+  .hk-apilog__bands { padding: 0.45rem 0.75rem; }
+  .hk-apilog__list { min-height: 6rem; }
+  .hk-apilog__analysis-body { max-height: min(12rem, 26vh); }
+}
+
+@media (max-width: 575.98px) {
+  /* Phone par panel screen ke andar — toggle ke right edge se bahar na nikle. */
+  .hk-navbar .dropdown-menu.hk-apilog__menu {
+    position: fixed;
+    left: 0.5rem !important;
+    right: 0.5rem !important;
+    top: 3.6rem !important;
+    bottom: 0.5rem !important;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    transform: none !important;
+  }
+  /* duration phone par bhi dikhe — timing hi to maangni thi */
+  .hk-apilog__row {
+    grid-template-columns: 2.6rem 2.3rem minmax(0, 1fr) 2rem 3.3rem;
+    gap: 0.25rem;
+    padding: 0.35rem 0.5rem;
+  }
+  .hk-apilog__ms { font-size: 0.6rem; white-space: nowrap; }
+  .hk-apilog__list { min-height: 5rem; }
+  .hk-apilog__foot > span { display: none; }
+  .hk-apilog__bands { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hk-apilog__band-rule { display: none; }
+  .hk-apilog__target { display: none; }
+  /* Phone: sirf Endpoint · Calls · p50 · p95 · Band (Max/TTFB chhup gaye). */
+  .hk-apilog__table th:first-child { width: 34%; }
+  .hk-apilog__table th:nth-child(2) { width: 11%; }
+  .hk-apilog__table th:nth-child(3),
+  .hk-apilog__table th:nth-child(4) { width: 13%; }
+  .hk-apilog__table th:nth-child(7) { width: 29%; }
+  .hk-apilog__table th:nth-child(5),
+  .hk-apilog__table th:nth-child(6),
+  .hk-apilog__table td:nth-child(5),
+  .hk-apilog__table td:nth-child(6) { display: none; }
+  .hk-apilog__table th,
+  .hk-apilog__table td { padding: 0.22rem 0.2rem; font-size: 0.62rem; }
+  .hk-apilog__table .hk-apilog__bandtag { font-size: 0.5rem; }
+}

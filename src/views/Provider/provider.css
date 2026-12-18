@@ -1,0 +1,915 @@
+/* ============================================================================
+   provider.css — the Providers page, now SCOPED
+   ----------------------------------------------------------------------------
+   COPY TO:  src/views/Providers/provider.css
+
+   WHY THIS FILE CHANGED
+     Every rule in the old provider.css was global: `.sn-field`,
+     `.sn-field__error`, `.sn-filters`, `.form-select`, `.sn-check`, `.sn-tabs`,
+     `.sn-card__body` … Those are shared design-system classes, so importing this
+     page's stylesheet **redefined them for every screen in the app**.
+
+     The one that bit hardest:
+
+         .sn-field__error { position: absolute; top: calc(100% + 2px); }
+
+     That was added here as a "field size lock" for this page. Once this file was
+     in the bundle, EVERY error message in the app — the Users dialog included —
+     was pulled out of the flow and painted on top of the next field.
+
+   WHAT IT IS NOW
+     The same rules, in the same order, with every selector prefixed by
+     `.sn-prov`. The page opts in with one class:
+
+         <div className="sn-page sn-prov">      (both roots: list view AND form view)
+
+     Nothing else changed: same colours, same measures, same accordion fix, same
+     form-select lock, same error-overlay lock — but only on the Providers page.
+   ========================================================================== */
+
+.sn-prov .sn-accordion__section {
+  position: relative;
+  overflow: visible !important;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.sn-prov .sn-ui.sn-accordion__section .sn-accordion__head {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #f7f3ee; /* same warm tone as open header in screenshot */
+  border-radius: 0.75rem;
+  overflow: hidden; /* keeps bg inside rounded corners — no half slab */
+}
+
+.sn-prov .sn-accordion__section:has(.sn-accordion__trigger--open) .sn-accordion__head,
+.sn-prov .sn-accordion__section--open .sn-accordion__head {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.sn-prov .sn-accordion__heading {
+  flex: 1 1 auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.sn-prov .sn-accordion__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.85rem 1rem 0.85rem 0.85rem;
+  border: 0;
+  border-radius: inherit;
+  background: #f7f3ee !important; /* full bar color — no transparent right edge */
+  color: inherit;
+  text-align: left;
+  box-shadow: none !important;
+}
+
+.sn-prov .sn-accordion__trigger:hover,
+.sn-prov .sn-accordion__trigger:focus,
+.sn-prov .sn-accordion__trigger:focus-visible {
+  background: #f3eee7 !important;
+  outline: none;
+  box-shadow: none !important;
+}
+
+.sn-prov .sn-accordion__trigger--open {
+  background: #f7f3ee !important;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.sn-prov .sn-accordion__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: rgba(23, 100, 82, 0.1);
+  color: var(--brand-primary-text, #0b5c4a);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.sn-prov .sn-accordion__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sn-prov .sn-accordion__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sn-prov .sn-accordion__chevron {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-secondary, #6c757d);
+  transition: transform 0.15s ease;
+}
+
+.sn-prov .sn-accordion__chevron--open {
+  transform: rotate(180deg);
+}
+
+.sn-prov .sn-accordion__panel {
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom-left-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+  overflow: visible !important;
+}
+
+.sn-prov .sn-accordion__panel[hidden] {
+  display: none !important;
+}
+
+:root {
+  --prov-danger: #c0392b;
+  --prov-danger-soft: #fdf3ee;
+  --prov-ok: #0b7a57;
+}
+
+.sn-prov .sn-filters {
+  padding-top: 0.85rem;
+}
+
+.sn-prov .sn-filters__grid {
+  gap: 1rem 1.25rem;
+}
+
+.sn-prov .sn-filters-body {
+  padding-top: 1rem !important;
+}
+
+.sn-prov .sn-field {
+  position: relative;
+  margin-bottom: 0.35rem;
+}
+
+.sn-prov .sn-field--check {
+  display: flex;
+  align-items: center;
+  padding-top: 1.45rem; /* Ye top label ki height adjust karega */
+}
+
+.sn-prov .sn-field__label {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.sn-prov .sn-field__required {
+  margin-left: 0.25rem;
+  color: var(--prov-danger);
+  font-weight: 700;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ROUND 10 — the message moves back into the flow.
+
+   It used to be lifted out of it (`position: absolute; top: calc(100% + 2px)`)
+   to keep the dialog the same height while a field was wrong. The cost was that
+   the message had no space of its own: it drew into the gap above the NEXT row,
+   so "First name is required" and the "Date Of Birth" label ended up on top of
+   each other. `:empty { display: none }` made it worse — the lane disappeared
+   until an error arrived, so every message that appeared also moved everything
+   under it.
+
+   Now it takes the same reserved lane as every other module: the message is in
+   the flow, `min-height` holds the lane open while it is empty (so a new error
+   still moves nothing), and the row gap stays the row gap. `white-space:
+   normal` lets a long message wrap under itself instead of running sideways
+   across the next column.
+   ───────────────────────────────────────────────────────────────────────────── */
+.sn-prov .sn-field__error {
+  position: static;
+  top: auto;
+  left: auto;
+  margin: 0.26rem 0 0;
+  padding: 0;
+  min-height: 0.95rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--prov-danger);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  z-index: auto;
+}
+
+.sn-prov .sn-field--invalid .form-control,
+.sn-prov .sn-field--invalid .form-select {
+  border-color: var(--prov-danger) !important;
+}
+
+.sn-prov .sn-field--invalid .form-control:focus,
+.sn-prov .sn-field--invalid .form-select:focus {
+  border-color: var(--prov-danger) !important;
+  box-shadow: 0 0 0 0.2rem rgba(192, 57, 43, 0.12) !important;
+}
+
+.sn-prov .sn-accordion,
+.sn-prov .sn-accordion__section,
+.sn-prov .sn-form-grid,
+.sn-prov .sn-card__body {
+  overflow: visible !important;
+}
+
+.sn-prov .sn-accordion__section:focus-within {
+  z-index: 30;
+}
+
+.sn-prov .sn-combo {
+  position: relative;
+}
+
+.sn-prov .sn-combo .form-select,
+.sn-prov .form-select {
+  color: #212529;
+  background-color: #ffffff;
+}
+
+.sn-prov .sn-combo__menu {
+  z-index: 99999 !important;
+  background: #ffffff !important;
+  border: 1px solid #ced4da !important;
+  border-radius: 0.375rem !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important;
+}
+
+.sn-prov .sn-tabs--sub {
+  margin-bottom: 0.35rem;
+}
+
+.sn-prov .sn-tabs--sub .sn-tabs__list {
+  gap: 0.25rem;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.sn-prov .sn-tabs--sub .sn-tabs__tab {
+  padding: 0.25rem 0.65rem;
+  font-size: 0.76rem;
+  border: 1px solid var(--card-border, #e7e0d8);
+  background: #fffefc;
+}
+
+.sn-prov .sn-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sn-prov .sn-tabs__tab--error {
+  border-color: var(--prov-danger);
+  color: var(--prov-danger);
+}
+
+.sn-prov .sn-tabs__badge,
+.sn-prov .sn-accordion__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: 50rem;
+  background: var(--prov-danger);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.sn-prov .sn-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.sn-prov .sn-check__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.sn-prov .sn-check__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 1.5px solid #c3b8ab;
+  border-radius: 0.3rem;
+  background: #fffefc;
+  color: transparent;
+}
+
+.sn-prov .sn-check__input:checked + .sn-check__box {
+  border-color: var(--action-primary, #0b7a57);
+  background: var(--action-primary, #0b7a57);
+  color: #fff;
+}
+
+.sn-prov .sn-check__input:focus-visible + .sn-check__box {
+  outline: 2px solid var(--action-border, #0b7a57);
+  outline-offset: 2px;
+}
+
+.sn-prov .sn-check__label {
+  color: var(--text-primary, #212529);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.sn-dialog__panel--provider .sn-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Keep the SSN value clear of the reveal control without leaving a right-side gap. */
+.sn-dialog__panel--provider .sn-input-group__control {
+  padding-right: 2.5rem;
+}
+
+/*
+ * The shared Field renders this button for SSN/password inputs. Keep the
+ * Provider dialog's reveal control pinned to the field edge and above the
+ * input. Explicit hover/focus states prevent other button hover rules from
+ * fading or hiding the eye while the pointer is over it.
+ */
+.sn-dialog__panel--provider .sn-input-group .sn-input-group__action,
+.sn-dialog__panel--provider .sn-input-group:hover .sn-input-group__action,
+.sn-dialog__panel--provider .sn-input-group:focus-within .sn-input-group__action {
+  position: absolute !important;
+  inset-inline-end: 0 !important;
+  top: 50% !important;
+  z-index: 5;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0 0.15rem 0 0;
+  transform: translateY(-50%) !important;
+ 
+  border-radius: 0 !important;
+  background: transparent;
+  color: var(--text-secondary, #6c757d);
+  line-height: 1;
+  opacity: 1 !important;
+  visibility: visible !important;
+  clip: auto;
+  clip-path: none;
+  pointer-events: auto !important;
+  box-shadow: none;
+}
+
+.sn-dialog__panel--provider .sn-input-group .sn-input-group__action:hover,
+.sn-dialog__panel--provider .sn-input-group .sn-input-group__action:focus,
+.sn-dialog__panel--provider .sn-input-group .sn-input-group__action:focus-visible,
+.sn-dialog__panel--provider .sn-input-group .sn-input-group__action:active {
+  display: inline-flex !important;
+  transform: translateY(-50%) !important;
+  border-radius: 0 !important;
+  background: rgba(11, 122, 87, 0.08) !important;
+  color: var(--action-primary, #0b7a57) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: none !important;
+}
+
+.sn-dialog__panel--provider .sn-input-group .sn-input-group__action:focus-visible {
+  outline: 2px solid var(--action-border, #0b7a57);
+  outline-offset: 1px;
+}
+
+.sn-dialog__panel--provider .sn-input-group .sn-input-group__action > svg {
+  display: block !important;
+  color: currentColor !important;
+  stroke: currentColor !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none;
+}
+
+.sn-prov .sn-th__sort {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.55;
+}
+
+.sn-prov .sn-th__sort:hover,
+.sn-prov .sn-th__sort--active {
+  opacity: 1;
+  color: var(--brand-primary-text, #0b5c4a);
+}
+
+.sn-prov .sn-row--inactive > td {
+  background: #fbf8f4;
+}
+
+.sn-prov .sn-icon-danger:hover:not(:disabled) {
+  background: var(--prov-danger-soft);
+  color: var(--prov-danger);
+}
+
+.sn-prov .sn-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--card-border, #e7e0d8);
+  background: rgba(255, 253, 252, 0.9);
+}
+
+.sn-prov .sn-dirty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--action-primary, #0b7a57);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.sn-prov .sn-dirty__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--action-primary, #0b7a57);
+}
+
+.sn-prov .sn-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.1rem 0.9rem 1.25rem;
+  border-top: 1px solid var(--card-border, #e7e0d8);
+  color: var(--text-secondary, #6c757d);
+  font-size: 0.82rem;
+}
+
+.sn-prov .sn-pager__status {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.sn-prov .sn-pager__note {
+  color: var(--text-secondary, #6c757d);
+  font-size: 0.74rem;
+}
+
+.sn-prov .sn-pager__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sn-prov .sn-pager__label {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.sn-prov .sn-pager__size {
+  width: auto;
+  min-width: 4.5rem;
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.sn-prov .sn-pager__page {
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+.sn-prov .sn-dialog__panel--confirm {
+  width: min(30rem, 100%);
+  max-height: none;
+}
+
+.sn-prov .sn-dialog__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+}
+
+.sn-prov .sn-dialog__icon--danger {
+  background: var(--prov-danger-soft);
+  color: var(--prov-danger);
+}
+
+.sn-prov .sn-dialog__icon--warn {
+  background: #fdf8ec;
+  color: #8a5a00;
+}
+
+.sn-prov .sn-dialog__text {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary, #6c757d);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.sn-prov .sn-dialog__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--card-border, #e7e0d8);
+}
+
+.sn-prov .sn-empty__title {
+  margin: 0 0 0.25rem;
+  color: var(--text-primary, #212529);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.sn-prov .sn-empty__text {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.sn-prov .sn-pill__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (max-width: 640px) {
+  .sn-prov .sn-pager,
+  .sn-prov .sn-form-foot {
+    padding: 0.75rem;
+  }
+
+  .sn-prov .sn-pager__controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Let the list card shrink around its scrollable table instead of expanding
+   the page when DevTools or a narrow viewport reduces available width. */
+.sn-prov .sn-stack,
+.sn-prov .sn-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Provider register and dialog use the same HkDataTable / Dialog layout as Claims. */
+.sn-prov .providers-register td,
+.sn-prov .providers-register th { white-space: nowrap; }
+.sn-prov .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sn-prov .prov-results__wide--server-paged {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #8b918e #f3eee7;
+}
+.sn-prov .prov-results__wide--server-paged::-webkit-scrollbar {
+  height: 12px;
+}
+.sn-prov .prov-results__wide--server-paged::-webkit-scrollbar-track {
+  border-radius: 8px;
+  background: #f3eee7;
+}
+.sn-prov .prov-results__wide--server-paged::-webkit-scrollbar-thumb {
+  border: 2px solid #f3eee7;
+  border-radius: 8px;
+  background: #8b918e;
+}
+.sn-prov .prov-results__wide--server-paged table {
+  width: 100%;
+  min-width: 1081px !important;
+  table-layout: fixed;
+}
+.sn-prov .prov-results__wide--server-paged .table-responsive {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible !important;
+}
+.sn-prov .sn-dialog__panel--provider {
+  height: auto;
+  max-height: calc(100vh - 2rem);
+}
+.sn-prov .sn-dialog__panel--provider .prov-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.sn-prov .sn-dialog__panel--provider .prov-form .sn-dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-top: 0.5rem !important;
+  overflow: auto;
+}
+.sn-prov .sn-dialog__panel--provider .prov-form .sn-dialog__foot {
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+@media (max-width: 767.98px) {
+  .sn-prov .sn-filters__grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 575.98px) {
+  .sn-prov .sn-filters__grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Keep Provider columns stable so long values cannot stretch the register.
+   The responsive wrapper scrolls horizontally when the viewport is narrower. */
+.sn-prov .providers-register {
+  width: 100%;
+  min-width: 1081px;
+  table-layout: fixed;
+}
+.sn-prov .providers-register th,
+.sn-prov .providers-register td {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sn-prov .providers-register thead th {
+  text-align: center !important;
+  vertical-align: middle;
+}
+.sn-prov .providers-register tbody td {
+  text-align: center !important;
+}
+.sn-prov .providers-register tbody td:first-child .sn-primary-cell {
+  margin-inline: auto;
+}
+.sn-prov .providers-register th:nth-child(1),
+.sn-prov .providers-register td:nth-child(1) { width: 100px; }
+.sn-prov .providers-register th:nth-child(2),
+.sn-prov .providers-register td:nth-child(2) { width: 250px; }
+.sn-prov .providers-register th:nth-child(3),
+.sn-prov .providers-register td:nth-child(3) { width: 120px; }
+.sn-prov .providers-register th:nth-child(4),
+.sn-prov .providers-register td:nth-child(4) { width: 140px; }
+.sn-prov .providers-register th:nth-child(5),
+.sn-prov .providers-register td:nth-child(5) { width: 125px; }
+.sn-prov .providers-register th:nth-child(6),
+.sn-prov .providers-register td:nth-child(6) { width: 100px; }
+.sn-prov .providers-register th:nth-child(7),
+.sn-prov .providers-register td:nth-child(7) { width: 90px; }
+.sn-prov .providers-register th:nth-child(8) {
+  width: 156px;
+  padding-inline: 0.75rem;
+}
+.sn-prov .providers-register th:nth-child(8),
+.sn-prov .providers-register td:nth-child(8) {
+  overflow: visible;
+  text-overflow: clip;
+}
+.sn-prov .providers-register td:nth-child(8) {
+  width: 156px;
+  padding-right: 1.5rem;
+}
+.sn-prov .providers-register .prov-provider-name {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Bold only the Active/Inactive text; retain HkBadge's existing background. */
+.sn-prov .providers-register td.prov-status-cell,
+.sn-prov .providers-register td.prov-status-cell * {
+  font-weight: 700;
+  font-size: small;
+}
+
+/* Provider pagination — mirror the Claims footer, scoped to this page. */
+.sn-prov .prov-pagebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid #e8e0d7;
+  background: #fff;
+  color: #71817c;
+  font-size: 0.78rem;
+}
+
+.sn-prov .prov-pagebar__summary {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.sn-prov .prov-pagebar__summary strong {
+  color: #153f38;
+  font-weight: 700;
+}
+
+.sn-prov .prov-pagebar__busy {
+  color: #71817c;
+}
+
+.sn-prov .prov-pagebar__controls,
+.sn-prov .prov-pagebar__rows,
+.sn-prov .prov-pagebar__pages {
+  display: flex;
+  align-items: center;
+}
+
+.sn-prov .prov-pagebar__controls {
+  justify-content: flex-end;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.sn-prov .prov-pagebar__rows {
+  gap: 0.5rem;
+  margin: 0 0.35rem 0 0;
+  white-space: nowrap;
+}
+
+.sn-prov .prov-pagebar__select {
+  flex: 0 0 6.25rem;
+  width: 6.25rem;
+}
+
+.sn-prov .prov-pagebar__pages {
+  gap: 0.3rem;
+}
+
+.sn-prov .prov-pagebar__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 2.05rem;
+  height: 2rem;
+  padding: 0 0.55rem;
+  border: 1px solid #e7ded4;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #173f38;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.sn-prov .prov-pagebar__button--nav {
+  padding: 0 0.55rem;
+}
+
+.sn-prov .prov-pagebar__button:hover:not(:disabled):not(.is-current) {
+  border-color: #d6c5b4;
+  background: #fbf8f4;
+}
+
+.sn-prov .prov-pagebar__button.is-current {
+  background: var(--action-primary, #b64b20);
+  color: #fff;
+  cursor: default;
+}
+
+.sn-prov .prov-pagebar__button:disabled {
+  background: #fcfbf9;
+  color: #9aa7a2;
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+.sn-prov .prov-pagebar__button:focus-visible {
+  outline: 2px solid rgba(204, 80, 27, 0.24);
+  outline-offset: 1px;
+}
+
+.sn-prov .prov-pagebar__ellipsis {
+  min-width: 1rem;
+  color: #71817c;
+  text-align: center;
+}
+
+/* The API already paged this result; hide HkDataTable's local pager. */
+.sn-prov .prov-results__wide--server-paged .hk-data-table > .row:last-child,
+.sn-prov .prov-results__wide--server-paged .table + .row,
+.sn-prov .prov-results__wide--server-paged .table-responsive + .row,
+.sn-prov .prov-results__wide--server-paged .custom-pagination {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .sn-prov .prov-pagebar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .sn-prov .prov-pagebar__controls {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 480px) {
+  .sn-prov .prov-pagebar__controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sn-prov .prov-pagebar__rows {
+    margin: 0;
+  }
+
+  .sn-prov .prov-pagebar__pages {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+
+  .sn-prov .prov-pagebar__button {
+    min-width: 1.9rem;
+    height: 1.9rem;
+    padding: 0 0.45rem;
+  }
+}
+
+/* Keep the Provider form compact above the accordion list, then add a clear
+   separation between accordion sections. */
+.sn-dialog__panel--provider .prov-form .sn-dialog__body > .sn-card__body {
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.sn-dialog__panel--provider .sn-accordion > .sn-ui.sn-accordion__section + .sn-ui.sn-accordion__section {
+  margin-top: 0.75rem !important;
+}
+
+
+/* Keep the edit-dialog loading placeholder aligned with the form content. */
+.sn-dialog__panel--provider .prov-form .sn-dialog__body > .sn-skeleton {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-content: start !important;
+  gap: 0.65rem !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.sn-dialog__panel--provider .prov-form .sn-dialog__body > .sn-skeleton .sn-skeleton__row {
+  display: block !important;
+  width: 100%;
+  height: 2rem;
+  min-height: 2rem;
+  margin: 0 !important;
+}
+
+.sn-prov .prov-delete-action {
+  color: var(--prov-danger, #c0392b);
+}
+
+.sn-prov .prov-delete-action:hover:not(:disabled),
+.sn-prov .prov-delete-action:focus-visible {
+  background: var(--prov-danger-soft, #fdf3ee);
+  color: var(--prov-danger, #c0392b);
+}

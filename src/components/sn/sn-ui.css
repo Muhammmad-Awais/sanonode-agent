@@ -1,0 +1,970 @@
+/* ============================================================================
+   sn-ui.css — the ONE look for every form in the app.
+   ----------------------------------------------------------------------------
+   Every value in here was lifted from the Patients module (patients.css), which
+   is the visual reference. The rules are scoped to `.sn-ui`, a class that every
+   shared component in components/sn puts on its own root (Field, FormGrid,
+   FiltersBar, Dialog, AccordionSection, FormSection). A module never has to opt
+   in — using the component is opting in.
+
+   Specificity: `.sn-ui` is doubled (`.sn-ui.sn-ui`) so these rules outrank a
+   module sheet's `.sn-prov .sn-field …` / `.sn-users .sn-field …` without a
+   single `!important`. If a module file still disagrees, delete the module rule
+   — do not escalate here.
+
+   Where to change what
+     control height / radius / colours ........ the --sn-ui-* tokens below
+     space between rows of fields ............. --sn-ui-grid-row-gap
+     space between columns .................... --sn-ui-grid-col-gap
+     label → control → message spacing ........ --sn-ui-field-gap
+     the error red ............................ --sn-ui-danger
+   ============================================================================ */
+
+.sn-ui {
+  --sn-ui-control-height: 2.55rem;
+  --sn-ui-control-border: #d8d4cb;
+  --sn-ui-control-hover: #bdb8ae;
+  --sn-ui-control-surface: #fffefc;
+  --sn-ui-control-disabled: #f5f3ef;
+  --sn-ui-control-focus: var(--action-border, #b64b20);
+  --sn-ui-focus-ring: rgba(182, 75, 32, 0.12);
+  --sn-ui-danger: #b83a32;
+  --sn-ui-danger-soft: #fff8f6;
+  --sn-ui-danger-ring: rgba(184, 58, 50, 0.12);
+  --sn-ui-label: var(--text-primary, #263a35);
+  --sn-ui-muted: var(--text-secondary, #65736f);
+  --sn-ui-radius: 0.6rem;
+
+  /* label · control · message */
+  --sn-ui-field-gap: 0.25rem;
+
+  /* Patients had 1.1rem between rows — halved, as asked. Columns unchanged. */
+  --sn-ui-grid-row-gap: 0.55rem;
+  --sn-ui-grid-col-gap: 1.25rem;
+}
+
+/* ---------------------------------------------------------------------------
+   1. FIELD — label, control, message. No hint lane, no help text, no reserved
+      space: the message exists only while there is a message (Patients rule).
+   --------------------------------------------------------------------------- */
+
+.sn-ui.sn-field,
+.sn-ui .sn-field {
+  display: flex;
+  flex-direction: column;
+  align-content: start;
+  align-self: start;
+  gap: var(--sn-ui-field-gap);
+  min-width: 0;
+  /* undo the base sheet's fixed 4-row grid (which reserved a 1rem lane) */
+  grid-template-rows: none;
+  grid-template-areas: none;
+}
+
+.sn-ui.sn-field > *,
+.sn-ui .sn-field > * {
+  grid-area: auto;
+  min-width: 0;
+}
+
+.sn-ui.sn-field .sn-field__label,
+.sn-ui .sn-field .sn-field__label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  min-height: 0;
+  margin: 0;
+  color: var(--sn-ui-label);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.sn-ui.sn-field .sn-field__required,
+.sn-ui .sn-field .sn-field__required {
+  margin-left: 0.1rem;
+  color: var(--sn-ui-danger);
+  font-weight: 700;
+}
+
+/* -- text controls ------------------------------------------------------- */
+
+.sn-ui.sn-ui .sn-field :is(.form-control, .form-select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--sn-ui-control-height);
+  height: var(--sn-ui-control-height);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sn-ui-control-border);
+  border-radius: var(--sn-ui-radius);
+  background-color: var(--sn-ui-control-surface);
+  color: var(--sn-ui-label);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  box-shadow: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.sn-ui.sn-ui .sn-field textarea.form-control {
+  min-height: calc(var(--sn-ui-control-height) * 2.6);
+  height: auto;
+  resize: vertical;
+}
+
+/* Expandable single-line textarea (Field autoGrow): same height as an input
+   until the text wraps, then grows line by line; still draggable. */
+.sn-ui.sn-ui .sn-field textarea.form-control.sn-textarea--auto {
+  min-height: var(--sn-ui-control-height);
+  overflow-y: hidden;
+  line-height: 1.4;
+}
+
+.sn-ui.sn-ui .sn-field :is(.form-control, .form-select):hover:not(:disabled):not([readonly]) {
+  border-color: var(--sn-ui-control-hover);
+}
+
+.sn-ui.sn-ui .sn-field :is(.form-control, .form-select):focus {
+  border-color: var(--sn-ui-control-focus);
+  box-shadow: 0 0 0 0.2rem var(--sn-ui-focus-ring);
+  outline: none;
+}
+
+.sn-ui.sn-ui .sn-field :is(.form-control, .form-select):disabled,
+.sn-ui.sn-ui .sn-field .form-control[readonly] {
+  background-color: var(--sn-ui-control-disabled);
+  color: var(--sn-ui-muted);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.sn-ui.sn-ui .sn-field .form-control[readonly]:focus {
+  border-color: var(--sn-ui-border, #e5ded4);
+  box-shadow: none;
+}
+
+.sn-ui.sn-ui .sn-field :is(.form-control, .form-select)::placeholder {
+  color: var(--sn-ui-muted);
+  opacity: 1;
+}
+
+/* -- invalid ------------------------------------------------------------- */
+
+.sn-ui.sn-ui .sn-field--invalid :is(.form-control, .form-select),
+.sn-ui.sn-ui .sn-field :is(.form-control, .form-select).is-invalid,
+.sn-ui.sn-ui .sn-field--invalid .sn-input-group,
+.sn-ui.sn-ui .sn-field--invalid .sn-select__control {
+  border-color: var(--sn-ui-danger);
+  background-color: var(--sn-ui-danger-soft);
+}
+
+.sn-ui.sn-ui .sn-field--invalid :is(.form-control, .form-select):focus,
+.sn-ui.sn-ui .sn-field :is(.form-control, .form-select).is-invalid:focus,
+.sn-ui.sn-ui .sn-field--invalid .sn-select__control--is-focused {
+  border-color: var(--sn-ui-danger);
+  box-shadow: 0 0 0 0.2rem var(--sn-ui-danger-ring);
+}
+
+/* -- the message --------------------------------------------------------- */
+
+.sn-ui.sn-ui .sn-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--sn-ui-danger);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+.sn-ui.sn-ui .sn-field__error > .sn-icon,
+.sn-ui.sn-ui .sn-field__error > svg {
+  flex: none;
+  margin-top: 0.15rem;
+}
+
+/* The message carries its own icon element; never also paint the CSS one. */
+.sn-ui.sn-ui .sn-field__error::before {
+  content: none;
+}
+
+.sn-ui.sn-ui .sn-field__error:empty {
+  display: none;
+}
+
+/* Hints and help text do not exist in this design. If an old module still
+   renders one, it takes no space. */
+.sn-ui.sn-ui :is(.sn-field__hint, .sn-field__help, .patient-field__hint, .patient-field-hint) {
+  display: none;
+}
+
+/* -- revealable input (SSN, password) ------------------------------------ */
+/* SIMPLE: [ input ][ eye ] are two cells of a flex row. The eye is a sibling,
+   never an overlay, so no focus / z-index / hover rule can cover it. */
+
+.sn-ui.sn-ui .sn-field .sn-input-group {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 0 !important;
+  width: 100%;
+  min-width: 0;
+}
+
+.sn-ui.sn-ui .sn-field .sn-input-group > .sn-input-group__control {
+  flex: 1 1 auto;
+  width: 1%;
+  min-width: 0;
+  margin: 0 !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.sn-ui.sn-ui .sn-field .sn-input-group > .sn-input-group__action {
+  flex: 0 0 2.4rem;
+  width: 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 0 -1px !important;
+  padding: 0 !important;
+  border: 1px solid var(--sn-ui-control-border);
+  border-radius: 0 var(--sn-ui-radius, 0.5rem) var(--sn-ui-radius, 0.5rem) 0 !important;
+  min-height: var(--sn-ui-control-height);
+  height: var(--sn-ui-control-height);
+  background-color: var(--sn-ui-control-surface, #fff);
+  color: var(--sn-ui-muted);
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.sn-ui.sn-ui .sn-field .sn-input-group > .sn-input-group__action::before,
+.sn-ui.sn-ui .sn-field .sn-input-group > .sn-input-group__action::after {
+  content: none;
+}
+
+.sn-ui.sn-ui .sn-field .sn-input-group > .sn-input-group__action svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+  stroke: currentColor;
+  fill: none;
+  pointer-events: none;
+}
+
+.sn-ui.sn-ui .sn-field .sn-input-group > .sn-input-group__action:hover:not(:disabled),
+.sn-ui.sn-ui .sn-field .sn-input-group > .sn-input-group__action[aria-pressed='true'] {
+  color: var(--action-primary, #d6531b);
+  background-color: var(--sn-ui-control-disabled, #faf6f0);
+}
+
+.sn-ui.sn-ui .sn-field .sn-input-group > .sn-input-group__action:focus-visible {
+  outline: 2px solid var(--sn-ui-control-focus);
+  outline-offset: -2px;
+}
+
+.sn-ui.sn-ui .sn-field .sn-input-group > .sn-input-group__action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* the pair reads as ONE control when focused / invalid */
+.sn-ui.sn-ui .sn-field .sn-input-group > .sn-input-group__control:focus {
+  z-index: 0;
+  box-shadow: none;
+}
+.sn-ui.sn-ui .sn-field .sn-input-group > .sn-input-group__control:focus + .sn-input-group__action {
+  border-color: var(--sn-ui-control-focus);
+}
+.sn-ui.sn-ui .sn-field--invalid .sn-input-group > .sn-input-group__control,
+.sn-ui.sn-ui .sn-field--invalid .sn-input-group > .sn-input-group__action {
+  border-color: var(--sn-ui-danger);
+}
+/* eye cell takes the SAME background as the input, so the pair reads as one box */
+.sn-ui.sn-ui .sn-field--invalid .sn-input-group > .sn-input-group__action,
+.sn-ui.sn-ui .sn-field--invalid .sn-input-group > .sn-input-group__action:hover:not(:disabled) {
+  color: var(--sn-ui-danger);
+  background-color: var(--sn-ui-danger-soft);
+}
+.sn-ui.sn-ui .sn-field .sn-input-group > .sn-input-group__control:disabled + .sn-input-group__action {
+  background-color: var(--sn-ui-control-disabled, #faf6f0);
+}
+
+/* -- checkbox ------------------------------------------------------------ */
+
+.sn-ui.sn-ui .sn-field--check {
+  justify-content: center;
+  min-height: var(--sn-ui-control-height);
+}
+
+.sn-ui.sn-ui .sn-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 0;
+  cursor: pointer;
+}
+
+.sn-ui.sn-ui .sn-check__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.sn-ui.sn-ui .sn-check__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 1.5px solid #c3b8ab;
+  border-radius: 0.3rem;
+  background: var(--sn-ui-control-surface);
+  color: transparent;
+}
+
+.sn-ui.sn-ui .sn-check__input:checked + .sn-check__box {
+  border-color: var(--action-primary, #1f7a5c);
+  background: var(--action-primary, #1f7a5c);
+  color: #fff;
+}
+
+.sn-ui.sn-ui .sn-check__input:focus-visible + .sn-check__box {
+  outline: 2px solid var(--sn-ui-control-focus);
+  outline-offset: 2px;
+}
+
+.sn-ui.sn-ui .sn-check__input:disabled ~ * {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sn-ui.sn-ui .sn-check__label {
+  color: var(--sn-ui-label);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------
+   2. GRID — rows halved, columns as before. A module may pass `columns` to
+      FormGrid; otherwise its own sheet decides the column count.
+   --------------------------------------------------------------------------- */
+
+.sn-ui.sn-form-grid {
+  display: grid;
+  align-items: start;
+  gap: var(--sn-ui-grid-row-gap) var(--sn-ui-grid-col-gap);
+}
+
+.sn-ui.sn-form-grid[style*='--sn-ui-columns'] {
+  grid-template-columns: repeat(var(--sn-ui-columns), minmax(0, 1fr));
+  grid-auto-flow: row dense;
+}
+
+.sn-ui.sn-form-grid > .sn-field--wide,
+.sn-ui.sn-form-grid > .sn-field:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .sn-ui.sn-form-grid[style*='--sn-ui-columns'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   3. FILTERS BAR — the same field look inside the search card.
+   --------------------------------------------------------------------------- */
+
+.sn-ui.sn-filters {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.sn-ui.sn-filters .sn-filters__grid {
+  display: grid;
+  align-items: start;
+  row-gap: var(--sn-ui-grid-row-gap);
+  column-gap: 1.1rem;
+}
+
+.sn-ui.sn-filters .sn-filters__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.sn-ui.sn-filters .sn-filters__hint {
+  margin: 0;
+  color: var(--sn-ui-muted);
+  font-size: 0.8rem;
+}
+
+.sn-ui.sn-filters .sn-filters__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sn-ui.sn-filters .sn-filters__foot .btn {
+  min-height: 2.35rem;
+}
+
+@media (max-width: 640px) {
+  .sn-ui.sn-filters .sn-filters__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sn-ui.sn-filters .sn-filters__actions {
+    flex-wrap: wrap;
+  }
+
+  .sn-ui.sn-filters .sn-filters__actions .btn {
+    flex: 1 1 45%;
+    justify-content: center;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   4. ACCORDION SECTION — Patients' numbered, collapsible section.
+   --------------------------------------------------------------------------- */
+
+.sn-ui.sn-accordion__section {
+  border: 1px solid var(--card-border, #e3ddd3);
+  border-radius: 0.7rem;
+  background: #fffefc;
+  overflow: visible;
+}
+
+.sn-ui.sn-accordion__section + .sn-ui.sn-accordion__section {
+  margin-top: 0.6rem;
+}
+
+.sn-ui.sn-accordion__section--invalid {
+  border-color: var(--sn-ui-danger);
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-right: 0.9rem;
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__heading {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: inherit;
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  background: none;
+  color: var(--text-primary, #263a35);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__trigger:focus-visible {
+  outline: 2px solid var(--sn-ui-control-focus);
+  outline-offset: -2px;
+  border-radius: 0.7rem;
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: rgba(23, 100, 82, 0.1);
+  color: var(--brand-primary-text, #176452);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__text {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__title {
+  color: var(--text-primary, #263a35);
+  font-size: 0.86rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__subtitle {
+  color: var(--sn-ui-muted);
+  font-size: 0.74rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: 50rem;
+  background: var(--sn-ui-danger);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__chevron {
+  flex: none;
+  color: var(--sn-ui-muted);
+  transition: transform 160ms ease;
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__chevron--open {
+  transform: rotate(180deg);
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__action {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__panel {
+  padding: 0.9rem 0.9rem 1rem;
+  border-top: 1px solid var(--card-border, #e3ddd3);
+  overflow: visible;
+}
+
+.sn-ui.sn-accordion__section .sn-accordion__panel[hidden] {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   5. FLAT SECTION — a titled block inside a dialog (Insurance, Users).
+   --------------------------------------------------------------------------- */
+
+.sn-ui.sn-section {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--card-border, #e3ddd3);
+}
+
+.sn-ui.sn-section:first-child {
+  padding-top: 0;
+}
+
+.sn-ui.sn-section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.sn-ui.sn-section--invalid {
+  border-left: 3px solid var(--sn-ui-danger);
+  padding-left: 0.75rem;
+}
+
+.sn-ui.sn-section .sn-section__head {
+  margin-bottom: 0.6rem;
+}
+
+.sn-ui.sn-section .sn-section__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.15rem;
+  color: var(--brand-primary-text, #176452);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.sn-ui.sn-section .sn-section__subtitle {
+  margin: 0;
+  color: var(--sn-ui-muted);
+  font-size: 0.76rem;
+}
+
+/* ---------------------------------------------------------------------------
+   6. DIALOG — overlay, panel, head, foot. Confirm variant with the tone icon.
+   --------------------------------------------------------------------------- */
+
+/* SweetAlert2 confirms (notify.confirm — discard / deactivate prompts) must sit
+   ABOVE .sn-dialog (z-index 2000). Swal's default container is 1060, which put
+   the "Discard unsaved changes?" box behind the Insurance form. Applied
+   globally so every module's confirm stacks correctly over any dialog. */
+.swal2-container {
+  z-index: 7000 !important;
+}
+
+.sn-ui.sn-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(20, 30, 28, 0.45);
+}
+
+.sn-ui.sn-dialog .sn-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(56rem, 100%);
+  max-height: calc(100vh - 2rem);
+  border: 1px solid var(--card-border, #e3ddd3);
+  border-radius: 0.9rem;
+  background: var(--card-bg, #fffefc);
+  box-shadow: 0 1.25rem 3rem rgba(16, 24, 40, 0.22);
+  overflow: hidden;
+}
+
+.sn-ui.sn-dialog .sn-dialog__panel--sm { width: min(34rem, 100%); }
+.sn-ui.sn-dialog .sn-dialog__panel--md { width: min(44rem, 100%); }
+.sn-ui.sn-dialog .sn-dialog__panel--lg { width: min(56rem, 100%); }
+.sn-ui.sn-dialog .sn-dialog__panel--xl { width: min(68rem, 100%); }
+
+.sn-ui.sn-dialog .sn-dialog__panel--confirm {
+  width: min(30rem, 100%);
+  max-height: none;
+}
+
+.sn-ui.sn-dialog .sn-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem 0.9rem;
+  border-bottom: 1px solid var(--card-border, #e3ddd3);
+}
+
+.sn-ui.sn-dialog .sn-dialog__panel--confirm .sn-dialog__head {
+  border-bottom: 0;
+  padding-bottom: 0.4rem;
+}
+
+.sn-ui.sn-dialog .sn-dialog__title {
+  margin: 0;
+  color: var(--text-primary, #263a35);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.sn-ui.sn-dialog .sn-dialog__subtitle {
+  margin: 0.2rem 0 0;
+  color: var(--sn-ui-muted);
+  font-size: 0.8rem;
+}
+
+.sn-ui.sn-dialog .sn-dialog__text {
+  margin: 0.25rem 0 0;
+  color: var(--sn-ui-muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.sn-ui.sn-dialog .sn-dialog__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+}
+
+.sn-ui.sn-dialog .sn-dialog__icon--danger {
+  background: #fdf3ee;
+  color: var(--sn-ui-danger);
+}
+
+.sn-ui.sn-dialog .sn-dialog__icon--warn {
+  background: #fdf8ec;
+  color: #8a5a00;
+}
+
+.sn-ui.sn-dialog .sn-dialog__icon--info {
+  background: rgba(23, 100, 82, 0.1);
+  color: var(--brand-primary-text, #176452);
+}
+
+.sn-ui.sn-dialog form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.sn-ui.sn-dialog .sn-dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 1rem 1.25rem 1.1rem;
+  overflow: auto;
+}
+
+.sn-ui.sn-dialog .sn-dialog__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--card-border, #e3ddd3);
+}
+
+.sn-ui.sn-dialog .sn-dialog__panel--confirm .sn-dialog__foot {
+  border-top: 0;
+  padding-top: 0.4rem;
+}
+
+/* ---------------------------------------------------------------------------
+   7. ALERT · PILL
+   --------------------------------------------------------------------------- */
+
+.sn-ui.sn-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0 0 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--card-border, #e3ddd3);
+  border-radius: 0.6rem;
+  background: #fffefc;
+  color: var(--text-primary, #263a35);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.sn-ui.sn-alert > .sn-icon,
+.sn-ui.sn-alert > svg {
+  flex: none;
+  margin-top: 0.15rem;
+}
+
+.sn-ui.sn-alert > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sn-ui.sn-alert--error {
+  border-color: #efc2b7;
+  background: #fdf3ee;
+  color: #8f2d1f;
+}
+
+.sn-ui.sn-alert--warn {
+  border-color: #efd9a6;
+  background: #fdf8ec;
+  color: #7a5200;
+}
+
+.sn-ui.sn-alert--ok {
+  border-color: #b6dfcf;
+  background: #eef8f3;
+  color: #0b5c43;
+}
+
+.sn-ui.sn-alert--info {
+  border-color: #c9dbd6;
+  background: #f1f7f5;
+  color: #1f4d42;
+}
+
+.sn-ui.sn-alert .sn-alert__dismiss {
+  flex: none;
+  margin-left: auto;
+}
+
+.sn-ui.sn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 50rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.sn-ui.sn-pill--ok { background: #e3f3ec; color: #0b7a57; }
+.sn-ui.sn-pill--muted { background: #ecebe7; color: #65736f; }
+.sn-ui.sn-pill--warn { background: #fdf3df; color: #8a5a00; }
+.sn-ui.sn-pill--info { background: #e7f0ee; color: #176452; }
+.sn-ui.sn-pill--danger { background: #fdf3ee; color: #b83a32; }
+
+.sn-ui.sn-pill .sn-pill__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------------------------------------------------------------------------
+   8. SNACKBAR — the transient notification stack (lifted from users.css,
+      now shared). Tones fall back to the shared palette when a module does not
+      define --usr-ok / --usr-danger / --usr-warn / --usr-info.
+   --------------------------------------------------------------------------- */
+
+.sn-ui.sn-snackbar {
+  --snack-ok: var(--usr-ok, #0b7a57);
+  --snack-danger: var(--usr-danger, #b83a32);
+  --snack-warn: var(--usr-warn, #b7791f);
+  --snack-info: var(--usr-info, #176452);
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1090;
+  display: grid;
+  gap: 0.6rem;
+  width: min(24rem, calc(100vw - 2rem));
+}
+
+.sn-ui.sn-snackbar .sn-snackbar__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--card-border, #e3ddd3);
+  border-left-width: 3px;
+  border-radius: 0.7rem;
+  background: #fffefc;
+  box-shadow: 0 0.9rem 1.8rem rgba(34, 72, 62, 0.16);
+  animation: sn-ui-toast-in 0.18s ease-out;
+}
+
+@keyframes sn-ui-toast-in {
+  from { opacity: 0; transform: translateY(0.4rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-ui.sn-snackbar .sn-snackbar__item { animation: none; }
+}
+
+.sn-ui.sn-snackbar .sn-snackbar__item--success { border-left-color: var(--snack-ok); }
+.sn-ui.sn-snackbar .sn-snackbar__item--error { border-left-color: var(--snack-danger); }
+.sn-ui.sn-snackbar .sn-snackbar__item--warning { border-left-color: var(--snack-warn); }
+.sn-ui.sn-snackbar .sn-snackbar__item--info { border-left-color: var(--snack-info); }
+
+.sn-ui.sn-snackbar .sn-snackbar__icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--text-secondary, #65736f);
+}
+
+.sn-ui.sn-snackbar .sn-snackbar__item--success .sn-snackbar__icon { color: var(--snack-ok); }
+.sn-ui.sn-snackbar .sn-snackbar__item--error .sn-snackbar__icon { color: var(--snack-danger); }
+.sn-ui.sn-snackbar .sn-snackbar__item--warning .sn-snackbar__icon { color: var(--snack-warn); }
+.sn-ui.sn-snackbar .sn-snackbar__item--info .sn-snackbar__icon { color: var(--snack-info); }
+
+.sn-ui.sn-snackbar .sn-snackbar__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sn-ui.sn-snackbar .sn-snackbar__title {
+  margin: 0;
+  color: var(--text-primary, #263a35);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sn-ui.sn-snackbar .sn-snackbar__text {
+  margin: 0.15rem 0 0;
+  color: var(--text-secondary, #65736f);
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+
+.sn-ui.sn-snackbar .sn-snackbar__close {
+  flex: none;
+  margin-top: -0.15rem;
+}
+
+@media (max-width: 575px) {
+  .sn-ui.sn-snackbar {
+    right: 0.75rem;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   9. STANDALONE DROPDOWN (SnSelect wrapper) — was sn-controls.css.
+   --------------------------------------------------------------------------- */
+
+.sn-select {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.sn-select .sn-select__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin: 0.25rem 0 0;
+  color: var(--sn-ui-danger, #b83a32);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.sn-select__menu-portal,
+div[class*='sn-select__menu'] {
+  z-index: 6000;
+}
+
+/* ---------------------------------------------------------------------------
+   TimePicker — hour : minute AM/PM
+   --------------------------------------------------------------------------- */
+.sn-time {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 0.35rem;
+}
+.sn-time__colon {
+  font-weight: 600;
+  color: #8a8378;
+}
+.sn-time .sn-select__indicators {
+  display: none;
+}
+.sn-time .sn-select__value-container {
+  padding-left: 0.55rem;
+  padding-right: 0.55rem;
+}

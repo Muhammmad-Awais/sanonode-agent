@@ -1,0 +1,69 @@
+/* Welcome page — theme tokens only, no new colours. */
+.wlc-hero {
+  padding: 22px 24px;
+  background: linear-gradient(135deg, var(--brand-primary-soft, #e3f1ec) 0%, var(--card-bg, #fffdfc) 70%);
+}
+.wlc-hero__eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary, #66756f);
+}
+.wlc-hero__title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary, #163f38);
+}
+.wlc-hero__title strong { color: var(--brand-primary, #d6531b); }
+.wlc-hero__hint { margin: 0; font-size: 13px; color: var(--text-secondary, #66756f); }
+
+.wlc-count { font-size: 12px; color: var(--text-secondary, #66756f); }
+
+.wlc-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.wlc-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--card-border, #e5ded4);
+  border-radius: 12px;
+  background: var(--card-bg, #fffdfc);
+  color: var(--text-primary, #163f38);
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.wlc-tile:hover,
+.wlc-tile:focus-visible {
+  border-color: var(--brand-primary, #d6531b);
+  box-shadow: 0 6px 18px rgba(22, 63, 56, 0.08);
+  transform: translateY(-1px);
+  color: var(--text-primary, #163f38);
+}
+.wlc-tile__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--brand-primary-soft, #e3f1ec);
+  color: var(--brand-primary-text, #176452);
+  flex: none;
+}
+.wlc-tile__icon svg { width: 20px; height: 20px; }
+.wlc-tile__body { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.wlc-tile__name { font-weight: 600; font-size: 14px; }
+.wlc-tile__group { font-size: 11.5px; color: var(--text-secondary, #66756f); }
+.wlc-tile__arrow { color: var(--text-secondary, #66756f); flex: none; }
+.wlc-tile:hover .wlc-tile__arrow { color: var(--brand-primary, #d6531b); }
+
+.wlc-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 16px; color: var(--text-secondary, #66756f); }

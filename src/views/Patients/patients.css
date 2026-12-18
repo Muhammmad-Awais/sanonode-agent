@@ -1,0 +1,4548 @@
+:root {
+  --pat-danger: #c0392b;
+  --pat-danger-soft: #fdf3ee;
+  --pat-ok: #0b7a57;
+}
+
+.sn-tabs--sub {
+  margin-bottom: 0.35rem;
+}
+
+.sn-tabs--sub .sn-tabs__list {
+  gap: 0.25rem;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.sn-tabs--sub .sn-tabs__tab {
+  padding: 0.25rem 0.65rem;
+  font-size: 0.76rem;
+  border: 1px solid var(--card-border);
+  background: #fffefc;
+}
+
+.sn-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}.sn-tabs__tab--error { border-color: var(--pat-danger); }
+.sn-tabs__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: 50rem;
+  background: var(--pat-danger);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.sn-th__sort {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.55;
+}
+
+.sn-th__sort:hover,
+.sn-th__sort--active {
+  opacity: 1;
+  color: var(--brand-primary-text);
+}
+
+.sn-row--inactive > td {
+  background: #fbf8f4;
+}
+
+.sn-icon-danger:hover:not(:disabled) {
+  background: var(--pat-danger-soft);
+  color: var(--pat-danger);
+}
+
+.sn-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--card-border);
+  background: rgba(255, 253, 252, 0.9);
+}
+
+.sn-dirty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--action-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.sn-dirty__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--action-primary);
+}
+
+.patient-module .pat-pagebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 1.1rem;
+  border-top: 1px solid var(--card-border, #e5ded4);
+  background: var(--card-bg, #fffdfc);
+}
+
+.patient-module .pat-pagebar__status {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.patient-module .pat-pagebar__info,
+.patient-module .pat-pagebar__note {
+  margin: 0;
+  color: var(--text-muted, #6b7a76);
+  font-size: 0.8rem;
+}
+
+.patient-module .pat-pagebar__info b {
+  color: var(--text-primary, #163f38);
+  font-weight: 600;
+}
+
+.patient-module .pat-pagebar__busy {
+  color: var(--text-muted, #6b7a76);
+}
+
+.patient-module .pat-pagebar__note {
+  font-size: 0.74rem;
+}
+
+.patient-module .pat-pagebar__right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-left: auto;
+}
+
+.patient-module .pat-pagebar__rows {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--text-muted, #6b7a76);
+  font-size: 0.8rem;
+}
+
+.patient-module .pat-pagebar__size {
+  /* react-select needs more room than a native select for its value and indicator. */
+  width: 5.25rem;
+  min-width: 5.25rem;
+}
+
+.patient-module .pat-pagebar__size .sn-field {
+  width: 100%;
+  margin: 0;
+}
+
+.patient-module .pat-pagebar__size .sn-field__label {
+  display: none;
+}
+
+/* The eligibility provider is read-only and should not show a dropdown arrow. */
+.patient-module .pat-el__provider-field .sn-select__indicators {
+  display: none !important;
+}
+
+.patient-module .pat-pagebar__pages {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.patient-module .pat-pagebar__dots {
+  min-width: 1.25rem;
+  color: var(--text-muted, #6b7a76);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.patient-module .pat-pagebar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--card-border, #e5ded4);
+  border-radius: 0.5rem;
+  background: var(--card-bg, #fff);
+  color: var(--text-primary, #163f38);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.patient-module .pat-pagebar__btn--nav {
+  padding: 0 0.7rem;
+  font-weight: 600;
+}
+
+.patient-module .pat-pagebar__btn:hover:not(:disabled):not(.is-current) {
+  border-color: var(--action-primary, #0b7a57);
+  background: var(--brand-primary-soft, #e9f3ef);
+  color: var(--action-primary, #0b7a57);
+}
+
+.patient-module .pat-pagebar__btn.is-current {
+  border-color: var(--action-primary, #0b7a57);
+  background: var(--action-primary, #0b7a57);
+  color: #fff;
+  font-weight: 600;
+  cursor: default;
+}
+
+.patient-module .pat-pagebar__btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.patient-module .pat-pagebar__btn:focus-visible {
+  outline: 2px solid var(--action-border, var(--action-primary, #0b7a57));
+  outline-offset: 1px;
+}
+
+.pat-empty__title {
+  margin: 0 0 0.25rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.sn-empty__text {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.sn-ins__problem {
+  margin: 0 0 1rem;
+}
+
+.sn-ins__problem .sn-alert {
+  margin-bottom: 0.5rem;
+}
+
+.sn-ins__coverage {
+  margin-bottom: 1rem;
+}
+
+.sn-ins__coverage-grid {
+  gap: 0.9rem 1rem;
+}
+
+.sn-ins__active-slot {
+  display: flex;
+  align-items: flex-end;
+}
+
+.sn-ins__authorization {
+  margin-top: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 0.65rem;
+  background: #fffefc;
+}
+
+.sn-ins__authorization-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.sn-ins__authorization-title {
+  margin: 0;
+  color: var(--brand-primary-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.sn-ins__authorization-fields {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.sn-ins__auth-row {
+  gap: 0.6rem 1rem;
+}
+
+@media (max-width: 767.98px) {
+  .patient-module .pat-pagebar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .patient-module .pat-pagebar__right {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .sn-form-foot {
+    padding: 0.75rem;
+  }
+
+  .patient-module .pat-pagebar__right {
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+}
+
+.patient-module {
+  --patient-control-height: 2.55rem;
+  --patient-control-border: #d8d4cb;
+  --patient-control-hover: #bdb8ae;
+  --patient-control-surface: #fffefc;
+  --patient-control-disabled: #f5f3ef;
+  --patient-control-focus: var(--action-border, #b64b20);
+  --patient-control-danger: #b83a32;
+  --patient-control-danger-soft: #fff8f6;
+  --patient-label-color: var(--text-primary, #263a35);
+  --patient-muted-color: var(--text-secondary, #65736f);
+  --patient-field-gap: 0.25rem;
+  --patient-error-space: 1.15rem;
+  /* Row gap halved (round 14): the shared form layer uses the same value. */
+  --patient-grid-gap: 0.55rem;
+  --patient-grid-column-gap: 1.25rem;
+}
+
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field {
+  display: flex;
+  flex-direction: column;
+  align-content: start;
+  align-self: start;
+  gap: var(--patient-field-gap);
+  min-width: 0;
+}.patient-module :is(.patient-demographics-form, .insurance-form) .sn-form-grid { grid-auto-flow: row dense; align-items: start; }.patient-module :is(.patient-demographics-form, .insurance-form) .sn-form-grid > :is(.sn-field, .sn-field--half):only-child {
+  grid-column: 1 / -1;
+}
+
+.patient-module :is(.patient-demographics-form, .insurance-form) .sn-form-grid > .sn-field:has(textarea) {
+  grid-column: 1 / -1;
+}.patient-module .sn-filters__grid,
+.patient-module .sn-filters__more-body {
+  row-gap: 0.55rem;
+  column-gap: 1.1rem;
+}
+
+.patient-module .sn-filters__grid--secondary {
+  margin-top: 0.3rem;
+}
+
+.patient-module .sn-filters__head {
+  padding-bottom: 0.65rem;
+  border-bottom: 0;
+}
+
+.patient-module .sn-filters__grid--primary {
+  margin-bottom: 0;
+}
+
+.patient-module .sn-filters__grid--secondary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 0.9rem;
+}
+
+.patient-module .sn-filters__more-cell {
+  grid-column: 3 / -1;
+  align-self: end;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.patient-module .sn-filters__more-cell .pat-filters__settings {
+  width: var(--patient-control-height);
+  min-width: var(--patient-control-height);
+  height: var(--patient-control-height);
+}
+
+@media (max-width: 760px) {
+  .patient-module .sn-filters__grid--secondary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .patient-module .sn-filters__more-cell {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .patient-module .sn-filters__grid--secondary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.patient-module .sn-filters__foot-actions {
+  row-gap: 0.5rem;
+  justify-content: flex-end;
+}.patient-module .sn-filters__foot-status {
+  gap: 0;
+}
+
+.patient-module .sn-filters__foot.is-stacked {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+@media (max-width: 640px) {
+  .patient-module .sn-filters__foot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: stretch;
+  }}
+
+.patient-module .sn-filters__more-body {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.55rem 1.1rem;
+  margin-top: 0.3rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--card-border);
+}
+
+.patient-module .sn-filters__more-body[hidden] {
+  display: none;
+}
+
+.patient-module .sn-filters__foot-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.patient-module .sn-filters__more .sn-icon {
+  transition: transform 160ms ease;
+}
+
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field__label {
+  margin: 0;
+  color: var(--patient-label-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field__label > span[aria-hidden='true'] {
+  color: var(--patient-control-danger);
+}/* One control height across text, date and select. react-select already sits at
+   --patient-control-height; without this the plain inputs render ~4px shorter and
+   the filter grid goes ragged. Textareas keep their own height. */
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field :is(input.form-control, select.form-select) {
+  height: var(--patient-control-height);
+}
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field :is(.form-control, .form-select) { width: 100%; min-width: 0; padding: 0.5rem 0.75rem; border: 1px solid var(--patient-control-border); border-radius: 0.6rem; color: var(--patient-label-color); line-height: 1.35; transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease; }.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field textarea.form-control { resize: vertical; }
+
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field :is(.form-control, .form-select):focus { outline: none; }.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field--invalid .form-control,
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field--invalid .form-select,
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field--invalid .sn-select__control,
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field--invalid .sn-input-group {
+  border-color: var(--patient-control-danger);
+  background-color: var(--patient-control-danger-soft);
+}
+
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field--invalid .form-control:focus,
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field--invalid .form-select:focus,
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field--invalid .sn-select__control--is-focused {
+  border-color: var(--patient-control-danger);
+  box-shadow: 0 0 0 0.2rem rgba(184, 58, 50, 0.12);
+}.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field--invalid :is(.form-control, .form-select):focus,
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field :is(.form-control, .form-select).is-invalid:focus {
+  border-color: var(--patient-control-danger);
+  box-shadow: 0 0 0 0.2rem rgba(184, 58, 50, 0.12);
+}
+
+.patient-module :is(.patient-demographics-form, .insurance-form) .input-group > .form-control {
+  width: 1%;
+}
+
+.patient-module :is(.patient-demographics-form, .insurance-form) .sn-field .input-group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+.patient-module :is(.patient-demographics-form, .insurance-form) .sn-field .input-group > .form-control {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}.patient-module :is(.patient-demographics-form, .insurance-form) .sn-field .input-group > .btn { display: inline-flex; align-items: center; justify-content: center; width: var(--patient-control-height); min-width: var(--patient-control-height); height: var(--patient-control-height); margin-left: -1px; padding: 0; border: 1px solid var(--patient-control-border); border-radius: 0 0.6rem 0.6rem 0; line-height: 1; transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease; }.patient-module :is(.patient-demographics-form, .insurance-form) .sn-field .input-group > .btn:hover:not(:disabled) { color: var(--patient-label-color); }.patient-module :is(.patient-demographics-form, .insurance-form) .sn-field .input-group > .btn:focus-visible { z-index: 2; outline: none; }.patient-module :is(.patient-demographics-form, .insurance-form) .sn-field .input-group > .btn:disabled { color: var(--patient-muted-color); cursor: not-allowed; }
+.patient-module :is(.patient-demographics-form, .insurance-form) .sn-field .input-group > .btn svg {
+  flex: none;
+  display: block;
+}.patient-module :is(.patient-demographics-form, .insurance-form) .sn-field--invalid .input-group > .btn { color: var(--patient-control-danger); }
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field__error:empty {
+  display: none;
+}
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field__error {
+  margin: 0;
+  color: var(--patient-control-danger);
+  font-weight: 500;
+}
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field__help {
+  color: var(--patient-muted-color);
+}
+
+.patient-module :is(.patient-demographics-form, .insurance-form) .form-check {
+  min-height: var(--patient-control-height);
+  margin: 0;
+  align-items: center !important;
+  color: var(--patient-label-color);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.patient-module :is(.patient-demographics-form, .insurance-form) .form-check-input {
+  flex: none;
+  margin-top: 0 !important;
+}
+
+.patient-module .patient-form-tabs {
+  min-width: 0;
+}
+
+.patient-module .patient-form-tabs .sn-tabs__list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  max-width: 100%;
+  padding: 0.3rem;
+  border: 1px solid #e5e1d9;
+  border-radius: 0.8rem;
+  background: #f6f5f1;
+}
+
+.patient-module .patient-form-tabs .sn-tabs__tab {
+  display: inline-flex;
+  min-height: 2.45rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.58rem;
+  background: transparent;
+  color: var(--patient-muted-color);
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, color 140ms ease;
+}
+
+.patient-module .patient-form-tabs .sn-tabs__tab:hover:not(:disabled):not([aria-selected='true']) {
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--patient-label-color);
+}
+
+.patient-module .patient-form-tabs .sn-tabs__tab[aria-selected='true'] {
+  border-color: #e1ddd4;
+  background: #fff;
+  color: var(--brand-primary-text, #176452);
+  box-shadow: 0 1px 3px rgba(38, 58, 53, 0.1);
+}
+
+.patient-module .patient-form-tabs .sn-tabs__tab--error {
+  color: var(--patient-control-danger);
+}
+
+.patient-module .patient-form-tabs .sn-tabs__tab:focus-visible {
+  outline: 2px solid var(--patient-control-focus);
+  outline-offset: 2px;
+}
+
+.patient-module .patient-form-tabs .sn-tabs__tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 480px) {
+  .patient-module .patient-form-tabs .sn-tabs__list {
+    display: flex;
+    width: 100%;
+  }
+
+  .patient-module .patient-form-tabs .sn-tabs__tab {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field :is(.form-control, .form-select),
+  .patient-module .patient-form-tabs .sn-tabs__tab {
+    transition: none;
+  }
+}
+
+.patient-module .sn-card {
+  min-width: 0;
+}
+
+.pat-col--expand {
+  width: 3rem;
+  padding-right: 0;
+  text-align: center;
+}
+
+.pat-expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  background: #fffefc;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.pat-expand:hover {
+  border-color: #bdb8ae;
+}
+
+.pat-expand:focus-visible {
+  outline: 2px solid var(--action-border);
+  outline-offset: 2px;
+}
+
+.pat-expand svg {
+  transition: transform 0.18s ease;
+}
+
+.pat-expand--open {
+  border-color: var(--action-border);
+  background: #eaf2ee;
+  color: var(--action-primary);
+}
+
+.pat-expand--open svg {
+  transform: rotate(180deg);
+}
+
+.pat-row--open > td {
+  border-bottom-color: transparent;
+}
+
+.pat-detail-tr > td {
+  padding: 0;
+  background: #fbfaf7;
+}
+
+.pat-detail {
+  position: sticky;
+  left: 0;
+  box-sizing: border-box;
+  padding: 0.9rem 1rem 1rem 1.15rem;
+  border-left: 3px solid #cfd9d3;
+}
+
+.pat-detail__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.pat-detail__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.pat-detail__name {
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.pat-detail__id {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--patient-muted-color);
+}
+
+.pat-detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+}
+
+.pat-detail__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.73rem;
+  color: var(--patient-muted-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.pat-detail__settings {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  color: var(--patient-muted-color);
+}
+
+.pat-detail__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pat-detail__facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pat-detail__fact {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed #e2ded5;
+}
+
+.pat-detail__fact:last-child {
+  border-bottom: 0;
+}
+
+.pat-detail__fact-n {
+  flex: none;
+  min-width: 1.1rem;
+  color: #9aa39d;
+  font-size: 0.68rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.pat-detail__pairs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 1.6rem;
+  min-width: 0;
+}
+
+.pat-detail__break {
+  flex: 1 1 100%;
+  height: 0;
+}
+
+.pat-detail__pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.35rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pat-detail__label {
+  flex: none;
+  white-space: nowrap;
+  font-size: 0.76rem;
+  color: var(--patient-muted-color);
+}
+
+.pat-detail__value {
+  font-size: 0.82rem;
+  font-weight: 550;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.pat-detail__value--empty {
+  color: #a9b1ac;
+  font-weight: 400;
+}
+
+.pat-detail__value--mask {
+  letter-spacing: 0.08em;
+}
+
+.patient-module .pat-detail__reveal {
+  font-weight: 600;
+}
+
+.pat-detail__reveal {
+  margin-left: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--action-primary);
+  font-size: 0.7rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.pat-detail__reveal:focus-visible {
+  outline: 2px solid var(--action-border);
+  outline-offset: 2px;
+}
+
+.pat-detail__state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--patient-muted-color);
+}
+
+.pat-detail__state--error {
+  color: var(--pat-danger);
+}
+
+.pat-detail__retry {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+.pat-filters__settings {
+  white-space: nowrap;
+}
+
+.pat-filters__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.2rem;
+  padding: 0 0.32rem;
+  border-radius: 0.4rem;
+  background: #e7ece8;
+  color: #3f5750;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.pat-ds__panel {
+  width: min(58rem, 100%);
+  max-height: min(88vh, 52rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.pat-ds__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pat-ds__close {
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  color: var(--patient-muted-color);
+}
+
+.pat-ds__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.25rem 0.35rem;
+}
+
+.pat-ds__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.78rem;
+}
+
+/* The field groups are ordinary content. This used to be a second scroll box
+   inside the dialog body, with `height: 100%` against a parent that had no fixed
+   height — that is why the last groups could not be reached. */
+.pat-ds__body {
+  padding: 0.6rem 1.25rem 0.9rem;
+}
+
+.pat-ds__group {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--card-border);
+}
+
+.pat-ds__group:first-child {
+  border-top: 0;
+}
+
+.pat-ds__legend {
+  display: flex;
+  float: none;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.55rem 0 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--patient-muted-color);
+}
+
+.pat-ds__legend-count {
+  margin-left: auto;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #9aa39d;
+  font-variant-numeric: tabular-nums;
+}
+
+.pat-ds__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.15rem 1.1rem;
+}
+
+.pat-ds__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.28rem 0.4rem;
+  border-radius: 0.4rem;
+}
+
+.pat-ds__row:hover {
+  background: #fbfaf7;
+}
+.pat-ds__check {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.12rem 0;
+}
+.pat-ds__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: none;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: #eef1f7;
+  color: #46566f;
+  font-size: 0.63rem;
+  font-weight: 650;
+}
+
+.pat-ds__empty {
+  margin: 0.5rem 0;
+  font-size: 0.8rem;
+  color: var(--patient-muted-color);
+}
+
+.pat-ds__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pat-ds__hint {
+  font-size: 0.74rem;
+  color: var(--patient-muted-color);
+}
+
+@media (max-width: 640px) {
+  .pat-filters__settings-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pat-detail {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  .pat-detail__fact {
+    display: block;
+  }
+
+  .pat-detail__fact-n {
+    display: inline-block;
+    margin-right: 0.35rem;
+  }
+
+  .pat-detail__pairs {
+    display: block;
+    padding-left: 1.3rem;
+  }
+
+  .pat-detail__pair {
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .pat-detail__label {
+    display: block;
+    white-space: normal;
+  }
+
+  .pat-ds__legend {
+    align-items: flex-start;
+  }
+
+  .pat-ds__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.patient-module .sn-filters__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.patient-module .sn-filters__title-block {
+  min-width: 0;
+}
+
+.patient-module .sn-filters__title {
+  margin: 0;
+  color: var(--text-primary);
+  /* Round 34: the heading was 1.15rem — noticeably smaller than the shared
+     page title (1.32rem in sn-density, 1.4rem in sanonode-modules). It now
+     matches the shared page title so the screen has one heading size. */
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.patient-module .sn-filters__subtitle {
+  margin: 0.15rem 0 0;
+  color: var(--patient-muted-color);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.patient-module .sn-filters__head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.patient-module .sn-card__body > .sn-filters {
+  padding: 0.15rem 0 0;
+}
+
+.patient-module .patient-field {
+  gap: 0.3rem;
+}
+
+.patient-module .patient-field__control {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.patient-module .patient-field__hint {
+  position: absolute;
+  right: 0.4rem;
+  bottom: calc(100% + 0.15rem);
+  z-index: 2;
+  margin: 0;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.35rem;
+  background: #fdf3ee;
+  color: var(--patient-control-danger);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+.patient-module .patient-field > .sn-field__error:empty {
+  display: none;
+} .sn-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  background: none;
+  color: var(--patient-muted-color);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.patient-module .sn-tabs__tab--active {
+  border-color: var(--card-border);
+  background: #fffefc;
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+}
+
+.pat-ds__legend-num {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 0.35rem;
+  background: #e9e5dc;
+  color: #55605c;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.pat-ds__count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.35rem;
+  margin: 0;
+  padding: 0.45rem 1.25rem 0;
+  border-top: 1px solid var(--card-border);
+  font-size: 0.74rem;
+  color: var(--patient-muted-color);
+}
+
+.pat-ds__count strong {
+  color: var(--text-primary);
+}
+
+.pat-ds__count-scope {
+  color: #9aa39d;
+}
+
+.pat-ds__grid {
+  padding: 0.15rem 0 0;
+}
+
+.pat-ds__row {
+  min-height: 1.9rem;
+}
+.pat-ds__check .sn-check__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pat-ds__group {
+  padding-bottom: 0.15rem;
+}
+
+.pat-ds__tag {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .patient-module .sn-filters__head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .patient-module .sn-filters__grid,
+  .patient-module .sn-filters__more-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pat-ds__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pat-ds__check .sn-check__label {
+    white-space: normal;
+    overflow: visible;
+  }
+}
+
+.patient-module .sn-ins__coverage-grid,
+.patient-module :is(.insurance-form, .patient-demographics-form) .sn-form-grid.sn-ins__coverage-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.patient-module :is(.patient-demographics-form, .insurance-form) .patient-field {
+  gap: 0.3rem;
+}
+
+.patient-module :is(.patient-demographics-form, .insurance-form) .patient-field__control {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.patient-module :is(.patient-demographics-form, .insurance-form) .patient-field > .sn-field__error:empty {
+  display: none;
+}
+.patient-module :is(.patient-demographics-form, .insurance-form) .patient-field .sn-field__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem;
+}.patient-module :is(.patient-demographics-form, .insurance-form) .sn-form-grid { align-items: start; }
+.patient-module :is(.patient-demographics-form, .insurance-form) .sn-form-grid > .patient-field,
+.patient-module :is(.patient-demographics-form, .insurance-form) .sn-form-grid > .sn-field--half {
+  grid-column: auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.patient-module :is(.patient-demographics-form, .insurance-form) .sn-form-grid > .patient-field:only-child,
+.patient-module :is(.patient-demographics-form, .insurance-form) .sn-form-grid > .patient-field:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+.patient-module :is(.patient-demographics-form, .insurance-form) .patient-field .sn-input-group,
+.patient-module :is(.patient-demographics-form, .insurance-form) .patient-field .insurance-select,
+/* The shared kit exposes `.sn-select__control`; a generated hash class would
+   break on any react-select upgrade, so a dropdown is sized through the class
+   the kit actually owns. */
+.patient-module .patient-field .sn-select__control {
+  width: 100%;
+  min-width: 0;
+}
+
+.patient-module :is(.patient-demographics-form, .insurance-form) .patient-field .sn-input-group__control {
+  width: 100%;
+}
+
+.patient-module :is(.patient-demographics-form, .insurance-form) .patient-field .sn-field__required {
+  color: var(--patient-control-danger);
+  font-weight: 700;
+}
+
+.patient-module :is(.patient-demographics-form, .insurance-form) .patient-field .sn-field__help {
+  margin: 0.1rem 0 0;
+  color: var(--patient-muted-color);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.patient-module .pat-detail-tr__cell {
+  max-width: 0;
+  padding: 0;
+  white-space: normal;
+}
+
+.patient-module .pat-detail__pair {
+  max-width: 100%;
+}
+
+.patient-module .pat-detail__value {
+  display: inline;
+}
+
+@media (max-width: 900px) {
+  .patient-module :is(.patient-demographics-form, .insurance-form) .sn-form-grid,
+  .patient-module .sn-ins__coverage-grid,
+  .patient-module :is(.insurance-form, .patient-demographics-form) .sn-form-grid.sn-ins__coverage-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+@media (max-width: 640px) {
+  .patient-module .pat-detail {
+    position: sticky;
+    left: 0;
+    box-sizing: border-box;
+    width: min(100vw - 2rem, 100%);
+    max-width: min(100vw - 2rem, 100%);
+  }
+}
+
+.patient-module :is(.insurance-form, .patient-demographics-form) .sn-form-grid.sn-ins__coverage {
+  display: block;
+  grid-template-columns: none;
+}
+
+.patient-module .sn-ins__coverage-grid,
+.patient-module :is(.insurance-form, .patient-demographics-form) .sn-form-grid.sn-ins__coverage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.05rem var(--patient-grid-column-gap);
+}
+
+@media (max-width: 900px) {
+  .patient-module .sn-ins__coverage-grid,
+  .patient-module :is(.insurance-form, .patient-demographics-form) .sn-form-grid.sn-ins__coverage-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.patient-module .insurance-form .sn-alert {
+  margin-bottom: 1rem;
+}
+
+.patient-module .insurance-form .sn-tabs--sub {
+  margin-bottom: 0.9rem;
+}
+
+.patient-module .sn-ins__coverage-grid > *,
+.patient-module :is(.insurance-form, .patient-demographics-form) .sn-form-grid.sn-ins__coverage-grid > * {
+  min-width: 0;
+  width: 100%;
+}
+
+.patient-module .sn-ins__coverage-grid + .sn-ins__coverage-grid {
+  margin-top: var(--patient-grid-gap);
+}
+
+.patient-module .sn-ins__coverage-grid > .insurance-field--check,
+.patient-module .sn-ins__coverage-grid > .sn-field:has(.form-check) {
+  display: flex;
+  align-items: center;
+  min-height: var(--patient-control-height);
+}
+
+.patient-module .insurance-field--check .form-check,
+.patient-module .sn-ins__coverage-grid .form-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--patient-control-height);
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--patient-label-color);
+}
+
+.patient-module .sn-ins__coverage-grid .form-check-input {
+  flex: none;
+  margin: 0;
+}
+
+.patient-module .sn-ins__authorization-fields {
+  display: block;
+}
+
+.patient-module .sn-ins__auth-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--patient-grid-gap) var(--patient-grid-column-gap);
+}
+
+.patient-module .sn-ins__auth-row > * {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .patient-module .sn-ins__authorization-fields,
+  .patient-module .sn-ins__auth-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}/* The reveal button is laid out as the input's sibling (rule further down, under
+   "social security number"): one control height, joined to the field, sitting on
+   the same line. It is deliberately NOT absolutely positioned — the absolute
+   model put the eye on top of the last characters of the value. */
+.patient-module .patient-field .sn-input-group.input-group {
+  flex-wrap: nowrap;
+}
+.patient-module .sn-tabs__list {
+  flex-wrap: wrap;
+}
+
+.patient-module .sn-tabs__tab {
+  min-width: 0;
+}
+
+@media (max-width: 400px) {
+  .patient-module .sn-tabs__tab {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.78rem;
+  }
+}
+
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) .sn-field__optional,
+.patient-module .patient-field .sn-field__optional {
+  display: none !important;
+}
+
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) :is(.sn-field__error, .sn-field__help, .sn-field__hint, .patient-field-hint) {
+  margin: 0 !important;
+  padding: 0;
+  min-height: 0 !important;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) :is(.sn-field__error, .sn-field__hint, .patient-field-hint):empty,
+.patient-module :is(.sn-filters, .patient-demographics-form, .insurance-form) :is(.sn-field__error, .sn-field__hint, .patient-field-hint)[hidden] {
+  display: none !important;
+  min-height: 0 !important;
+}
+.patient-module .sn-filters__grid .patient-field,
+.patient-module .sn-filters__grid .sn-field {
+  gap: 0.3rem;
+}
+
+.patient-module .patient-form-tabs .sn-tabs__list {
+  border-color: var(--card-border, #e3ded4);
+  background: #f4f1ea;
+  box-shadow: none;
+}
+
+.patient-module .patient-form-tabs .sn-tabs__tab {
+  background: transparent;
+  border-color: transparent;
+  color: var(--patient-muted-color);
+}
+
+.patient-module .patient-form-tabs .sn-tabs__tab[aria-selected='true'] {
+  background: #fff;
+  border-color: var(--card-border, #e3ded4);
+  color: var(--action-primary);
+  box-shadow: 0 1px 2px rgba(34, 72, 62, 0.08);
+}
+
+.patient-module .patient-form-tabs .sn-tabs__tab--error {
+  background: #fdf1ee;
+  border-color: #f0cfc7;
+}
+
+.patient-module .insurance-form .sn-tabs--sub .sn-tabs__list {
+  padding: 0.25rem;
+  border: 1px solid #ded8cc;
+  border-radius: 0.7rem;
+  background: linear-gradient(180deg, #f4f1e9 0%, #ece8de 100%);
+}
+
+.patient-module .insurance-form .sn-tabs--sub .sn-tabs__tab {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--patient-muted-color);
+  font-weight: 600;
+}
+
+.patient-module .insurance-form .sn-tabs--sub .sn-tabs__tab[aria-selected='true'] {
+  border-color: #d8d1c2;
+  background: #fff;
+  color: var(--brand-primary-text, #176452);
+  box-shadow: 0 2px 5px rgba(38, 58, 53, 0.12);
+}
+
+.patient-module .patient-form-tabs .sn-tabs__tab:disabled {
+  background: rgba(255, 255, 255, 0.35);
+}
+.patient-module .sn-accordion__section:not(.sn-accordion__section--open) .sn-accordion__trigger {
+  border-radius: 0.7rem;
+}
+.patient-module .sn-accordion__trigger:hover {
+  background: linear-gradient(180deg, #f7f2e8 0%, #efeade 100%);
+}.patient-module .sn-accordion__index { border: 1px solid #d5e3d9; }
+.patient-module .patient-form__close.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  background: var(--action-primary, #b64b20);
+  color: #fff;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.patient-module .patient-form__close.btn-icon:hover:not(:disabled) {
+  background: var(--action-primary-hover, #9c3f1a);
+  box-shadow: 0 3px 8px rgba(182, 75, 32, 0.28);
+}
+
+.patient-module .patient-form__close.btn-icon:focus-visible {
+  outline: 2px solid var(--patient-control-focus);
+  outline-offset: 2px;
+}
+
+.patient-module .patient-form__close.btn-icon:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.patient-module .pat-detail-tr > td,
+.patient-module .pat-detail-tr__cell {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: #fbfaf7;
+}
+
+.patient-module .pat-detail {
+  position: static;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  border-left: 0;
+  background: #fcfbf8;
+}
+
+.patient-module .pat-detail__list,
+.patient-module .pat-detail__head {
+  box-sizing: border-box;
+}
+
+.patient-module .pat-detail__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 0 2rem;
+  padding: 0 1rem 0.5rem;
+}
+
+.patient-module .pat-detail__pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  align-self: start;
+  min-width: 0;
+  padding: 0.34rem 0;
+}
+
+.patient-module .pat-detail__label {
+  color: var(--patient-label-color, #263a35);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.patient-module .pat-detail__value-cell {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.patient-module .pat-detail__value {
+  display: inline;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.patient-module .pat-detail__value--empty {
+  color: #a7afaa;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.patient-module .pat-detail__reveal {
+  margin-left: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+@media (max-width: 1180px) {
+  .patient-module .pat-detail__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .patient-module .pat-detail__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .patient-module .pat-detail {
+    position: sticky;
+    left: 0;
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  .patient-module .pat-detail__list,
+  .patient-module .pat-detail__head {
+    padding-right: 0.85rem;
+    padding-left: 0.85rem;
+  }
+}
+
+.patient-module table:has(.pat-detail-tr),
+.patient-module .sn-table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.patient-module tr.pat-detail-tr {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.patient-module tr.pat-detail-tr > td,
+.patient-module .pat-detail-tr__cell {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  width: 100%;
+  max-width: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.patient-module .pat-detail-tr__cell > .pat-detail {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  width: 100%;
+  max-width: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.patient-module .pat-detail-tr > td > *,
+.patient-module .pat-detail-tr__cell > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  border-radius: 0 !important;
+}
+
+.patient-module .pat-detail__list {
+  margin: 0;
+  padding: 0 0.85rem 0.45rem;
+}
+
+.patient-module .pat-detail__state,
+.patient-module .pat-detail__groups {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .patient-module .pat-detail-tr__cell > .pat-detail {
+    position: sticky;
+    left: 0;
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+}
+
+.patient-module .pat-detail,
+.patient-module .pat-detail__head {
+  background: var(--patient-control-surface, #fffefc);
+  box-shadow: inset 0 0 0 1px var(--patient-control-border, #d8d4cb);
+}
+
+.patient-module .pat-detail__head {
+  background: #f6f3ed;
+  box-shadow: inset 0 1px 0 0 var(--patient-control-border, #d8d4cb), inset 0 -1px 0 0 #e3ded4;
+}
+
+.patient-module .pat-detail__provider {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.15rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid #e3ded4;
+  border-radius: 999px;
+  background: var(--patient-control-surface, #fffefc);
+  color: var(--text-primary, #263a35);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.patient-module .pat-detail__provider .sn-icon {
+  color: var(--patient-muted-color);
+}
+
+.patient-module .pat-detail__name {
+  color: var(--text-primary, #263a35);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.patient-module .pat-detail__id {
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  background: #f1eee7;
+  color: #55605c;
+  font-size: 0.72rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.patient-module .pat-detail__chip {
+  color: var(--text-primary, #263a35);
+  font-size: 0.78rem;
+  font-weight: 550;
+}
+
+.patient-module .pat-detail__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin: 0;
+  padding: 0 0.85rem 0.8rem;
+}
+
+.patient-module .pat-detail__pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.32rem 0;
+}
+
+.patient-module .pat-detail__pair--wide {
+  grid-column: 1 / -1;
+}
+
+.patient-module .pat-detail__label {
+  display: block;
+  flex: none;
+  white-space: normal;
+  color: var(--patient-label-color, #263a35);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.patient-module .pat-detail__value {
+  color: var(--text-primary, #263a35);
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.patient-module .pat-detail__value--empty {
+  color: #9aa39d;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.patient-module .pat-detail__value--mask {
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+.patient-module .pat-detail__reveal {
+  margin-left: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--action-primary, #b64b20);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.patient-module table:has(.pat-detail-tr) tbody tr:hover,
+.patient-module table:has(.pat-detail-tr) tbody tr:focus-within,
+.patient-module table:has(.pat-detail-tr) tbody tr.pat-detail-tr:hover,
+.patient-module tr.pat-detail-tr:hover > td,
+.patient-module tr.pat-detail-tr:focus-within > td,
+.patient-module .pat-detail-tr__cell:hover,
+.patient-module .pat-detail-tr__cell:focus-within,
+.patient-module .pat-detail:hover,
+.patient-module .pat-detail:focus-within {
+  background: transparent !important;
+  box-shadow: none;
+}
+
+.patient-module .pat-detail__pair:hover {
+  background: transparent;
+}
+
+.patient-module .pat-detail__label:hover,
+.patient-module .pat-detail__value:hover {
+  background-color: transparent;
+}
+
+@media (max-width: 1180px) {
+  .patient-module .pat-detail__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .patient-module .pat-detail__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .patient-module .pat-detail__pair {
+    padding: 0.38rem 0;
+  }
+}
+
+.patient-module .sn-filters__head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Round 34: Refresh and New Patient are a matched pair, so they share one
+   height and one horizontal padding. The height uses the module's control
+   height token — the same 2.55rem the filter fields use — which keeps the
+   header in step with the form underneath it. */
+.patient-module .sn-filters__head-actions .btn {
+  min-height: var(--patient-control-height, 2.55rem);
+  padding: 0 1.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Round 34 — the authorization row's Save button sits at the END of the row,
+   right-aligned under the last field, not in the row header. */
+.patient-module .sn-ins__authorization-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.patient-module .sn-ins__authorization-foot .btn {
+  min-height: 2.15rem;
+}
+
+@media (max-width: 560px) {
+  .patient-module .sn-ins__authorization-foot .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.patient-module .pat-filters__settings:hover:not(:disabled) {
+  color: var(--action-primary);
+  border-color: var(--action-primary);
+}
+
+.patient-module .pat-filters__settings .sn-icon {
+  margin: 0;
+}
+
+.patient-module .sn-filters__foot-actions {
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .patient-module .sn-filters__head-actions {
+    width: 100%;
+  }
+  .patient-module .sn-filters__head-actions .pat-filters__settings,
+  .patient-module .sn-filters__head-actions .btn-icon {
+    flex: 0 0 auto;
+  }
+}
+
+.patient-module .sn-filters__grid--secondary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  margin-top: 0.3rem;
+}
+.patient-module .sn-filters__grid--secondary > .sn-filters__more-cell {
+  grid-column: 3 / -1;
+  align-self: end;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.patient-module .pat-filters__settings,
+.patient-module .sn-filters__grid--secondary .pat-filters__settings {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--patient-control-height, 2.55rem);
+  min-width: var(--patient-control-height, 2.55rem);
+  height: var(--patient-control-height, 2.55rem);
+  padding: 0;
+  border-radius: 0.5rem;
+  color: var(--patient-muted-color);
+}
+
+.patient-module .sn-filters__more-body {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+@media (max-width: 760px) {
+  .patient-module .sn-filters__grid--secondary {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .patient-module .sn-filters__grid--secondary > .sn-filters__more-cell {
+    grid-column: 1 / -1;
+  }
+
+  .patient-module .sn-filters__more-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .patient-module .sn-filters__grid--secondary,
+  .patient-module .sn-filters__more-body {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+.patient-module .pat-detail__list {
+  padding-bottom: 1.15rem;
+}
+
+.patient-module .pat-detail__list::after {
+  content: "";
+  grid-column: 1 / -1;
+  display: block;
+  height: 0;
+  margin-top: 0.35rem;
+  border-bottom: 2px solid color-mix(in srgb, var(--action-primary, #b64b20) 38%, #ffffff);
+  border-radius: 2px;
+}
+
+.patient-module .pat-detail {
+  border-bottom: 1px solid #dcd6ca;
+  border-radius: 0 0 0.55rem 0.55rem;
+  overflow: hidden;
+}
+
+.patient-module .pat-detail__state {
+  margin: 0;
+  padding: 0.55rem 0.85rem 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .patient-module .pat-detail__who {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+
+  .patient-module .pat-detail__provider {
+    margin-left: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.patient-module .pat-detail__list {
+  padding-top: 0.35rem;
+}
+
+.patient-module .pat-panel,
+.patient-module .pat-ins__panel {
+  /* The form sits inside .pat-dialog__body, which owns the padding and the
+     scroll, so the panel starts flush with the tab strip. */
+  padding: 0;
+}
+
+.patient-module .pat-panel > *,
+.patient-module .pat-ins__panel > * {
+  margin-top: 0;
+}
+
+.patient-module .pat-panel .sn-tabs,
+.patient-module .pat-ins__panel .sn-tabs {
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.patient-module .pat-ins__panel .sn-tabs--sub {
+  padding: 0.3rem;
+  border: 1px solid var(--card-border, #e3ded4);
+  border-radius: 0.7rem;
+  background: #f7f4ee;
+}
+
+.patient-module .pat-ins__panel .sn-tabs--sub .sn-tabs__list {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  gap: 0.3rem;
+}
+
+.patient-module .pat-ins__panel .sn-tabs--sub .sn-tabs__tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--patient-muted-color);
+  font-weight: 600;
+}
+
+.patient-module .pat-ins__panel .sn-tabs--sub .sn-tabs__tab:hover:not(:disabled):not([aria-selected='true']) {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text-primary);
+}
+
+.patient-module .pat-ins__panel .sn-tabs--sub .sn-tabs__tab[aria-selected='true'] {
+  background: #ffffff;
+  border-color: var(--card-border, #e3ded4);
+  color: var(--action-primary);
+  box-shadow: 0 1px 2px rgba(34, 72, 62, 0.08);
+}
+
+.patient-module .pat-ins__panel > div[role='tabpanel'] {
+  margin-top: 0;
+  padding-top: 1rem;
+}
+
+.patient-module .sn-tabs:not(.sn-tabs--sub) .sn-tabs__list {
+  background: #f4f1ea;
+  border: 1px solid var(--card-border, #e3ded4);
+  border-radius: 0.7rem;
+  padding: 0.3rem;
+  gap: 0.3rem;
+}
+
+.patient-module .sn-tabs:not(.sn-tabs--sub) .sn-tabs__tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--patient-muted-color);
+  font-weight: 600;
+}
+
+.patient-module .sn-tabs:not(.sn-tabs--sub) .sn-tabs__tab:hover:not(:disabled):not([aria-selected='true']) {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-primary);
+}
+
+.patient-module .sn-tabs:not(.sn-tabs--sub) .sn-tabs__tab[aria-selected='true'] {
+  background: #ffffff;
+  border-color: var(--card-border, #e3ded4);
+  color: var(--action-primary);
+  box-shadow: 0 1px 2px rgba(34, 72, 62, 0.08);
+}
+
+.patient-module .pat-panel,
+.patient-module .pat-ins__panel {
+  padding-top: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.patient-module .patient-form-tabs .sn-tabs__list .sn-tabs__tab--active {
+  background: #fff;
+  border-color: var(--card-border, #e3ded4);
+  color: var(--action-primary);
+}
+
+.patient-module .sn-tabs:not(.sn-tabs--sub) {
+  margin-bottom: 0;
+}
+
+.patient-module .pat-panel {
+  padding-top: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.patient-module .pat-ins__panel {
+  padding-top: 0;
+}
+
+.patient-module .pat-detail__list {
+  padding-right: 1.3rem;
+  padding-left: 1.3rem;
+}
+
+.patient-module .pat-detail__pair {
+  padding-right: 0.45rem;
+}
+
+.patient-module .pat-detail__pair:nth-child(3n) {
+  padding-right: 0;
+}
+
+.patient-module .pat-detail__value,
+.patient-module .pat-detail__label {
+  max-width: 100%;
+}
+
+@media (max-width: 1180px) {
+  .patient-module .pat-detail__pair:nth-child(3n) {
+    padding-right: 0.45rem;
+  }
+
+  .patient-module .pat-detail__pair:nth-child(2n) {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .patient-module .pat-detail__pair,
+  .patient-module .pat-detail__pair:nth-child(3n),
+  .patient-module .pat-detail__pair:nth-child(2n) {
+    padding-right: 0;
+  }
+}.patient-module.sn-page { align-content: start; }
+.patient-module {
+  align-content: start;
+}
+
+/* Any flex item with `align-self: start` hugs its own content width instead of
+   filling the column. On a page grid that is what we want for the top-level
+   cards — but the form's own stack (.pat-ins__panel, .pat-panel) is a child of a
+   flex column inside the dialog, so the same declaration shrank the whole
+   insurance form to 497px and left half the dialog empty. Measured in Chromium:
+   the panel is 497px inside a 934px tab. Panels keep their width now; only the
+   page-level cards keep `start`. */
+.patient-module > * {
+  align-content: start;
+  align-self: start;
+}
+
+.patient-module .sn-stack {
+  align-content: start;
+}
+
+/* Every panel and column inside a dialog stretches to the dialog's width. */
+.patient-module .pat-dialog :is(
+  .pat-ins__panel,
+  .pat-panel,
+  .sn-card__body,
+  .pat-ins__col,
+  .pat-dialog__tabpanel,
+  .sn-form-grid,
+  .sn-ins__coverage
+) {
+  align-self: stretch;
+  width: auto;
+  max-width: none;
+}
+/* the list is two cards directly on the page grid: search card auto, results card fills the rest.
+   Scoped to the list view through .pat-search-card so the form view keeps its own layout. */
+.patient-module.sn-page:has(> .pat-search-card) {
+  grid-template-rows: min-content minmax(0, 1fr);
+}
+
+.patient-module:has(> .pat-search-card) > .sn-card:last-of-type {
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.patient-module:has(> .pat-search-card) > .sn-card:last-of-type > .table-responsive {
+  min-width: 0;
+}
+
+.patient-module .sn-accordion__trigger {
+  flex: 1 1 auto;
+}
+.patient-module .sn-accordion__section:not(.sn-accordion__section--open) .sn-accordion__trigger {
+  border-radius: 0.7rem;
+}
+
+.patient-module .sn-accordion__chevron {
+  margin-left: auto;
+}.patient-module .sn-accordion__action { padding-right: 0.9rem; }
+
+.patient-module .sn-accordion__title,
+.patient-module .sn-accordion__badge,
+.patient-module .sn-accordion__subtitle {
+  align-self: flex-start;
+}.patient-module .sn-accordion__title-row { min-width: 0; }.patient-module .sn-accordion__badge { position: static; flex: 0 0 auto; top: auto; right: auto; border: 1px solid rgba(184, 58, 50, 0.24); line-height: 1; }
+/* 2. social security number: full-width row, professional reveal button */
+.patient-module .patient-field--ssn,
+.patient-module .patient-field:has(.sn-input-group),
+.patient-module :is(.patient-demographics-form, .insurance-form) .sn-form-grid > .sn-field:has(.sn-input-group),
+.patient-module :is(.patient-demographics-form, .insurance-form) .sn-form-grid > .patient-field:has(.sn-input-group) {
+  grid-column: 1 / -1 !important;
+}
+
+.patient-module .patient-field:has(.sn-input-group) .sn-input-group,
+.patient-module .patient-field:has(.sn-input-group) .sn-input-group.input-group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  gap: 0;
+}.patient-module .patient-field:has(.sn-input-group) .sn-input-group__control, .patient-module .patient-field:has(.sn-input-group) input.form-control { width: 100%; min-width: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.patient-module .patient-field:has(.sn-input-group) .sn-input-group__action,
+.patient-module .patient-field:has(.sn-input-group) .sn-input-group.input-group > .sn-input-group__action {
+  position: static;
+  transform: none;
+  flex: 0 0 auto;
+  /* `stretch` + border-box makes the button exactly as tall as the input
+     whatever box model the shared kit uses — no 2px lip above or below it. */
+  align-self: stretch;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--patient-control-height) + 0.2rem);
+  min-width: calc(var(--patient-control-height) + 0.2rem);
+  height: auto;
+  margin: 0 0 0 -1px;
+  padding: 0;
+  border: 1px solid var(--patient-control-border);
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: var(--patient-control-surface);
+  color: var(--patient-muted-color);
+  box-shadow: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}.patient-module .patient-field:has(.sn-input-group) .sn-input-group__action:hover:not(:disabled) { background: #f7f5f1; color: var(--action-primary); }.patient-module .patient-field:has(.sn-input-group) .sn-input-group__action:focus-visible { z-index: 2; box-shadow: 0 0 0 0.2rem rgba(182, 75, 32, 0.12); outline: none; }
+.patient-module .patient-field:has(.sn-input-group) .sn-input-group__action svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* The field and the button are one control: square off the touching edge so the
+   pair reads as a single input, and keep the whole group's focus ring in place
+   when the button itself has focus. */
+.patient-module .patient-field:has(.sn-input-group) .sn-input-group__control,
+.patient-module .patient-field:has(.sn-input-group) input.form-control {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.patient-module .patient-field:has(.sn-input-group) .sn-input-group:has(.sn-input-group__action:focus-visible) {
+  border-radius: 0.6rem;
+  box-shadow: 0 0 0 0.2rem rgba(182, 75, 32, 0.12);
+}
+
+/* A pressed (revealed) state that can be read without hover. */
+.patient-module .patient-field:has(.sn-input-group) .sn-input-group__action[aria-pressed='true'] {
+  background: #f7f5f1;
+  color: var(--action-primary);
+}
+
+.patient-module .patient-field:has(.sn-input-group) .sn-input-group:focus-within {
+  border-radius: 0.6rem;
+  box-shadow: 0 0 0 0.2rem rgba(182, 75, 32, 0.12);
+}
+/* validation is printed under the field that failed, in the palette's danger tone */
+.patient-module :is(.patient-demographics-form, .insurance-form) .sn-field > .sn-field__error:not(:empty),
+.patient-module :is(.patient-demographics-form, .insurance-form) .sn-field > .sn-field__error:has(svg) {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.26rem;
+  min-height: 0;
+  margin-top: 0.2rem;
+  color: var(--patient-control-danger);
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1.35;
+}
+/* ── Masked field (Social Security Number): one control, one legible toggle ───
+   The input and the reveal button are joined into a single control. The button
+   is a sibling in normal flow — never absolutely positioned over the value — so
+   it cannot cover the number it reveals, and it keeps a constant height whatever
+   the shared kit's box model is.
+
+   The icon's colour is set here and NOWHERE else: no rule on this field responds
+   to `:hover` or to the group's hover state, so the button cannot fade out from
+   under the pointer. Only focus and the pressed (revealed) state change its
+   look, and both are permanent, readable states. */
+.patient-module .pat-secret {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--patient-control-border);
+  border-radius: 0.6rem;
+  background: var(--patient-control-surface);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+/* The wrapper draws the box, so the input inside it draws none. */
+.patient-module .pat-secret__input,
+.patient-module .patient-field .pat-secret__input.form-control {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: var(--patient-control-height);
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.6rem 0 0 0.6rem;
+  background: transparent;
+  box-shadow: none;
+  color: var(--patient-label-color);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* The widened tracking belongs to the masked dots only; the revealed number
+   stays on the same rhythm as every other control in the form. */
+.patient-module .pat-secret--revealed .pat-secret__input {
+  letter-spacing: normal;
+}
+
+.patient-module .patient-field .pat-secret__input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.patient-module .pat-secret__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.9rem;
+  height: var(--patient-control-height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--patient-control-border);
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: transparent;
+  color: var(--patient-muted-color);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.patient-module .pat-secret__toggle svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  /* A stroke that reads at any size, on any background. */
+  stroke-width: 1.7;
+}
+
+.patient-module .pat-secret__toggle:hover:not(:disabled) {
+  background: #f4f1ea;
+  color: var(--patient-label-color);
+}
+
+.patient-module .pat-secret__toggle:focus-visible {
+  outline: none;
+  background: #f4f1ea;
+  color: var(--action-primary);
+  box-shadow: inset 0 0 0 2px rgba(182, 75, 32, 0.22);
+}
+
+/* Revealed is a state you can read without touching anything. */
+.patient-module .pat-secret__toggle[aria-pressed='true'] {
+  background: #f7f2ec;
+  color: var(--action-primary);
+}
+
+.patient-module .pat-secret__toggle:disabled {
+  cursor: not-allowed;
+  color: #b3b8b5;
+  background: transparent;
+}
+
+/* One ring for the whole control: focus on the input, focus on the button, or
+   hover on the wrapper all light the same box. */
+.patient-module .pat-secret:focus-within,
+.patient-module .patient-field--focused .pat-secret {
+  border-color: var(--patient-control-focus);
+  box-shadow: 0 0 0 0.2rem rgba(182, 75, 32, 0.12);
+}
+
+.patient-module .patient-field--ssn.sn-field--invalid .pat-secret,
+.patient-module .patient-field--ssn.sn-field--invalid .pat-secret:focus-within {
+  border-color: var(--patient-control-danger);
+  box-shadow: 0 0 0 0.2rem rgba(184, 58, 50, 0.1);
+}
+
+.patient-module .visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Insurance / Primary-Secondary-Other: no full-width track, only the words carry a surface */
+.patient-module .insurance-form .sn-tabs--sub,
+.patient-module .pat-ins__panel .sn-tabs--sub {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.patient-module .insurance-form .sn-tabs--sub .sn-tabs__list,
+.patient-module .pat-ins__panel .sn-tabs--sub .sn-tabs__list {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  gap: 0.4rem;
+  box-shadow: none;
+}
+
+.patient-module .insurance-form .sn-tabs--sub .sn-tabs__tab,
+.patient-module .pat-ins__panel .sn-tabs--sub .sn-tabs__tab {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  color: var(--patient-muted-color);
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+}
+
+.patient-module .insurance-form .sn-tabs--sub .sn-tabs__tab:hover:not(:disabled):not([aria-selected='true']),
+.patient-module .pat-ins__panel .sn-tabs--sub .sn-tabs__tab:hover:not(:disabled):not([aria-selected='true']) {
+  background: #f4f1ea;
+  color: var(--text-primary);
+}
+
+.patient-module .insurance-form .sn-tabs--sub .sn-tabs__tab[aria-selected='true'],
+.patient-module .pat-ins__panel .sn-tabs--sub .sn-tabs__tab[aria-selected='true'] {
+  background: #ffffff;
+  border-color: var(--card-border, #e3ded4);
+  color: var(--action-primary);
+  box-shadow: 0 1px 2px rgba(34, 72, 62, 0.08);
+}
+
+/* Authorizations: quarter-width fields, add button on the right of the header */
+.patient-module .sn-ins__auth-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 0.85rem;
+}
+
+.patient-module .sn-ins__auth-add {
+  white-space: nowrap;
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--card-border, #e3ded4);
+  border-radius: 0.6rem;
+  background: #ffffff;
+  color: var(--brand-primary-text, #176452);
+  font-size: 0.85rem;
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgba(34, 72, 62, 0.08);
+}
+
+.patient-module .sn-ins__auth-add:hover:not(:disabled) {
+  border-color: var(--patient-control-hover, #c9c3b8);
+  background: #f7f5f1;
+  color: var(--action-primary, #b64b20);
+}
+
+.patient-module .sn-ins__auth-add:focus-visible {
+  outline: 2px solid var(--action-primary, #b64b20);
+  outline-offset: 2px;
+}
+
+.patient-module :is(.insurance-form, .patient-demographics-form) .sn-form-grid.sn-ins__auth-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.9rem 1.1rem;
+}
+
+.patient-module :is(.insurance-form, .patient-demographics-form) .sn-ins__auth-grid > :is(.sn-field, .sn-field--half) {
+  grid-column: auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.patient-module :is(.insurance-form, .patient-demographics-form) .sn-ins__auth-grid > .sn-field:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+.patient-module .patient-demographics-form .pat-status-field {
+  margin-top: 0.35rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--patient-line, #e7e2d8);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.patient-module .sn-ins__coverage-grid > .sn-ins__active-slot {
+  grid-column: auto;
+  align-self: end;
+  display: flex;
+  align-items: flex-end;
+  padding-top: 0;
+  min-height: var(--patient-control-height, 2.55rem);
+}
+.patient-module .pat-tabs__hint {
+  margin: 0.5rem 0 0;
+  color: var(--patient-muted-color);
+}
+
+@media (max-width: 1180px) {
+  .patient-module :is(.insurance-form, .patient-demographics-form) .sn-form-grid.sn-ins__auth-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .patient-module :is(.insurance-form, .patient-demographics-form) .sn-form-grid.sn-ins__auth-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .patient-module .sn-ins__auth-toolbar {
+    margin-bottom: 0.7rem;
+  }
+
+  .patient-module .sn-ins__auth-add {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Sub-tab panel: keep the whole form inside the viewport on phones */
+@media (max-width: 640px) {
+  .patient-module .pat-ins__panel,
+  .patient-module .pat-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .patient-module .pat-ins__panel > *,
+  .patient-module .pat-ins__panel * {
+    max-width: 100%;
+  }
+
+  .patient-module .sn-ins__authorization {
+    padding: 0.65rem;
+  }
+
+  .patient-module .sn-accordion__panel {
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+}
+
+/* ==========================================================================
+   Expanded record — compact 4-up layout (round nineteen)
+   Group rail on the left, cells four across. The panel is a plain grid:
+   no max-height and no overflow, so it can never grow a scrollbar.
+   These rules are last on purpose, so no earlier declaration wins over them.
+   ========================================================================== */
+
+.patient-module .pat-detail-tr__cell > .pat-detail {
+  max-height: none;
+  overflow: visible;
+}
+
+.patient-module .pat-detail__list {
+  /* One flat grid of labelled fields. The numbered nav rail and the per-section
+     headings are both gone: `display: contents` lets every group's cells land in
+     this one grid, so the fields read across the row instead of stacking down the
+     left edge with half the width empty. */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.55rem 1.6rem;
+  margin: 0;
+  padding: 0.55rem 1.15rem 0.75rem;
+}
+
+.patient-module .pat-detail__list::after {
+  margin-top: 0.3rem;
+}
+
+.patient-module .pat-detail__cells {
+  display: contents;
+}
+
+.patient-module .pat-detail__cells--first {
+  border-top: 0;
+}
+
+.patient-module .pat-detail__pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  align-self: start;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.patient-module .pat-detail__pair:hover {
+  background: none;
+}
+
+.patient-module .pat-detail__pair--wide {
+  grid-column: span 2;
+}
+
+.patient-module .pat-detail__label,
+.patient-module .pat-detail__label:hover {
+  display: block;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--patient-label-color, #263a35);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+/* the "·" separator made sense when label and value shared a line */
+.patient-module .pat-detail__label::after {
+  content: none;
+}
+
+.patient-module .pat-detail__value-cell {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.patient-module .pat-detail__value,
+.patient-module .pat-detail__value:hover {
+  display: block;
+  color: var(--text-primary, #263a35);
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.patient-module .pat-detail__value--empty {
+  color: #b6bdb8;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.patient-module .pat-detail__value--mask {
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.patient-module .pat-detail__reveal {
+  margin-left: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  vertical-align: baseline;
+}
+
+/* The fields live in the ONE grid on .pat-detail__list (the groups are
+   `display: contents`), so the column count is set there, not on the groups. */
+@media (max-width: 1180px) {
+  .patient-module .pat-detail__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .patient-module .pat-detail__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1.1rem;
+    padding: 0.5rem 0.9rem 0.6rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .patient-module .pat-detail__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .patient-module .pat-detail__pair--wide {
+    grid-column: auto;
+  }
+}.patient-module .sn-dialog,
+.patient-module > .sn-dialog {
+  position: fixed;
+  inset: 0;
+  align-self: stretch;
+  z-index: 7000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  height: auto;
+  min-height: 100%;
+  margin: 0;
+  padding: 1.25rem;
+  background: rgba(20, 34, 30, 0.42);
+}
+/* Round 30: the 30rem cap belongs to the CONFIRM dialog only. A generic panel
+   keeps the shared width (--md 44rem / --lg 56rem) so the details settings
+   dialog is not squeezed into 480px. Everything else here centres both. */
+.patient-module .sn-dialog > .sn-dialog__panel {
+  position: static;
+  flex: 0 1 auto;
+  margin: 0;
+  align-self: center;
+  width: min(56rem, 100%);
+  max-width: min(56rem, 100%);
+  max-height: calc(100vh - 2.5rem);
+  overflow: auto;
+}
+
+.patient-module .sn-dialog > .sn-dialog__panel--confirm {
+  position: static;
+  flex: 0 1 auto;
+  margin: 0;
+  align-self: center;
+  width: min(30rem, 100%);
+  max-width: min(30rem, 100%);
+  max-height: calc(100vh - 2.5rem);
+  overflow: auto;
+}
+
+.patient-module .sn-dialog .sn-dialog__foot .btn-outline-light,
+.patient-module .sn-dialog .sn-dialog__foot .btn-light {
+  border: 1px solid var(--patient-control-border, #c9c3b8);
+  background: #fff;
+  color: var(--patient-label-color, #263a35);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(34, 72, 62, 0.08);
+}
+
+.patient-module .sn-dialog .sn-dialog__foot .btn-outline-light:hover:not(:disabled),
+.patient-module .sn-dialog .sn-dialog__foot .btn-light:hover:not(:disabled) {
+  border-color: var(--patient-control-hover, #a9a294);
+  background: #f7f5f1;
+  color: var(--action-primary, #b64b20);
+}
+
+.patient-module .sn-dialog .sn-dialog__foot .btn-outline-light:focus-visible,
+.patient-module .sn-dialog .sn-dialog__foot .btn-light:focus-visible {
+  outline: 2px solid var(--action-primary, #b64b20);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {.patient-module .sn-dialog, .patient-module > .sn-dialog { padding: 0.85rem; }
+  .patient-module .sn-dialog > .sn-dialog__panel,
+  .patient-module .sn-dialog > .sn-dialog__panel--confirm {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100vh - 1.7rem);
+  }
+}
+
+@media (max-height: 560px) {.patient-module .sn-dialog, .patient-module > .sn-dialog { padding: 0.75rem; }
+  .patient-module .sn-dialog > .sn-dialog__panel,
+  .patient-module .sn-dialog > .sn-dialog__panel--confirm {
+    max-height: calc(100vh - 1.5rem);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Restored (rounds 30-31) — these were dropped when the design was re-based.
+   They are module-only selectors, so they do not duplicate a shared sheet.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.pat-col--expand-all-open {
+  color: var(--action-primary);
+}
+
+.pat-expand-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  background: #fffefc;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.pat-expand-all:hover {
+  border-color: #bdb8ae;
+  background: #f7f5f1;
+}
+
+.pat-expand-all:focus-visible {
+  outline: 2px solid var(--action-border);
+  outline-offset: 2px;
+}
+
+.pat-expand-all--open {
+  border-color: var(--action-border);
+  background: #eaf2ee;
+  color: var(--action-primary);
+}
+
+.pat-detail__choose {
+  padding: 0.22rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--patient-control-border, #d8d4cb);
+  background: #fff;
+  color: var(--patient-label-color, #263a35);
+}
+
+.pat-detail__choose:hover:not(:disabled) {
+  border-color: var(--patient-control-hover, #a9a294);
+  background: #f7f5f1;
+  color: var(--action-primary, #b64b20);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Demographics band grid. The shared form grid derives its column count from a
+   `--sn-ui-columns` variable; the module does not set one, so the shared default
+   (auto-fit, ~15rem) produced five-across rows. Three across is the module's
+   layout, and grid columns are the one thing module CSS owns.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.patient-module .patient-demographics-form .sn-form-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 860px) {
+  .patient-module .patient-demographics-form .sn-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .patient-module .patient-demographics-form .sn-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Round 34 · task 1 — the Patients heading carries the patient icon, filled
+   with the same colour as the "New Patient" button (--action-primary).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.patient-module .sn-filters__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.patient-module .sn-filters__title-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  /* Round 34: scaled with the heading (was 1.6rem with a 1rem glyph). */
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+  background: var(--action-primary, #b64b20);
+  color: #fff;
+}
+
+.patient-module .sn-filters__title-icon svg,
+.patient-module .sn-filters__title-icon .sn-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: block;
+  stroke-width: 2.2;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Round 34 · task 3 — the "Patient details to show" dialog is wider, so the
+   two-column field list stops truncating labels like "Emergency Contact Num…".
+   The width lives here (module layout) and beats the generic panel rule by
+   being a class on the panel itself.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* The overlay is a centred flex row (round 33), so the panel's own width is what
+   widens the dialog: let it take the free space and cap it at 72rem. */
+.patient-module .sn-dialog > .pat-ds__panel {
+  width: 100%;
+  max-width: min(72rem, 100%);
+  min-width: 0;
+}
+
+/* Below ~1100px the wider panel would squeeze the two-column list, so it keeps
+   the previous comfortable width until there is room for more. */
+@media (max-width: 1100px) {
+  .patient-module .sn-dialog > .pat-ds__panel {
+    max-width: min(58rem, 100%);
+  }
+}
+
+/* ── Round 34 · task 2 — expanded-patient picker inside the settings dialog ── */
+
+.patient-module .pat-ds__patients {
+  padding: 0.6rem 1.25rem 0.2rem;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.patient-module .pat-ds__patients-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.patient-module .pat-ds__patients-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--patient-label-color, #263a35);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.patient-module .pat-ds__patients-count {
+  padding: 0.05rem 0.4rem;
+  border-radius: 50rem;
+  background: #ecebe7;
+  color: var(--text-secondary, #65736f);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.patient-module .pat-ds__patients-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.35rem 0.75rem;
+  max-height: 9.5rem;
+  overflow: auto;
+  padding-bottom: 0.4rem;
+}
+
+.patient-module .pat-ds__patient {
+  min-width: 0;
+  padding: 0.25rem 0.4rem;
+  border-radius: 0.4rem;
+}
+
+.patient-module .pat-ds__patient .sn-check__label {
+  overflow: hidden;
+  font-size: 0.79rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.patient-module .pat-ds__patient.pat-ds__check--on {
+  background: #eef7f3;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Round 34 · task 6 — Eligibility accordion body. Read-only answer grid,
+   verdict strip, request form. Module layout only: every control inside is the
+   shared Field, so no control visuals are redeclared here.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.patient-module .pat-el {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  gap: 0.85rem;
+}
+
+.patient-module .pat-el__request {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.patient-module .pat-el__context {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.25rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--card-border);
+  border-radius: 0.6rem;
+  background: #f7f5f1;
+}
+
+.patient-module .pat-el__label {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.patient-module .pat-el__value {
+  margin: 0.1rem 0 0;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.patient-module .pat-el__value--strong {
+  font-weight: 600;
+}
+
+.patient-module .pat-el__form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .patient-module .pat-el__form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .patient-module .pat-el__form,
+  .patient-module .pat-el__context {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.patient-module .pat-el__guard,
+.patient-module .pat-el__banner {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #efd9a6;
+  border-radius: 0.55rem;
+  background: #fdf8ec;
+  color: #7a5200;
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+
+/* Stage 1 (UI only): the line that says nothing was submitted. */
+/* Patient detail settings — tidy header, search and checkbox rows. */
+.patient-module .pat-ds__head {
+  align-items: flex-start;
+}
+
+.patient-module .pat-ds__close {
+  margin-left: auto;
+  color: var(--text-primary);
+  background: #f4f6f5;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+}
+
+.patient-module .pat-ds__close:hover,
+.patient-module .pat-ds__close:focus-visible {
+  color: var(--patient-accent);
+  border-color: var(--patient-accent);
+  background: #fff;
+}
+
+/* ── the patient-details search control ──────────────────────────────────────
+   One bordered box; icon, input and clear button are flex children of it. Nothing
+   is absolutely positioned, so no hover, focus or third-party button style can put
+   the icon or the clear button on top of the text. */
+.patient-module .pat-ds__search {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1 1 13rem;
+  min-width: 10rem;
+  height: 2.35rem;
+  padding: 0 0.35rem 0 0.7rem;
+  background: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 0.6rem;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.patient-module .pat-ds__search:focus-within {
+  border-color: var(--patient-accent);
+  box-shadow: 0 0 0 3px rgba(214, 73, 29, 0.12);
+}
+
+.patient-module .pat-ds__search-icon {
+  position: static;
+  flex: 0 0 auto;
+  transform: none;
+  color: var(--patient-muted-color);
+  pointer-events: none;
+}
+
+.patient-module .pat-ds__search-input,
+.patient-module .pat-ds__search-input:focus {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  line-height: 1.2;
+  outline: none;
+}
+
+.patient-module .pat-ds__search-input::placeholder {
+  color: var(--patient-muted-color);
+}
+
+.patient-module .pat-ds__search .pat-ds__search-clear {
+  position: static;
+  flex: 0 0 auto;
+  transform: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: var(--patient-muted-color);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* Same reason as .pat-adv__panel: the clear button is toggled with `hidden`,
+   and its `display: inline-flex` would otherwise keep it on screen. */
+.patient-module .pat-ds__search .pat-ds__search-clear[hidden] {
+  display: none;
+}
+
+.patient-module .pat-ds__search .pat-ds__search-clear:hover,
+.patient-module .pat-ds__search .pat-ds__search-clear:focus-visible {
+  color: var(--text-primary);
+  background: #f1f4f2;
+}
+
+/* Start and End date are one pair: a single grid child two columns wide that holds
+   its own two-column grid, so both dates always sit on the same line. */
+.patient-module .insurance-form .sn-ins__coverage-grid {
+  grid-auto-flow: row dense;
+}
+
+.patient-module .insurance-form .sn-ins__dates {
+  /* two of the three columns: each date is exactly one third of the row */
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1rem;
+  min-width: 0;
+}
+
+.patient-module .insurance-form .sn-ins__dates .sn-field {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .patient-module .insurance-form .sn-ins__dates {
+    grid-column: span 1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Eligibility — the check action and the empty state. */
+/* The eligibility request form. The check action sits in the lower-right
+   metadata row beside the selected payer ID. */
+.patient-module .pat-el__request-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.patient-module .pat-el__check {
+  white-space: nowrap;
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--card-border, #e3ded4);
+  border-radius: 0.6rem;
+  background: #ffffff;
+  color: var(--brand-primary-text, #176452);
+  font-size: 0.85rem;
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgba(34, 72, 62, 0.08);
+}
+
+.patient-module .pat-el__check:hover:not(:disabled) {
+  border-color: var(--patient-control-hover, #c9c3b8);
+  background: #f7f5f1;
+  color: var(--action-primary, #b64b20);
+}
+
+.patient-module .pat-el__check:focus-visible {
+  outline: 2px solid var(--action-primary, #b64b20);
+  outline-offset: 2px;
+}
+
+.patient-module .pat-el__request {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem 0.85rem;
+  border: 1px solid #e6e8ee;
+  border-radius: 0.6rem;
+  background: #fbfcfd;
+}
+
+.patient-module .pat-el__group-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #4b5563;
+}
+
+.patient-module .pat-el__request-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem 1rem;
+}
+
+@media (max-width: 900px) {
+  .patient-module .pat-el__request-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .patient-module .pat-el__request-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.patient-module .pat-el__request-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed #e6e8ee;
+}
+
+.patient-module .pat-el__empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 0.85rem;
+  border: 1px dashed var(--card-border);
+  border-radius: 0.6rem;
+  background: #f8faf9;
+}
+
+.patient-module .pat-el__empty-text {
+  margin: 0;
+  max-width: 42rem;
+  font-size: 0.82rem;
+  color: var(--patient-muted-color);
+}
+
+/* ── patient-details checkboxes ──────────────────────────────────────────────
+   The native control is the only tick: it carries the accent colour when checked
+   and nothing else is drawn next to it. Row spacing is owned here so the list
+   reads as a grid, not as a run of words. */
+.patient-module .pat-ds__patients-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.35rem 0.75rem;
+}
+
+.patient-module .pat-ds__patient {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.patient-module .pat-ds__patient:hover {
+  background: #f4f7f5;
+}
+
+.patient-module .pat-ds .sn-check__input[type='checkbox'] {
+  flex: 0 0 auto;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin: 0;
+  accent-color: #1a73e8;
+  cursor: pointer;
+  position: static;
+  opacity: 1;
+  appearance: auto;
+  -webkit-appearance: checkbox;
+}
+
+/* Only the patient-details dialog hides the extra drawn box, because there the
+   native control is the tick. Everywhere else keeps the shared sn checkbox. */
+.patient-module .pat-ds .sn-check__box {
+  display: none;
+}
+
+.patient-module .pat-ds__check--on {
+  background: #eef6ed;
+}
+
+.patient-module .pat-ds__row {
+  gap: 0.5rem;
+}
+
+.patient-module .pat-ds__check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+  border-radius: 0.45rem;
+  cursor: pointer;
+}
+
+.patient-module .pat-ds__check:hover {
+  background: #f4f7f5;
+}
+
+.patient-module .pat-ds__check .sn-check__label {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+/* Round 34 — eligibility: the stored record and its benefits table. */
+.patient-module .pat-el__benefits {
+  display: grid;
+  gap: 0.45rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--card-border);
+}
+
+.patient-module .pat-el__label--section {
+  margin: 0;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.patient-module .pat-el__table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--card-border);
+  border-radius: 0.55rem;
+}
+
+.patient-module .pat-el__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.patient-module .pat-el__table th,
+.patient-module .pat-el__table td {
+  padding: 0.42rem 0.6rem;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.patient-module .pat-el__table th {
+  background: rgba(23, 100, 82, 0.06);
+  color: var(--patient-muted-color);
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.patient-module .pat-el__table tr:last-child td {
+  border-bottom: 0;
+}
+
+.patient-module .pat-el__stamp--note {
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border: 1px dashed var(--card-border);
+  border-radius: 0.5rem;
+  background: rgba(23, 100, 82, 0.05);
+  color: var(--patient-muted-color);
+  font-size: 0.76rem;
+}
+
+.patient-module .pat-el__banner--error {
+  border-color: #efc2b7;
+  background: #fdf3ee;
+  color: #8f2d1f;
+}
+
+.patient-module .pat-el__banner--warn {
+  border-color: #efd9a6;
+  background: #fdf8ec;
+  color: #7a5200;
+}
+
+.patient-module .pat-el__verdict {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #b6dfcf;
+  border-radius: 0.6rem;
+  background: #eef8f3;
+  color: #0b5c43;
+}
+
+.patient-module .pat-el__verdict--bad {
+  border-color: #efc2b7;
+  background: #fdf3ee;
+  color: #8f2d1f;
+}
+
+.patient-module .pat-el__verdict--warn {
+  border-color: #efd9a6;
+  background: #fdf8ec;
+  color: #7a5200;
+}
+
+.patient-module .pat-el__verdict-icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+.patient-module .pat-el__verdict-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  display: block;
+}
+
+.patient-module .pat-el__verdict-text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+
+.patient-module .pat-el__verdict-text small {
+  font-size: 0.76rem;
+  opacity: 0.9;
+}
+
+.patient-module .pat-el__synthetic {
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border: 1px dashed #d8d4cb;
+  border-radius: 0.5rem;
+  background: #fffdf8;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.patient-module .pat-el__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 2rem;
+  row-gap: 1rem;
+}
+
+.patient-module .pat-el__pair {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.patient-module .pat-el__grid .pat-el__label {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.patient-module .pat-el__grid .pat-el__label::after {
+  content: ":";
+}
+
+.patient-module .pat-el__grid .pat-el__value {
+  min-width: 0;
+  margin: 0;
+}
+
+@media (max-width: 1000px) {
+  .patient-module .pat-el__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .patient-module .pat-el__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .patient-module .pat-el__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.patient-module .pat-el__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.15rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.patient-module .pat-el__stamp {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+/* Final priority for the payer result fields: emphasize labels and make each
+   label/value pair visibly distinct from its neighbors. */
+.patient-module .pat-el .pat-el__grid {
+  column-gap: 2.25rem !important;
+  row-gap: 1.25rem !important;
+}
+
+.patient-module .pat-el .pat-el__grid > .pat-el__pair {
+  column-gap: 0.75rem !important;
+  padding: 0.2rem 0;
+}
+
+.patient-module .pat-el .pat-el__grid > .pat-el__pair > .pat-el__label {
+  font-weight: 800 !important;
+}
+
+.patient-module .pat-el__spinner {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: pat-el-spin 0.7s linear infinite;
+}
+
+@keyframes pat-el-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patient-module .pat-el__spinner { animation: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Advanced filters (rule builder) — Option B inline panel
+   --------------------------------------------------------------------------- */
+.patient-module .pat-adv {
+  border: 1px solid #e3dfd6;
+  border-radius: 0.75rem;
+  background: #fbfaf7;
+  overflow: hidden;
+}
+.patient-module .pat-adv__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.45rem 0.75rem;
+}
+.patient-module .pat-adv__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: transparent;
+  padding: 0.25rem 0;
+  font-weight: 600;
+  color: #2f2a24;
+  cursor: pointer;
+}
+.patient-module .pat-adv__toggle:focus-visible {
+  outline: 2px solid var(--action-border, #b64b20);
+  outline-offset: 2px;
+  border-radius: 0.4rem;
+}
+.patient-module .pat-adv__chev {
+  color: #8a8378;
+}
+.patient-module .pat-adv__match {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #5e5750;
+}
+.patient-module .pat-adv__seg {
+  display: inline-flex;
+  border: 1px solid #d8d4cb;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: #fff;
+}
+.patient-module .pat-adv__seg-btn {
+  border: 0;
+  background: transparent;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  color: #5e5750;
+  cursor: pointer;
+}
+.patient-module .pat-adv__seg-btn + .pat-adv__seg-btn {
+  border-left: 1px solid #d8d4cb;
+}
+.patient-module .pat-adv__seg-btn--on {
+  background: var(--action-bg, #fbe9e1);
+  color: var(--action-border, #b64b20);
+  font-weight: 600;
+}
+.patient-module .pat-adv__seg-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.patient-module .pat-adv__panel {
+  border-top: 1px solid #e3dfd6;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* `display: grid` above beats the browser's `[hidden] { display: none }`, so the
+   collapsed panel stayed visible and the chevron appeared to do nothing. The
+   attribute wins here. */
+.patient-module .pat-adv__panel[hidden] {
+  display: none;
+}
+.patient-module .pat-adv__rows {
+  display: grid;
+  gap: 0.5rem;
+}
+.patient-module .pat-adv__row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(9rem, 1.1fr) minmax(9rem, 1.1fr) minmax(12rem, 2fr) 2.55rem;
+  gap: 0.5rem;
+  align-items: center;
+}
+.patient-module .pat-adv__conj {
+  align-self: end;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #8a8378;
+  text-align: center;
+}
+.patient-module .pat-adv__conj--first {
+  visibility: hidden;
+}
+.patient-module .pat-adv__conj .sn-select__control {
+  min-height: 2.55rem;
+}
+.patient-module .pat-adv__conj .sn-select__single-value {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.patient-module .pat-adv__value {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.patient-module .pat-adv__value > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.patient-module .pat-adv__and {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  color: #8a8378;
+}
+.patient-module .pat-adv__empty {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #8a8378;
+}
+.patient-module .pat-adv__del {
+  justify-self: end;
+}
+.patient-module .pat-adv__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.patient-module .pat-adv__saved {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.patient-module .pat-adv__saved-label {
+  font-size: 0.85rem;
+  color: #5e5750;
+}
+.patient-module .pat-adv__saved-select {
+  min-width: 14rem;
+}
+.patient-module .pat-adv__name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.patient-module .pat-adv__name .form-control {
+  width: 14rem;
+}
+@media (max-width: 900px) {
+  .patient-module .pat-adv__row {
+    grid-template-columns: 5.5rem 1fr 2.55rem;
+  }
+  .patient-module .pat-adv__field { grid-column: 2; }
+  .patient-module .pat-adv__op { grid-column: 2; }
+  .patient-module .pat-adv__value { grid-column: 2; }
+  .patient-module .pat-adv__del { grid-column: 3; grid-row: 1; }
+  .patient-module .pat-adv__conj { grid-row: 1; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Patient dialogs — the overlay shell
+   ───────────────────────────────────────────────────────────────────────────
+   One shape for the patient form and the "details to show" dialog, matching the
+   Add-insurance-plan dialog used elsewhere in the app: a dimmed backdrop, a
+   centred card, a header with the title and a close button, a body that scrolls
+   on its own, and a footer pinned to the bottom.
+
+   The card is a flex column with a fixed height budget (88vh). The body is the
+   only scrolling region, so the header and the action buttons never move while
+   a long form is filled in — that is what made the old full-page form feel like
+   a page rather than a dialog.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.patient-module .pat-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 7000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2.2rem 1.25rem 1.5rem;
+  background: rgba(24, 34, 31, 0.42);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.patient-module .pat-dialog__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--pat-dialog-width, 62rem), 100%);
+  /* Size to the visible form when it is short; cap the card to the viewport
+     and let the body scroll when a form is taller than the available space. */
+  height: auto;
+  max-height: calc(100vh - 3.7rem);
+  background: #ffffff;
+  border: 1px solid var(--card-border, #e3ded4);
+  border-radius: 0.55rem;
+  box-shadow: 0 18px 48px rgba(20, 32, 28, 0.18), 0 2px 6px rgba(20, 32, 28, 0.08);
+  outline: none;
+  overflow: hidden;
+}
+
+/* ── header ─────────────────────────────────────────────────────────────── */
+
+.patient-module .pat-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  flex: 0 0 auto;
+  padding: 1.05rem 1.35rem;
+  border-bottom: 1px solid var(--card-border, #e3ded4);
+  background: #ffffff;
+}
+
+.patient-module .pat-dialog__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  background: var(--pat-accent-soft, #eef4f1);
+  color: var(--action-primary, #1f5c4a);
+}
+
+.patient-module .pat-dialog__heading {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.patient-module .pat-dialog__title {
+  margin: 0;
+  color: var(--patient-label-color, #1f2f2a);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+
+.patient-module .pat-dialog__subtitle {
+  margin: 0.2rem 0 0;
+  color: var(--patient-muted-color, #65736f);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.patient-module .pat-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--patient-muted-color, #65736f);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.patient-module .pat-dialog__close:hover:not(:disabled),
+.patient-module .pat-dialog__close:focus-visible {
+  background: #f1f3f2;
+  color: var(--patient-label-color, #1f2f2a);
+}
+
+.patient-module .pat-dialog__close:disabled {
+  opacity: 0.45;
+}
+
+/* Keep short forms content-sized; taller forms shrink to the available viewport
+   height and scroll inside the body. */
+.patient-module .pat-dialog__body {
+  flex: 0 1 auto;
+}
+
+/* ── body: a scroll region plus a pinned slot ───────────────────────────── */
+
+/* .pat-dialog__body  — the dialog's padding box (see the shell's own rule) */
+.patient-module .pat-dialog__body {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.15rem 1.35rem 1.35rem;
+  /* The body is the module's scroll surface. `contain` is deliberately NOT set:
+     it trapped the wheel at the end of the list instead of letting the page
+     behind keep scrolling, which reads as "the wheel does nothing" on a short
+     dialog. `stable` keeps the scrollbar's width reserved so opening a tab that
+     is taller than the last one does not shift the whole form sideways. */
+  overscroll-behavior: auto;
+  scrollbar-gutter: stable;
+}
+
+/* A tab panel is a column that fills the body. It has no height of its own:
+   the dialog body is the single scroll container, so the wheel always scrolls
+   the same element no matter which tab is open. (Demographics scrolled and
+   Insurance did not, because the nested `.pat-ins__scroll` was never given a
+   bounded height — the body grew instead and the outer scrollbar took the
+   wheel while the panel painted over the dialog's own action row.) */
+.patient-module .pat-dialog__tabpanel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* `display: flex` beats the browser's `[hidden] { display: none }`, so the
+   inactive tab panel needs to be hidden explicitly. */
+.patient-module .pat-dialog__tabpanel[hidden] {
+  display: none;
+}
+
+/* The insurance form contributes its two children to the panel's column
+   directly — the panel is the layout, the form is only a submit boundary. */
+.patient-module .pat-dialog__tabpanel .insurance-form {
+  display: contents;
+}
+
+.patient-module .pat-ins__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ... and the form's own scroll region is retired: one scrollbar for the whole
+   tab, on the dialog body. */
+.patient-module .pat-ins__scroll {
+  display: contents;
+}
+
+/* React-select paints its menu inside the field, so any ancestor with a clipped
+   overflow hides the options the moment they open. The field, the grid and the
+   accordion panel are all opened up for the duration of an open menu, so every
+   dropdown in the module — Patient Relationship included — shows its full list. */
+.patient-module .patient-field:has(.sn-select__menu),
+.patient-module .sn-form-grid:has(.sn-select__menu),
+.patient-module .sn-accordion__panel:has(.sn-select__menu),
+.patient-module .sn-accordion__item:has(.sn-select__menu),
+.patient-module .pat-panel:has(.sn-select__menu),
+.patient-module .pat-ins__col:has(.sn-select__menu) {
+  overflow: visible;
+}
+/* ... and the open field is lifted above its siblings, otherwise the next field
+   in the grid paints over the menu and the list looks empty or half drawn. */
+.patient-module .patient-field:has(.sn-select__menu) {
+  position: relative;
+  z-index: 5;
+}
+
+.patient-module .sn-select__menu {
+  z-index: 60;
+}
+
+/* The dialog's own header and action row paint above the form, so nothing in a
+   tab can ever appear on top of them. */
+.patient-module .pat-dialog__head,
+.patient-module .pat-dialog__foot {
+  position: relative;
+  z-index: 3;
+}
+
+/* The insurance action row is the last thing in the tab panel, so it always
+   sits directly above the dialog footer and can never overlap the accordions.
+   It is not pinned — it scrolls with the tab, which is what makes it the last
+   element instead of a band floating over the fields. */
+.patient-module .pat-dialog__tabpanel .sn-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  padding: 0.85rem 0 0;
+  border-top: 1px solid var(--card-border, #e3ded4);
+  background: transparent;
+}
+/* ── dropdown lists live in a portal on <body> ────────────────────────────────
+   A portalled list is NOT a descendant of .patient-module, so it needs an
+   unscoped rule, and it must out-rank the dialog card that hosts the field.
+   react-select writes `z-index: 6000` inline on the portal; the dialog is 7000,
+   which is why an open list painted *behind* the dialog: the field looked open
+   and no option was visible. `!important` is required to beat that inline style.
+   The class is the module's own react-select prefix, so nothing outside the
+   patient module is affected. */
+.sn-select__menu-portal {
+  z-index: 8000 !important;
+}
+
+/* The list itself, inside the portal, must also sit above the card. */
+.sn-select__menu-portal .sn-select__menu {
+  z-index: 8001;
+}
+
+/* the tab strip sits above the form it switches between */
+.patient-module .pat-dialog__content > .sn-tabs {
+  margin: 0 0 0.85rem;
+}
+
+/* ── footer: the action row, pinned ─────────────────────────────────────── */
+
+.patient-module .pat-dialog__foot {
+  flex: 0 0 auto;
+  padding: 0.85rem 1.35rem;
+  border-top: 1px solid var(--card-border, #e3ded4);
+  background: #ffffff;
+}
+
+.patient-module .pat-dialog__foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.patient-module .pat-dialog__foot-note {
+  min-width: 0;
+  color: var(--patient-muted-color, #65736f);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.patient-module .pat-dialog__foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-left: auto;
+}
+
+/* The reference dialog's buttons: a hairline outline for the secondary actions,
+   a solid brand fill for the primary one, all on the same height. */
+.patient-module .pat-dialog__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  padding: 0 1.05rem;
+  border: 1px solid #d9d6cf;
+  border-radius: 0.35rem;
+  background: #ffffff;
+  color: var(--patient-label-color, #26312e);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.patient-module .pat-dialog__btn:hover:not(:disabled),
+.patient-module .pat-dialog__btn:focus-visible {
+  border-color: #b9c6c0;
+  background: #f7f9f8;
+  color: var(--patient-label-color, #1f2f2a);
+}
+
+.patient-module .pat-dialog__btn:disabled {
+  opacity: 0.55;
+}
+
+.patient-module .pat-dialog__btn--primary {
+  border-color: var(--action-primary, #c8551d);
+  background: var(--action-primary, #c8551d);
+  color: #ffffff;
+}
+
+.patient-module .pat-dialog__btn--primary:hover:not(:disabled),
+.patient-module .pat-dialog__btn--primary:focus-visible {
+  border-color: var(--action-primary-hover, #a9450f);
+  background: var(--action-primary-hover, #a9450f);
+  color: #ffffff;
+}
+
+@media (max-width: 720px) {
+  .patient-module .pat-dialog {
+    padding: 1rem 0.6rem;
+  }
+
+  .patient-module .pat-dialog__panel {
+    max-height: calc(100vh - 2rem);
+  }
+
+  .patient-module .pat-dialog__head,
+  .patient-module .pat-dialog__body,
+  .patient-module .pat-dialog__foot {
+    padding-right: 0.95rem;
+    padding-left: 0.95rem;
+  }
+
+  .patient-module .pat-dialog__foot-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* ── insurance tab: loading state ─────────────────────────────────────────────
+   The skeleton rows were removed: on the first render of the tab they were the
+   only thing painted, and they read as form fields already rendered underneath
+   the dialog. A quiet status line says the same thing without drawing boxes. */
+
+/* A loading row that reads as a spinner instead of a line of text. */
+.patient-module .pat-ins__loading {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: stretch;
+  margin: 0.9rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--card-border, #e3ded4);
+  border-radius: 0.6rem;
+  background: #fbfaf7;
+  color: var(--text-muted, #6b7280);
+  font-size: 0.86rem;
+  font-weight: 550;
+}
+
+.patient-module .pat-ins__loading-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.patient-module .pat-ins__loading-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem var(--patient-grid-column-gap, 1.25rem);
+}
+
+.patient-module .pat-ins__loading-row {
+  height: var(--patient-control-height, 2.55rem);
+  border-radius: 0.6rem;
+  background: linear-gradient(90deg, #f1eee7 25%, #f8f6f1 37%, #f1eee7 63%);
+  background-size: 400% 100%;
+  animation: pat-ins-shimmer 1.4s ease infinite;
+}
+
+@keyframes pat-ins-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patient-module .pat-ins__loading-row { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .patient-module .pat-ins__loading-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.patient-module .pat-ins__spinner {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(182, 75, 32, 0.22);
+  border-top-color: var(--action-primary, #b64b20);
+  border-radius: 50%;
+  animation: pat-ins-spin 0.7s linear infinite;
+}
+
+@keyframes pat-ins-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patient-module .pat-ins__spinner { animation-duration: 2.4s; }
+}
+
+/* No container at all: the patients list and the tools are direct children of
+   the dialog body, which already owns the scroll. */
+.patient-module .pat-ds__patients {
+  margin: 0 0 0.75rem;
+}
+
+/* ── the confirmation line in the dialog footer ─────────────────────────── */
+
+.patient-module .pat-ins__saved {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.55rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #cfe8de;
+  border-radius: 0.4rem;
+  background: #f2faf7;
+  color: #0b7a57;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.patient-module .pat-ins__saved-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background: #d9f0e7;
+  color: #0b7a57;
+}
+
+/* Compact the accordion header to the card edge and match the New Patient
+   action to the orange primary Search action. */
+.patient-module .sn-ui.sn-accordion__section .sn-accordion__head {
+  padding-right: 0;
+}
+
+.patient-module .sn-filters__head-actions .btn.btn-primary {
+  --bs-btn-bg: var(--action-primary, #b64b20);
+  --bs-btn-border-color: var(--action-primary, #b64b20);
+  --bs-btn-hover-bg: var(--action-primary-hover, #9c3f1a);
+  --bs-btn-hover-border-color: var(--action-primary-hover, #9c3f1a);
+  background-color: var(--action-primary, #b64b20);
+  border-color: var(--action-primary, #b64b20);
+  color: #fff;
+}
+
+.patient-module .sn-filters__head-actions .btn.btn-primary:hover:not(:disabled),
+.patient-module .sn-filters__head-actions .btn.btn-primary:focus-visible {
+  background-color: var(--action-primary-hover, #9c3f1a);
+  border-color: var(--action-primary-hover, #9c3f1a);
+}
+
+/* Final dialog sizing override: content-size short forms; cap tall forms to the
+   viewport and let the dialog body provide the only scrollbar. These explicit
+   rules also neutralize later legacy insurance height/flex declarations. */
+.patient-module .pat-dialog__panel {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 3.7rem) !important;
+  flex: 0 1 auto !important;
+}
+
+.patient-module .pat-dialog__body {
+  display: block !important;
+  flex: 0 1 auto !important;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* A short authorization list should not stretch the insurance column or reserve
+   the unused remainder as an inner scroll area. */
+.patient-module .pat-ins__col {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.patient-module .pat-ins__scroll {
+  display: block !important;
+  flex: 0 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+.patient-module .pat-dialog__tabpanel .sn-form-foot {
+  margin-top: 1rem !important;
+}
+
+/* Keep Active Insurance in its grid row and align its checkbox with the
+   bottom edge of the neighboring controls, below their labels. */
+.patient-module .sn-ins__coverage-grid > .sn-ins__active-slot {
+  align-self: stretch !important;
+  align-items: stretch !important;
+  min-height: 0 !important;
+}
+
+.patient-module .sn-ins__coverage-grid > .sn-ins__active-slot > .sn-field--check {
+  align-self: stretch !important;
+  justify-content: flex-end !important;
+  flex: 1 1 auto;
+  min-height: 100% !important;
+}
+
+/* === Section 2.1: Bulk Actions, Merge Dialog, Registration Extras & Flags === */
+.pat-col--select {
+  width: 36px;
+  text-align: center;
+}
+
+.sn-bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  background: var(--sn-surface-2, #f1f5f9);
+  border: 1px solid var(--sn-border, #cbd5e1);
+  border-radius: 8px;
+}
+
+.sn-bulk-bar__count {
+  font-size: 0.875rem;
+  color: var(--sn-text, #0f172a);
+}
+
+.sn-bulk-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sn-bulk-bar__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sn-merge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.sn-merge-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--sn-border, #cbd5e1);
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--sn-surface, #ffffff);
+  font-size: 0.875rem;
+}
+
+.sn-merge-card.is-selected {
+  border-color: var(--sn-primary, #2563eb);
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.sn-reg-extras {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--sn-border, #e2e8f0);
+  border-radius: 8px;
+  background: var(--sn-surface-2, #f8fafc);
+}
+
+.sn-reg-extras__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.sn-input-group {
+  display: flex;
+  gap: 6px;
+}
+
+.sn-flag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sn-flag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--sn-border, #cbd5e1);
+  border-radius: 999px;
+  background: var(--sn-surface, #ffffff);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+/* === Polished Patient Detail Settings Modal === */
+.pat-settings__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pat-settings__search {
+  flex: 1;
+}
+
+.pat-settings__group {
+  margin-bottom: 18px;
+}
+
+.pat-settings__group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--sn-border, #e2e8f0);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sn-muted, #64748b);
+}
+
+.pat-settings__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.pat-settings__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--sn-border, #e2e8f0);
+  border-radius: 8px;
+  background: var(--sn-surface, #ffffff);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pat-settings__item:hover {
+  border-color: var(--sn-primary, #7c3aed);
+  background: rgba(124, 58, 237, 0.04);
+}
+
+.pat-settings__item.is-checked {
+  border-color: rgba(124, 58, 237, 0.35);
+  background: rgba(124, 58, 237, 0.06);
+  font-weight: 500;
+}
+
+/* === 2-Column Split Layout (Sidebar Filters + Full-Width Results) === */
+.pat-split-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.pat-split-layout__sidebar {
+  position: sticky;
+  top: 12px;
+}
+
+.pat-split-layout__sidebar .sn-filters__grid,
+.pat-split-layout__sidebar .sn-filters__grid--secondary {
+  grid-template-columns: 1fr !important;
+}
+
+@media (max-width: 992px) {
+  .pat-split-layout {
+    grid-template-columns: 1fr;
+  }
+  .pat-split-layout__sidebar {
+    position: static;
+  }
+}
+
+/* === Sidebar Advanced Filters Fit === */
+.pat-split-layout__sidebar {
+  overflow-x: hidden;
+}
+
+.pat-split-layout__sidebar .sn-adv__row,
+.pat-split-layout__sidebar .pat-adv__row {
+  grid-template-columns: 1fr !important;
+  gap: 8px !important;
+}
+
+.pat-split-layout__sidebar .sn-adv__foot,
+.pat-split-layout__sidebar .pat-adv__foot,
+.pat-split-layout__sidebar .sn-filters__actions {
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+/* === Resizable Sidebar === */
+.pat-split-layout__sidebar {
+  min-height: 360px;
+  overflow-y: auto;
+}
+
+.pat-split-layout__sidebar .pat-adv {
+  border: none;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* === Drag-to-Resize Handle === */
+.pat-resize-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 14px;
+  cursor: ns-resize;
+  color: var(--sn-muted, #94a3b8);
+  border-top: 1px solid var(--sn-border, #e2e8f0);
+  background: var(--sn-surface-2, #f8fafc);
+  user-select: none;
+  font-size: 0.75rem;
+}
+
+.pat-resize-bar:hover {
+  color: var(--sn-primary, #7c3aed);
+  background: rgba(124, 58, 237, 0.06);
+}
+
+/* Responsive scaling for Patient Form tabs */
+.patient-module .patient-form-tabs .sn-tabs__list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: clamp(2px, 0.4vw, 6px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.patient-module .patient-form-tabs .sn-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+.patient-module .patient-form-tabs .sn-tabs__tab {
+  font-size: clamp(11px, 0.9vw, 13.5px);
+  padding: clamp(5px, 0.5vw, 8px) clamp(7px, 0.8vw, 14px);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+@media (max-width: 640px) {
+  .patient-module .patient-form-tabs .sn-tabs__list {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}

@@ -1,0 +1,1537 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 7 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 10901 >>
+stream
+0.98 0.95 0.93 rg 28 545 786 22 re f
+0.11 0.16 0.13 rg BT /F2 9 Tf 36 552 Td (API Log report - SanoNode) Tj ET
+0.42 0.46 0.44 rg BT /F1 8 Tf 732.61 552 Td (27/11/2026 10:46:35) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 44 m 814 44 l S
+0.42 0.46 0.44 rg BT /F1 7 Tf 28 34 Td (Page 1 of 7  |  39 calls  |  p95 2899 ms  |  target p95 < 500 ms  |  in-memory session data - share freely, no tokens or values) Tj ET
+0.11 0.16 0.13 rg BT /F2 20 Tf 28 517 Td (API Log report) Tj ET
+0.42 0.46 0.44 rg BT /F1 8 Tf 28 502 Td (SanoNode - generated 27/11/2026 10:46:35 - 39 calls - browser session) Tj ET
+0.98 0.95 0.93 rg 28 449 124.33 34 re f
+0.11 0.16 0.13 rg BT /F2 15 Tf 36 473 Td (39) Tj ET
+0.42 0.46 0.44 rg BT /F1 6.5 Tf 36 459 Td (Calls) Tj ET
+0.98 0.95 0.93 rg 160.33 449 124.33 34 re f
+0.11 0.16 0.13 rg BT /F2 15 Tf 168.33 473 Td (21) Tj ET
+0.42 0.46 0.44 rg BT /F1 6.5 Tf 168.33 459 Td (Failed) Tj ET
+0.98 0.95 0.93 rg 292.67 449 124.33 34 re f
+0.11 0.16 0.13 rg BT /F2 15 Tf 300.67 473 Td (0) Tj ET
+0.42 0.46 0.44 rg BT /F1 6.5 Tf 300.67 459 Td (Pending) Tj ET
+0.98 0.95 0.93 rg 425 449 124.33 34 re f
+0.11 0.16 0.13 rg BT /F2 15 Tf 433 473 Td (31) Tj ET
+0.42 0.46 0.44 rg BT /F1 6.5 Tf 433 459 Td (Slow \(>=300 ms\)) Tj ET
+0.98 0.95 0.93 rg 557.33 449 124.33 34 re f
+0.11 0.16 0.13 rg BT /F2 15 Tf 565.33 473 Td (5) Tj ET
+0.42 0.46 0.44 rg BT /F1 6.5 Tf 565.33 459 Td (Very slow \(>1 s\)) Tj ET
+0.98 0.95 0.93 rg 689.67 449 124.33 34 re f
+0.11 0.16 0.13 rg BT /F2 15 Tf 697.67 473 Td (1) Tj ET
+0.42 0.46 0.44 rg BT /F1 6.5 Tf 697.67 459 Td (Critical \(>=3 s\)) Tj ET
+0.11 0.16 0.13 rg BT /F2 10 Tf 28 437 Td (Percentiles \(average nahi\)) Tj ET
+0.99 0.98 0.98 rg 28 403 190.5 26 re f
+0.11 0.16 0.13 rg BT /F2 10 Tf 36 418 Td (p50: 925 ms) Tj ET
+0.42 0.46 0.44 rg BT /F1 6.5 Tf 36 408 Td (target ke andar) Tj ET
+0.99 0.98 0.98 rg 226.5 403 190.5 26 re f
+0.71 0.14 0.09 rg BT /F2 10 Tf 234.5 418 Td (p95: 2899 ms) Tj ET
+0.42 0.46 0.44 rg BT /F1 6.5 Tf 234.5 408 Td (target se upar) Tj ET
+0.99 0.98 0.98 rg 425 403 190.5 26 re f
+0.71 0.14 0.09 rg BT /F2 10 Tf 433 418 Td (p99: 5002 ms) Tj ET
+0.42 0.46 0.44 rg BT /F1 6.5 Tf 433 408 Td (target se upar) Tj ET
+0.99 0.98 0.98 rg 623.5 403 190.5 26 re f
+0.11 0.16 0.13 rg BT /F2 10 Tf 631.5 418 Td (TTFB p95: 2203 ms) Tj ET
+0.42 0.46 0.44 rg BT /F1 6.5 Tf 631.5 408 Td (target ke andar) Tj ET
+0.42 0.46 0.44 rg BT /F1 7 Tf 28 391 Td (Target: p95 < 500 ms - p99 < 1000 ms - local 20-50 ms aur production 200+ ms normal hai) Tj ET
+0.11 0.16 0.13 rg BT /F2 10 Tf 28 371 Td (Speed categories) Tj ET
+0.99 0.98 0.98 rg 28 319 150.8 30 re f
+0.12 0.48 0.3 rg 28 319 3 30 re f
+0.12 0.48 0.3 rg BT /F2 13 Tf 38 341 Td (3) Tj ET
+0.11 0.16 0.13 rg BT /F2 7 Tf 38 330 Td (FAST) Tj ET
+0.42 0.46 0.44 rg BT /F1 6 Tf 38 322 Td (under 100 ms - instant) Tj ET
+0.12 0.48 0.3 rg BT /F2 8 Tf 163.9 341 Td (8%) Tj ET
+0.99 0.98 0.98 rg 186.8 319 150.8 30 re f
+0.25 0.49 0.13 rg 186.8 319 3 30 re f
+0.25 0.49 0.13 rg BT /F2 13 Tf 196.8 341 Td (5) Tj ET
+0.11 0.16 0.13 rg BT /F2 7 Tf 196.8 330 Td (GOOD) Tj ET
+0.42 0.46 0.44 rg BT /F1 6 Tf 196.8 322 Td (100-300 ms - acceptable) Tj ET
+0.25 0.49 0.13 rg BT /F2 8 Tf 318.26 341 Td (13%) Tj ET
+0.99 0.98 0.98 rg 345.6 319 150.8 30 re f
+0.71 0.38 0.06 rg 345.6 319 3 30 re f
+0.71 0.38 0.06 rg BT /F2 13 Tf 355.6 341 Td (26) Tj ET
+0.11 0.16 0.13 rg BT /F2 7 Tf 355.6 330 Td (SLOW) Tj ET
+0.42 0.46 0.44 rg BT /F1 6 Tf 355.6 322 Td (300-1000 ms - optimize) Tj ET
+0.71 0.38 0.06 rg BT /F2 8 Tf 477.06 341 Td (67%) Tj ET
+0.99 0.98 0.98 rg 504.4 319 150.8 30 re f
+0.76 0.25 0.05 rg 504.4 319 3 30 re f
+0.76 0.25 0.05 rg BT /F2 13 Tf 514.4 341 Td (4) Tj ET
+0.11 0.16 0.13 rg BT /F2 7 Tf 514.4 330 Td (SLOWEST) Tj ET
+0.42 0.46 0.44 rg BT /F1 6 Tf 514.4 322 Td (1-3 s - poor UX) Tj ET
+0.76 0.25 0.05 rg BT /F2 8 Tf 635.86 341 Td (10%) Tj ET
+0.99 0.98 0.98 rg 663.2 319 150.8 30 re f
+0.71 0.14 0.09 rg 663.2 319 3 30 re f
+0.71 0.14 0.09 rg BT /F2 13 Tf 673.2 341 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F2 7 Tf 673.2 330 Td (CRITICAL) Tj ET
+0.42 0.46 0.44 rg BT /F1 6 Tf 673.2 322 Td (3 s+ - timeout risk) Tj ET
+0.71 0.14 0.09 rg BT /F2 8 Tf 799.1 341 Td (3%) Tj ET
+0.99 0.98 0.98 rg 28 275 786 30 re f
+0.42 0.46 0.44 rg BT /F1 7 Tf 36 294 Td (Total time = Network tab "Time" \(TTFB + download\). TTFB browser ke Resource Timing API se aata hai; cross-origin API par server Timing-Allow-Origin bheje warna TTFB "-" rehta hai. Is report mein sirf request/response ka shape hota) Tj ET
+0.42 0.46 0.44 rg BT /F1 7 Tf 36 285 Td (hai - values, tokens ya headers kabhi record nahi hote.) Tj ET
+0.11 0.16 0.13 rg BT /F2 10 Tf 28 261 Td (Slowest endpoints \(p95 se sorted\)) Tj ET
+0.98 0.95 0.93 rg 28 242 786 15 re f
+0.42 0.46 0.44 rg BT /F2 7 Tf 32 247 Td (Endpoint) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 349.38 247 Td (Calls) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 416.32 247 Td (p50) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 474.32 247 Td (p95) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 531.16 247 Td (Max) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 581.78 247 Td (TTFB) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 793.27 247 Td (Band) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 242 m 814 242 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 232 Td (GET /api/slow/4200) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 365.83 232 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 411.32 232 Td (5002) Tj ET
+0.71 0.14 0.09 rg BT /F2 7.5 Tf 469.32 232 Td (5002) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 527.32 232 Td (5002) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 585.32 232 Td (4204) Tj ET
+0.71 0.14 0.09 rg BT /F2 7.5 Tf 775.4 232 Td (Critical) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 228 m 814 228 l S
+0.99 0.98 0.98 rg 28 215 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 219 Td (GET /api/slow/2200) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 365.83 219 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 411.32 219 Td (2899) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 469.32 219 Td (2899) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 527.32 219 Td (2899) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 585.32 219 Td (2203) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 779.57 219 Td (Slowest) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 215 m 814 215 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 206 Td (GET /api/slow/1500) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 365.83 206 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 411.32 206 Td (2092) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 469.32 206 Td (2092) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 527.32 206 Td (2092) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 585.32 206 Td (1503) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 779.57 206 Td (Slowest) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 202 m 814 202 l S
+0.99 0.98 0.98 rg 28 189 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 193 Td (GET /api/slow/740) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 365.83 193 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 411.32 193 Td (1231) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 469.32 193 Td (1231) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 527.32 193 Td (1231) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 589.49 193 Td (742) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 779.57 193 Td (Slowest) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 189 m 814 189 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 180 Td (GET /api/slow/680) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 365.83 180 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 411.32 180 Td (1070) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 469.32 180 Td (1070) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 527.32 180 Td (1070) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 589.49 180 Td (682) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 779.57 180 Td (Slowest) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 176 m 814 176 l S
+0.99 0.98 0.98 rg 28 163 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 167 Td (GET /api/FormBuilder/GetForms) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 365.83 167 Td (6) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 415.49 167 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 473.49 167 Td (965) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 531.49 167 Td (965) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 597.83 167 Td (1) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 792.08 167 Td (Slow) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 163 m 814 163 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 154 Td (GET /api/Claims/SearchClaims) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 365.83 154 Td (7) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 415.49 154 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 473.49 154 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 531.49 154 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 593.66 154 Td (10) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 792.08 154 Td (Slow) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 150 m 814 150 l S
+0.99 0.98 0.98 rg 28 137 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 141 Td (GET /api/Patients/getPatients) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 365.83 141 Td (6) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 415.49 141 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 473.49 141 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 531.49 141 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 597.83 141 Td (2) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 792.08 141 Td (Slow) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 137 m 814 137 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 128 Td (GET /api/Notifications/notFound) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 365.83 128 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 415.49 128 Td (922) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 473.49 128 Td (922) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 531.49 128 Td (922) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 597.83 128 Td (1) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 792.08 128 Td (Slow) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 124 m 814 124 l S
+0.99 0.98 0.98 rg 28 111 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 115 Td (GET /api/slow/620) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 365.83 115 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 415.49 115 Td (896) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 473.49 115 Td (896) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 531.49 115 Td (896) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 589.49 115 Td (622) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 792.08 115 Td (Slow) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 111 m 814 111 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 102 Td (GET /api/slow/560) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 365.83 102 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 415.49 102 Td (797) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 473.49 102 Td (797) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 531.49 102 Td (797) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 589.49 102 Td (563) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 792.08 102 Td (Slow) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 98 m 814 98 l S
+0.99 0.98 0.98 rg 28 85 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 89 Td (GET /api/slow/500) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 365.83 89 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 415.49 89 Td (696) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 473.49 89 Td (696) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 531.49 89 Td (696) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 589.49 89 Td (502) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 792.08 89 Td (Slow) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 85 m 814 85 l S
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 21160 >>
+stream
+0.98 0.95 0.93 rg 28 545 786 22 re f
+0.11 0.16 0.13 rg BT /F2 9 Tf 36 552 Td (API Log report - SanoNode) Tj ET
+0.42 0.46 0.44 rg BT /F1 8 Tf 732.61 552 Td (27/11/2026 10:46:35) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 44 m 814 44 l S
+0.42 0.46 0.44 rg BT /F1 7 Tf 28 34 Td (Page 2 of 7  |  39 calls  |  p95 2899 ms  |  target p95 < 500 ms  |  in-memory session data - share freely, no tokens or values) Tj ET
+0.11 0.16 0.13 rg BT /F2 14 Tf 28 517 Td (All API calls) Tj ET
+0.42 0.46 0.44 rg BT /F1 8 Tf 28 503 Td (39 calls - newest first - 21 failed - 0 pending) Tj ET
+0.98 0.95 0.93 rg 28 476 786 15 re f
+0.42 0.46 0.44 rg BT /F2 7 Tf 32 481 Td (#) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 60 481 Td (Time) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 116 481 Td (Method) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 164 481 Td (Endpoint) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 475.49 481 Td (Status) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 538.22 481 Td (ms) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 554 481 Td (Band) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 623.78 481 Td (TTFB) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 652 481 Td (Error) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 476 m 814 476 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 467 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 467 Td (10:46:26) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 467 Td (POST) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 467 Td (/api/UserPractices/getUserPractices) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 467 Td (200) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 537.66 467 Td (39) Tj ET
+0.12 0.48 0.3 rg BT /F1 7.5 Tf 554 467 Td (Fast) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 467 Td (3) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 463 m 814 463 l S
+0.99 0.98 0.98 rg 28 451 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 455 Td (2) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 455 Td (10:46:26) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 455 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 455 Td (/api/auth/me) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 455 Td (200) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 537.66 455 Td (29) Tj ET
+0.12 0.48 0.3 rg BT /F1 7.5 Tf 554 455 Td (Fast) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 455 Td (3) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 451 m 814 451 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 443 Td (3) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 443 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 443 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 443 Td (/api/slow/60) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 443 Td (200) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 537.66 443 Td (69) Tj ET
+0.12 0.48 0.3 rg BT /F1 7.5 Tf 554 443 Td (Fast) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 635.66 443 Td (63) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 439 m 814 439 l S
+0.99 0.98 0.98 rg 28 427 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 431 Td (4) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 431 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 431 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 431 Td (/api/slow/100) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 431 Td (200) Tj ET
+0.25 0.49 0.13 rg BT /F2 7.5 Tf 533.49 431 Td (109) Tj ET
+0.25 0.49 0.13 rg BT /F1 7.5 Tf 554 431 Td (Good) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 631.49 431 Td (103) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 427 m 814 427 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 419 Td (5) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 419 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 419 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 419 Td (/api/slow/140) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 419 Td (200) Tj ET
+0.25 0.49 0.13 rg BT /F2 7.5 Tf 533.49 419 Td (147) Tj ET
+0.25 0.49 0.13 rg BT /F1 7.5 Tf 554 419 Td (Good) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 631.49 419 Td (141) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 415 m 814 415 l S
+0.99 0.98 0.98 rg 28 403 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 407 Td (6) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 407 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 407 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 407 Td (/api/slow/180) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 407 Td (200) Tj ET
+0.25 0.49 0.13 rg BT /F2 7.5 Tf 533.49 407 Td (195) Tj ET
+0.25 0.49 0.13 rg BT /F1 7.5 Tf 554 407 Td (Good) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 631.49 407 Td (187) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 403 m 814 403 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 395 Td (7) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 395 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 395 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 395 Td (/api/slow/220) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 395 Td (200) Tj ET
+0.25 0.49 0.13 rg BT /F2 7.5 Tf 533.49 395 Td (234) Tj ET
+0.25 0.49 0.13 rg BT /F1 7.5 Tf 554 395 Td (Good) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 631.49 395 Td (224) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 391 m 814 391 l S
+0.99 0.98 0.98 rg 28 379 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 383 Td (8) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 383 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 383 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 383 Td (/api/slow/260) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 383 Td (200) Tj ET
+0.25 0.49 0.13 rg BT /F2 7.5 Tf 533.49 383 Td (273) Tj ET
+0.25 0.49 0.13 rg BT /F1 7.5 Tf 554 383 Td (Good) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 631.49 383 Td (263) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 379 m 814 379 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 371 Td (9) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 371 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 371 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 371 Td (/api/slow/320) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 371 Td (200) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 371 Td (389) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 371 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 631.49 371 Td (323) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 367 m 814 367 l S
+0.99 0.98 0.98 rg 28 355 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 359 Td (10) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 359 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 359 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 359 Td (/api/slow/380) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 359 Td (200) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 359 Td (490) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 359 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 631.49 359 Td (382) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 355 m 814 355 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 347 Td (11) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 347 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 347 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 347 Td (/api/slow/440) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 347 Td (200) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 347 Td (589) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 347 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 631.49 347 Td (442) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 343 m 814 343 l S
+0.99 0.98 0.98 rg 28 331 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 335 Td (12) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 335 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 335 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 335 Td (/api/slow/500) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 335 Td (200) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 335 Td (696) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 335 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 631.49 335 Td (502) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 331 m 814 331 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 323 Td (13) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 323 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 323 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 323 Td (/api/slow/560) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 323 Td (200) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 323 Td (797) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 323 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 631.49 323 Td (563) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 319 m 814 319 l S
+0.99 0.98 0.98 rg 28 307 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 311 Td (14) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 311 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 311 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 311 Td (/api/slow/620) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 311 Td (200) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 311 Td (896) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 311 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 631.49 311 Td (622) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 307 m 814 307 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 299 Td (15) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 299 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 299 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 299 Td (/api/slow/680) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 299 Td (200) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 529.32 299 Td (1070) Tj ET
+0.76 0.25 0.05 rg BT /F1 7.5 Tf 554 299 Td (Slowest) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 631.49 299 Td (682) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 295 m 814 295 l S
+0.99 0.98 0.98 rg 28 283 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 287 Td (16) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 287 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 287 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 287 Td (/api/slow/740) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 287 Td (200) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 529.32 287 Td (1231) Tj ET
+0.76 0.25 0.05 rg BT /F1 7.5 Tf 554 287 Td (Slowest) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 631.49 287 Td (742) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 283 m 814 283 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 275 Td (17) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 275 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 275 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 275 Td (/api/slow/1500) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 275 Td (200) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 529.32 275 Td (2092) Tj ET
+0.76 0.25 0.05 rg BT /F1 7.5 Tf 554 275 Td (Slowest) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 627.32 275 Td (1503) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 271 m 814 271 l S
+0.99 0.98 0.98 rg 28 259 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 263 Td (18) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 263 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 263 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 263 Td (/api/slow/2200) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 487.49 263 Td (200) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 529.32 263 Td (2899) Tj ET
+0.76 0.25 0.05 rg BT /F1 7.5 Tf 554 263 Td (Slowest) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 627.32 263 Td (2203) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 259 m 814 259 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 251 Td (19) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 251 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 251 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 251 Td (/api/slow/4200) Tj ET
+0.71 0.14 0.09 rg BT /F2 7.5 Tf 487.49 251 Td (504) Tj ET
+0.71 0.14 0.09 rg BT /F2 7.5 Tf 529.32 251 Td (5002) Tj ET
+0.71 0.14 0.09 rg BT /F1 7.5 Tf 554 251 Td (Critical) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 627.32 251 Td (4204) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 247 m 814 247 l S
+0.99 0.98 0.98 rg 28 235 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 239 Td (20) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 239 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 239 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 239 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 239 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 239 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 239 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 239 Td (2) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 239 Td (Endpoint GET /Patients/getPatients is not...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 235 m 814 235 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 227 Td (21) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 227 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 227 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 227 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 227 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 227 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 227 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 227 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 227 Td (Endpoint GET /Claims/SearchClaims is not ...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 223 m 814 223 l S
+0.99 0.98 0.98 rg 28 211 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 215 Td (22) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 215 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 215 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 215 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 215 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 215 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 215 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 215 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 215 Td (Endpoint GET /FormBuilder/GetForms is no...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 211 m 814 211 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 203 Td (23) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 203 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 203 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 203 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 203 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 203 Td (926) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 203 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 203 Td (2) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 203 Td (Endpoint GET /Patients/getPatients is not...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 199 m 814 199 l S
+0.99 0.98 0.98 rg 28 187 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 191 Td (24) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 191 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 191 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 191 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 191 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 191 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 191 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 191 Td (2) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 191 Td (Endpoint GET /Claims/SearchClaims is not ...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 187 m 814 187 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 179 Td (25) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 179 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 179 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 179 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 179 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 179 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 179 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 179 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 179 Td (Endpoint GET /FormBuilder/GetForms is no...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 175 m 814 175 l S
+0.99 0.98 0.98 rg 28 163 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 167 Td (26) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 167 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 167 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 167 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 167 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 167 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 167 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 167 Td (2) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 167 Td (Endpoint GET /Patients/getPatients is not...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 163 m 814 163 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 155 Td (27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 155 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 155 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 155 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 155 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 155 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 155 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 155 Td (2) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 155 Td (Endpoint GET /Claims/SearchClaims is not ...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 151 m 814 151 l S
+0.99 0.98 0.98 rg 28 139 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 143 Td (28) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 143 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 143 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 143 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 143 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 143 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 143 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 143 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 143 Td (Endpoint GET /FormBuilder/GetForms is no...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 139 m 814 139 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 131 Td (29) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 131 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 131 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 131 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 131 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 131 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 131 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 131 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 131 Td (Endpoint GET /Patients/getPatients is not...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 127 m 814 127 l S
+0.99 0.98 0.98 rg 28 115 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 119 Td (30) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 119 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 119 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 119 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 119 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 119 Td (951) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 119 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 635.66 119 Td (10) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 119 Td (Endpoint GET /Claims/SearchClaims is not ...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 115 m 814 115 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 107 Td (31) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 107 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 107 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 107 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 107 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 107 Td (950) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 107 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 107 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 107 Td (Endpoint GET /FormBuilder/GetForms is no...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 103 m 814 103 l S
+0.99 0.98 0.98 rg 28 91 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 95 Td (32) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 95 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 95 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 95 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 95 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 95 Td (950) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 95 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 95 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 95 Td (Endpoint GET /Patients/getPatients is not...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 91 m 814 91 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 83 Td (33) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 83 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 83 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 83 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 83 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 83 Td (950) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 83 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 83 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 83 Td (Endpoint GET /Claims/SearchClaims is not ...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 79 m 814 79 l S
+0.99 0.98 0.98 rg 28 67 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 71 Td (34) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 71 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 71 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 71 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 71 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 71 Td (951) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 71 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 71 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 71 Td (Endpoint GET /FormBuilder/GetForms is no...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 67 m 814 67 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 59 Td (35) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 59 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 59 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 59 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 59 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 59 Td (951) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 59 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 59 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 59 Td (Endpoint GET /Patients/getPatients is not...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 55 m 814 55 l S
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 3646 >>
+stream
+0.98 0.95 0.93 rg 28 545 786 22 re f
+0.11 0.16 0.13 rg BT /F2 9 Tf 36 552 Td (API Log report - SanoNode) Tj ET
+0.42 0.46 0.44 rg BT /F1 8 Tf 732.61 552 Td (27/11/2026 10:46:35) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 44 m 814 44 l S
+0.42 0.46 0.44 rg BT /F1 7 Tf 28 34 Td (Page 3 of 7  |  39 calls  |  p95 2899 ms  |  target p95 < 500 ms  |  in-memory session data - share freely, no tokens or values) Tj ET
+0.98 0.95 0.93 rg 28 506 786 15 re f
+0.42 0.46 0.44 rg BT /F2 7 Tf 32 511 Td (#) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 60 511 Td (Time) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 116 511 Td (Method) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 164 511 Td (Endpoint) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 475.49 511 Td (Status) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 538.22 511 Td (ms) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 554 511 Td (Band) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 623.78 511 Td (TTFB) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 652 511 Td (Error) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 506 m 814 506 l S
+0.99 0.98 0.98 rg 28 493 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 497 Td (36) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 497 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 497 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 497 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 497 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 497 Td (951) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 497 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 497 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 497 Td (Endpoint GET /Claims/SearchClaims is not ...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 493 m 814 493 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 485 Td (37) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 485 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 485 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 485 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 485 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 485 Td (965) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 485 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 485 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 485 Td (Endpoint GET /FormBuilder/GetForms is no...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 481 m 814 481 l S
+0.99 0.98 0.98 rg 28 469 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 473 Td (38) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 473 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 473 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 473 Td (/api/Notifications/notFound) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 473 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 473 Td (922) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 473 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 473 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 473 Td (Endpoint GET /Notifications/notFound is n...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 469 m 814 469 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 461 Td (39) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 60 461 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 116 461 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 164 461 Td (/api/Claims/SearchClaims?page=2) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 487.49 461 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 533.49 461 Td (922) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 554 461 Td (Slow) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 639.83 461 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 652 461 Td (Endpoint GET /Claims/SearchClaims is not ...) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 457 m 814 457 l S
+0.42 0.46 0.44 rg BT /F2 7.5 Tf 28 445 Td (Total 39 calls - 39 timed - p50 925 ms - p95 2899 ms - p99 5002 ms - slowest 5002 ms) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 19865 >>
+stream
+0.98 0.95 0.93 rg 28 545 786 22 re f
+0.11 0.16 0.13 rg BT /F2 9 Tf 36 552 Td (API Log report - SanoNode) Tj ET
+0.42 0.46 0.44 rg BT /F1 8 Tf 732.61 552 Td (27/11/2026 10:46:35) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 44 m 814 44 l S
+0.42 0.46 0.44 rg BT /F1 7 Tf 28 34 Td (Page 4 of 7  |  39 calls  |  p95 2899 ms  |  target p95 < 500 ms  |  in-memory session data - share freely, no tokens or values) Tj ET
+0.11 0.16 0.13 rg BT /F2 14 Tf 28 517 Td (Call flow \(sequence\)) Tj ET
+0.42 0.46 0.44 rg BT /F1 8 Tf 28 503 Td (Kaunsi call kis ke baad chali \(chronological\). Gap = pichli call ke khatam hone se is call ke shuru hone tak ka waqt.) Tj ET
+0.98 0.95 0.93 rg 28 478 786 15 re f
+0.42 0.46 0.44 rg BT /F2 7 Tf 32 483 Td (#) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 58 483 Td (Started) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 177.16 483 Td (Gap) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 219.27 483 Td (Took) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 244 483 Td (Method) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 290 483 Td (Endpoint) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 631.49 483 Td (Status) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 664 483 Td (Step) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 478 m 814 478 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 469 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 469 Td (10:46:26) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 187.5 469 Td (-) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 227.66 469 Td (39) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 469 Td (POST) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 469 Td (/api/UserPractices/getUserPractices) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 469 Td (200) Tj ET
+0.12 0.48 0.3 rg BT /F1 7.5 Tf 664 469 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 465 m 814 465 l S
+0.99 0.98 0.98 rg 28 453 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 457 Td (2) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 457 Td (10:46:26) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 457 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 227.66 457 Td (29) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 457 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 457 Td (/api/auth/me) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 457 Td (200) Tj ET
+0.12 0.48 0.3 rg BT /F1 7.5 Tf 664 457 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 453 m 814 453 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 445 Td (3) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 445 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 173.32 445 Td (1411) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 227.66 445 Td (69) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 445 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 445 Td (/api/slow/60) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 445 Td (200) Tj ET
+0.12 0.48 0.3 rg BT /F1 7.5 Tf 664 445 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 441 m 814 441 l S
+0.99 0.98 0.98 rg 28 429 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 433 Td (4) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 433 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 433 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 433 Td (109) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 433 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 433 Td (/api/slow/100) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 433 Td (200) Tj ET
+0.25 0.49 0.13 rg BT /F1 7.5 Tf 664 433 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 429 m 814 429 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 421 Td (5) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 421 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 421 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 421 Td (147) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 421 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 421 Td (/api/slow/140) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 421 Td (200) Tj ET
+0.25 0.49 0.13 rg BT /F1 7.5 Tf 664 421 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 417 m 814 417 l S
+0.99 0.98 0.98 rg 28 405 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 409 Td (6) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 409 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 409 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 409 Td (195) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 409 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 409 Td (/api/slow/180) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 409 Td (200) Tj ET
+0.25 0.49 0.13 rg BT /F1 7.5 Tf 664 409 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 405 m 814 405 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 397 Td (7) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 397 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 397 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 397 Td (234) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 397 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 397 Td (/api/slow/220) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 397 Td (200) Tj ET
+0.25 0.49 0.13 rg BT /F1 7.5 Tf 664 397 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 393 m 814 393 l S
+0.99 0.98 0.98 rg 28 381 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 385 Td (8) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 385 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 385 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 385 Td (273) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 385 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 385 Td (/api/slow/260) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 385 Td (200) Tj ET
+0.25 0.49 0.13 rg BT /F1 7.5 Tf 664 385 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 381 m 814 381 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 373 Td (9) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 373 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 373 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 373 Td (389) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 373 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 373 Td (/api/slow/320) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 373 Td (200) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 373 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 369 m 814 369 l S
+0.99 0.98 0.98 rg 28 357 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 361 Td (10) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 361 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 361 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 361 Td (490) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 361 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 361 Td (/api/slow/380) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 361 Td (200) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 361 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 357 m 814 357 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 349 Td (11) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 349 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 349 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 349 Td (589) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 349 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 349 Td (/api/slow/440) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 349 Td (200) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 349 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 345 m 814 345 l S
+0.99 0.98 0.98 rg 28 333 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 337 Td (12) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 337 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 337 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 337 Td (696) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 337 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 337 Td (/api/slow/500) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 337 Td (200) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 337 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 333 m 814 333 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 325 Td (13) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 325 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 325 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 325 Td (797) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 325 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 325 Td (/api/slow/560) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 325 Td (200) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 325 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 321 m 814 321 l S
+0.99 0.98 0.98 rg 28 309 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 313 Td (14) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 313 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 313 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 313 Td (896) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 313 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 313 Td (/api/slow/620) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 313 Td (200) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 313 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 309 m 814 309 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 301 Td (15) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 301 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 301 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 219.32 301 Td (1070) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 301 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 301 Td (/api/slow/680) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 301 Td (200) Tj ET
+0.76 0.25 0.05 rg BT /F1 7.5 Tf 664 301 Td (blocking \(user waited\)) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 297 m 814 297 l S
+0.99 0.98 0.98 rg 28 285 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 289 Td (16) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 289 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 289 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 219.32 289 Td (1231) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 289 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 289 Td (/api/slow/740) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 289 Td (200) Tj ET
+0.76 0.25 0.05 rg BT /F1 7.5 Tf 664 289 Td (blocking \(user waited\)) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 285 m 814 285 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 277 Td (17) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 277 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 277 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 219.32 277 Td (2092) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 277 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 277 Td (/api/slow/1500) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 277 Td (200) Tj ET
+0.76 0.25 0.05 rg BT /F1 7.5 Tf 664 277 Td (blocking \(user waited\)) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 273 m 814 273 l S
+0.99 0.98 0.98 rg 28 261 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 265 Td (18) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 265 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 265 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 219.32 265 Td (2899) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 265 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 265 Td (/api/slow/2200) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 643.49 265 Td (200) Tj ET
+0.76 0.25 0.05 rg BT /F1 7.5 Tf 664 265 Td (blocking \(user waited\)) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 261 m 814 261 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 253 Td (19) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 253 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 253 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 219.32 253 Td (5002) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 253 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 253 Td (/api/slow/4200) Tj ET
+0.71 0.14 0.09 rg BT /F2 7.5 Tf 643.49 253 Td (504) Tj ET
+0.71 0.14 0.09 rg BT /F1 7.5 Tf 664 253 Td (blocking \(user waited\)) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 249 m 814 249 l S
+0.99 0.98 0.98 rg 28 237 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 241 Td (20) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 241 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 241 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 241 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 241 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 241 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 241 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 241 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 237 m 814 237 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 229 Td (21) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 229 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 229 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 229 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 229 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 229 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 229 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 229 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 225 m 814 225 l S
+0.99 0.98 0.98 rg 28 213 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 217 Td (22) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 217 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 217 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 217 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 217 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 217 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 217 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 217 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 213 m 814 213 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 205 Td (23) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 205 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 205 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 205 Td (926) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 205 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 205 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 205 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 205 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 201 m 814 201 l S
+0.99 0.98 0.98 rg 28 189 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 193 Td (24) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 193 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 193 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 193 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 193 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 193 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 193 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 193 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 189 m 814 189 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 181 Td (25) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 181 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 181 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 181 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 181 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 181 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 181 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 181 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 177 m 814 177 l S
+0.99 0.98 0.98 rg 28 165 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 169 Td (26) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 169 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 169 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 169 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 169 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 169 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 169 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 169 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 165 m 814 165 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 157 Td (27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 157 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 157 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 157 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 157 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 157 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 157 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 157 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 153 m 814 153 l S
+0.99 0.98 0.98 rg 28 141 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 145 Td (28) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 145 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 145 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 145 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 145 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 145 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 145 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 145 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 141 m 814 141 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 133 Td (29) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 133 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 133 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 133 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 133 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 133 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 133 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 133 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 129 m 814 129 l S
+0.99 0.98 0.98 rg 28 117 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 121 Td (30) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 121 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 121 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 121 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 121 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 121 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 121 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 121 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 117 m 814 117 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 109 Td (31) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 109 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 109 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 109 Td (950) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 109 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 109 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 109 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 109 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 105 m 814 105 l S
+0.99 0.98 0.98 rg 28 93 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 97 Td (32) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 97 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 97 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 97 Td (950) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 97 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 97 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 97 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 97 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 93 m 814 93 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 85 Td (33) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 85 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 85 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 85 Td (950) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 85 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 85 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 85 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 85 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 81 m 814 81 l S
+0.99 0.98 0.98 rg 28 69 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 73 Td (34) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 73 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 73 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 73 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 73 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 73 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 73 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 73 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 69 m 814 69 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 61 Td (35) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 61 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 61 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 61 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 61 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 61 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 61 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 61 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 57 m 814 57 l S
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 3097 >>
+stream
+0.98 0.95 0.93 rg 28 545 786 22 re f
+0.11 0.16 0.13 rg BT /F2 9 Tf 36 552 Td (API Log report - SanoNode) Tj ET
+0.42 0.46 0.44 rg BT /F1 8 Tf 732.61 552 Td (27/11/2026 10:46:35) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 44 m 814 44 l S
+0.42 0.46 0.44 rg BT /F1 7 Tf 28 34 Td (Page 5 of 7  |  39 calls  |  p95 2899 ms  |  target p95 < 500 ms  |  in-memory session data - share freely, no tokens or values) Tj ET
+0.98 0.95 0.93 rg 28 506 786 15 re f
+0.42 0.46 0.44 rg BT /F2 7 Tf 32 511 Td (#) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 58 511 Td (Started) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 177.16 511 Td (Gap) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 219.27 511 Td (Took) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 244 511 Td (Method) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 290 511 Td (Endpoint) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 631.49 511 Td (Status) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 664 511 Td (Step) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 506 m 814 506 l S
+0.99 0.98 0.98 rg 28 493 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 497 Td (36) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 497 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 497 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 497 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 497 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 497 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 497 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 497 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 493 m 814 493 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 485 Td (37) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 485 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 485 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 485 Td (965) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 485 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 485 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 485 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 485 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 481 m 814 481 l S
+0.99 0.98 0.98 rg 28 469 786 12 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 473 Td (38) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 473 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 473 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 473 Td (922) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 473 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 473 Td (/api/Notifications/notFound) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 473 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 473 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 469 m 814 469 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 461 Td (39) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 461 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 185.83 461 Td (0) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 223.49 461 Td (922) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 244 461 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 290 461 Td (/api/Claims/SearchClaims?page=2) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 643.49 461 Td (404) Tj ET
+0.71 0.38 0.06 rg BT /F1 7.5 Tf 664 461 Td (completed) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 457 m 814 457 l S
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 14004 >>
+stream
+0.98 0.95 0.93 rg 28 545 786 22 re f
+0.11 0.16 0.13 rg BT /F2 9 Tf 36 552 Td (API Log report - SanoNode) Tj ET
+0.42 0.46 0.44 rg BT /F1 8 Tf 732.61 552 Td (27/11/2026 10:46:35) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 44 m 814 44 l S
+0.42 0.46 0.44 rg BT /F1 7 Tf 28 34 Td (Page 6 of 7  |  39 calls  |  p95 2899 ms  |  target p95 < 500 ms  |  in-memory session data - share freely, no tokens or values) Tj ET
+0.11 0.16 0.13 rg BT /F2 14 Tf 28 517 Td (Field breakdown \(kis hisse ne kitna waqt liya\)) Tj ET
+0.42 0.46 0.44 rg BT /F1 8 Tf 28 503 Td (Har module/controller ka total time \(sum\) aur p95 - is se pata chalta hai kaunsa page ya feature slow hai.) Tj ET
+0.98 0.95 0.93 rg 28 476 786 15 re f
+0.42 0.46 0.44 rg BT /F2 7 Tf 32 481 Td (Field / controller) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 252 481 Td (Methods) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 353.38 481 Td (Calls) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 413.65 481 Td (Total ms) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 479.38 481 Td (Share) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 544.32 481 Td (p50) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 600.32 481 Td (p95) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 620 481 Td (Kya dekhna hai) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 476 m 814 476 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 466 Td (Claims/SearchClaims) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 466 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 466 Td (7) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 427.32 466 Td (6549) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 487.91 466 Td (18%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 466 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 599.49 466 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 466 Td (optimize - index/query check karo) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 462 m 814 462 l S
+0.99 0.98 0.98 rg 28 449 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 453 Td (FormBuilder/GetForms) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 453 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 453 Td (6) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 427.32 453 Td (5641) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 487.91 453 Td (16%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 453 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 599.49 453 Td (965) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 453 Td (optimize - index/query check karo) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 449 m 814 449 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 440 Td (Patients/getPatients) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 440 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 440 Td (6) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 427.32 440 Td (5602) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 487.91 440 Td (16%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 440 Td (925) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 599.49 440 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 440 Td (optimize - index/query check karo) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 436 m 814 436 l S
+0.99 0.98 0.98 rg 28 423 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 427 Td (slow/4200) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 427 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 427 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 427.32 427 Td (5002) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 487.91 427 Td (14%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 539.32 427 Td (5002) Tj ET
+0.71 0.14 0.09 rg BT /F2 7.5 Tf 595.32 427 Td (5002) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 427 Td (heavy - background job ya caching) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 423 m 814 423 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 414 Td (slow/2200) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 414 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 414 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 427.32 414 Td (2899) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 414 Td (8%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 539.32 414 Td (2899) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 595.32 414 Td (2899) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 414 Td (heavy - background job ya caching) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 410 m 814 410 l S
+0.99 0.98 0.98 rg 28 397 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 401 Td (slow/1500) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 401 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 401 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 427.32 401 Td (2092) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 401 Td (6%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 539.32 401 Td (2092) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 595.32 401 Td (2092) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 401 Td (heavy - background job ya caching) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 397 m 814 397 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 388 Td (slow/740) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 388 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 388 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 427.32 388 Td (1231) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 388 Td (3%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 539.32 388 Td (1231) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 595.32 388 Td (1231) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 388 Td (heavy - background job ya caching) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 384 m 814 384 l S
+0.99 0.98 0.98 rg 28 371 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 375 Td (slow/680) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 375 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 375 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 427.32 375 Td (1070) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 375 Td (3%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 539.32 375 Td (1070) Tj ET
+0.76 0.25 0.05 rg BT /F2 7.5 Tf 595.32 375 Td (1070) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 375 Td (heavy - background job ya caching) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 371 m 814 371 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 362 Td (Notifications/notFound) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 362 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 362 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 431.49 362 Td (922) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 362 Td (3%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 362 Td (922) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 599.49 362 Td (922) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 362 Td (optimize - index/query check karo) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 358 m 814 358 l S
+0.99 0.98 0.98 rg 28 345 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 349 Td (slow/620) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 349 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 349 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 431.49 349 Td (896) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 349 Td (2%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 349 Td (896) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 599.49 349 Td (896) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 349 Td (optimize - index/query check karo) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 345 m 814 345 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 336 Td (slow/560) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 336 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 336 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 431.49 336 Td (797) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 336 Td (2%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 336 Td (797) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 599.49 336 Td (797) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 336 Td (optimize - index/query check karo) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 332 m 814 332 l S
+0.99 0.98 0.98 rg 28 319 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 323 Td (slow/500) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 323 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 323 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 431.49 323 Td (696) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 323 Td (2%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 323 Td (696) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 599.49 323 Td (696) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 323 Td (optimize - index/query check karo) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 319 m 814 319 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 310 Td (slow/440) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 310 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 310 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 431.49 310 Td (589) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 310 Td (2%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 310 Td (589) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 599.49 310 Td (589) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 310 Td (optimize - index/query check karo) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 306 m 814 306 l S
+0.99 0.98 0.98 rg 28 293 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 297 Td (slow/380) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 297 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 297 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 431.49 297 Td (490) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 297 Td (1%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 297 Td (490) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 599.49 297 Td (490) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 297 Td (optimize - index/query check karo) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 293 m 814 293 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 284 Td (slow/320) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 284 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 284 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 431.49 284 Td (389) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 284 Td (1%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 284 Td (389) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 599.49 284 Td (389) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 284 Td (optimize - index/query check karo) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 280 m 814 280 l S
+0.99 0.98 0.98 rg 28 267 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 271 Td (slow/260) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 271 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 271 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 431.49 271 Td (273) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 271 Td (1%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 271 Td (273) Tj ET
+0.25 0.49 0.13 rg BT /F2 7.5 Tf 599.49 271 Td (273) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 271 Td (theek hai) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 267 m 814 267 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 258 Td (slow/220) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 258 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 258 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 431.49 258 Td (234) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 258 Td (1%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 258 Td (234) Tj ET
+0.25 0.49 0.13 rg BT /F2 7.5 Tf 599.49 258 Td (234) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 258 Td (theek hai) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 254 m 814 254 l S
+0.99 0.98 0.98 rg 28 241 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 245 Td (slow/180) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 245 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 245 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 431.49 245 Td (195) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 245 Td (1%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 245 Td (195) Tj ET
+0.25 0.49 0.13 rg BT /F2 7.5 Tf 599.49 245 Td (195) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 245 Td (theek hai) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 241 m 814 241 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 232 Td (slow/140) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 232 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 232 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 431.49 232 Td (147) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 232 Td (0%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 232 Td (147) Tj ET
+0.25 0.49 0.13 rg BT /F2 7.5 Tf 599.49 232 Td (147) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 232 Td (theek hai) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 228 m 814 228 l S
+0.99 0.98 0.98 rg 28 215 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 219 Td (slow/100) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 219 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 219 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 431.49 219 Td (109) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 219 Td (0%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 543.49 219 Td (109) Tj ET
+0.25 0.49 0.13 rg BT /F2 7.5 Tf 599.49 219 Td (109) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 219 Td (theek hai) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 215 m 814 215 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 206 Td (slow/60) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 206 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 206 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 435.66 206 Td (69) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 206 Td (0%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 547.66 206 Td (69) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 603.66 206 Td (69) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 206 Td (theek hai) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 202 m 814 202 l S
+0.99 0.98 0.98 rg 28 189 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 193 Td (UserPractices/getUserPractices) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 193 Td (POST) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 193 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 435.66 193 Td (39) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 193 Td (0%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 547.66 193 Td (39) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 603.66 193 Td (39) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 193 Td (theek hai) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 189 m 814 189 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 180 Td (auth/me) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 252 180 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 369.83 180 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 435.66 180 Td (29) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 492.08 180 Td (0%) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 547.66 180 Td (29) Tj ET
+0.12 0.48 0.3 rg BT /F2 7.5 Tf 603.66 180 Td (29) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 620 180 Td (theek hai) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 176 m 814 176 l S
+0.11 0.16 0.13 rg BT /F2 9 Tf 28 164 Td (Note) Tj ET
+0.42 0.46 0.44 rg BT /F1 7 Tf 28 152 Td (Share = us field ka total time / saari calls ka total time. p95 per-endpoint hai, is liye ek hi field mein 3 slow endpoints ho to p95 un mein se sab se slow wale ko dikhata hai.) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 12073 >>
+stream
+0.98 0.95 0.93 rg 28 545 786 22 re f
+0.11 0.16 0.13 rg BT /F2 9 Tf 36 552 Td (API Log report - SanoNode) Tj ET
+0.42 0.46 0.44 rg BT /F1 8 Tf 732.61 552 Td (27/11/2026 10:46:35) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 44 m 814 44 l S
+0.42 0.46 0.44 rg BT /F1 7 Tf 28 34 Td (Page 7 of 7  |  39 calls  |  p95 2899 ms  |  target p95 < 500 ms  |  in-memory session data - share freely, no tokens or values) Tj ET
+0.11 0.16 0.13 rg BT /F2 14 Tf 28 517 Td (Failures) Tj ET
+0.42 0.46 0.44 rg BT /F1 8 Tf 28 503 Td (21 failed / cancelled calls - endpoint-wise) Tj ET
+0.98 0.95 0.93 rg 28 476 786 15 re f
+0.42 0.46 0.44 rg BT /F2 7 Tf 32 481 Td (#) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 58 481 Td (Time) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 114 481 Td (Method) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 162 481 Td (Endpoint) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 425.49 481 Td (Status) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 484.22 481 Td (ms) Tj ET
+0.42 0.46 0.44 rg BT /F2 7 Tf 500 481 Td (Message) Tj ET
+0.88 0.89 0.87 RG 0.6 w 28 476 m 814 476 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 466 Td (1) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 466 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 466 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 466 Td (/api/Claims/SearchClaims?page=2) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 466 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 466 Td (922) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 466 Td (Endpoint GET /Claims/SearchClaims is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 462 m 814 462 l S
+0.99 0.98 0.98 rg 28 449 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 453 Td (2) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 453 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 453 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 453 Td (/api/Notifications/notFound) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 453 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 453 Td (922) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 453 Td (Endpoint GET /Notifications/notFound is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 449 m 814 449 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 440 Td (3) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 440 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 440 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 440 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 440 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 440 Td (965) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 440 Td (Endpoint GET /FormBuilder/GetForms is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 436 m 814 436 l S
+0.99 0.98 0.98 rg 28 423 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 427 Td (4) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 427 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 427 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 427 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 427 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 427 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 427 Td (Endpoint GET /Claims/SearchClaims is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 423 m 814 423 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 414 Td (5) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 414 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 414 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 414 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 414 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 414 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 414 Td (Endpoint GET /Patients/getPatients is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 410 m 814 410 l S
+0.99 0.98 0.98 rg 28 397 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 401 Td (6) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 401 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 401 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 401 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 401 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 401 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 401 Td (Endpoint GET /FormBuilder/GetForms is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 397 m 814 397 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 388 Td (7) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 388 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 388 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 388 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 388 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 388 Td (950) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 388 Td (Endpoint GET /Claims/SearchClaims is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 384 m 814 384 l S
+0.99 0.98 0.98 rg 28 371 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 375 Td (8) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 375 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 375 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 375 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 375 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 375 Td (950) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 375 Td (Endpoint GET /Patients/getPatients is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 371 m 814 371 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 362 Td (9) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 362 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 362 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 362 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 362 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 362 Td (950) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 362 Td (Endpoint GET /FormBuilder/GetForms is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 358 m 814 358 l S
+0.99 0.98 0.98 rg 28 345 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 349 Td (10) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 349 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 349 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 349 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 349 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 349 Td (951) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 349 Td (Endpoint GET /Claims/SearchClaims is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 345 m 814 345 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 336 Td (11) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 336 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 336 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 336 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 336 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 336 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 336 Td (Endpoint GET /Patients/getPatients is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 332 m 814 332 l S
+0.99 0.98 0.98 rg 28 319 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 323 Td (12) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 323 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 323 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 323 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 323 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 323 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 323 Td (Endpoint GET /FormBuilder/GetForms is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 319 m 814 319 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 310 Td (13) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 310 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 310 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 310 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 310 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 310 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 310 Td (Endpoint GET /Claims/SearchClaims is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 306 m 814 306 l S
+0.99 0.98 0.98 rg 28 293 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 297 Td (14) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 297 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 297 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 297 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 297 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 297 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 297 Td (Endpoint GET /Patients/getPatients is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 293 m 814 293 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 284 Td (15) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 284 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 284 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 284 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 284 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 284 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 284 Td (Endpoint GET /FormBuilder/GetForms is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 280 m 814 280 l S
+0.99 0.98 0.98 rg 28 267 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 271 Td (16) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 271 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 271 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 271 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 271 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 271 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 271 Td (Endpoint GET /Claims/SearchClaims is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 267 m 814 267 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 258 Td (17) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 258 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 258 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 258 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 258 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 258 Td (926) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 258 Td (Endpoint GET /Patients/getPatients is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 254 m 814 254 l S
+0.99 0.98 0.98 rg 28 241 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 245 Td (18) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 245 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 245 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 245 Td (/api/FormBuilder/GetForms) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 245 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 245 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 245 Td (Endpoint GET /FormBuilder/GetForms is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 241 m 814 241 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 232 Td (19) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 232 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 232 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 232 Td (/api/Claims/SearchClaims) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 232 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 232 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 232 Td (Endpoint GET /Claims/SearchClaims is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 228 m 814 228 l S
+0.99 0.98 0.98 rg 28 215 786 13 re f
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 219 Td (20) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 219 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 219 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 219 Td (/api/Patients/getPatients) Tj ET
+0.71 0.38 0.06 rg BT /F2 7.5 Tf 437.49 219 Td (404) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 479.49 219 Td (925) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 500 219 Td (Endpoint GET /Patients/getPatients is not implemented yet.) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 215 m 814 215 l S
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 32 206 Td (21) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 58 206 Td (10:46:27) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 114 206 Td (GET) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 162 206 Td (/api/slow/4200) Tj ET
+0.71 0.14 0.09 rg BT /F2 7.5 Tf 437.49 206 Td (504) Tj ET
+0.11 0.16 0.13 rg BT /F1 7.5 Tf 475.32 206 Td (5002) Tj ET
+0.88 0.89 0.87 RG 0.4 w 28 202 m 814 202 l S
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+xref
+0 19
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000156 00000 n 
+0000000253 00000 n 
+0000000355 00000 n 
+0000011309 00000 n 
+0000011445 00000 n 
+0000032658 00000 n 
+0000032794 00000 n 
+0000036492 00000 n 
+0000036629 00000 n 
+0000056548 00000 n 
+0000056686 00000 n 
+0000059836 00000 n 
+0000059974 00000 n 
+0000074032 00000 n 
+0000074170 00000 n 
+0000086297 00000 n 
+trailer
+<< /Size 19 /Root 1 0 R >>
+startxref
+86435
+%%EOF
