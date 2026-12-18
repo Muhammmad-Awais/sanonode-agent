@@ -1,0 +1,492 @@
+/* ============================================================================
+   sn-density.css — the compact layout pass
+   ----------------------------------------------------------------------------
+   COPY TO:  src/styles/sn-density.css
+   IMPORT:   after sanonode-modules.css (one line, see README)
+
+   WHAT THIS FILE IS
+     Spacing only. No colour, no font family, no border radius, no shadow, no
+     behaviour. Every rule here is a tighter value for a measure that already
+     exists in sanonode-modules.css, plus the handful of module stylesheets that
+     re-declare the same measures (provider.css, users.css, patients.css).
+
+   WHY ONE FILE
+     The paddings were being set in five places, so the only honest way to reduce
+     them is a single layer loaded last. It also means one rollback: delete the
+     import and the old spacing is back, untouched.
+
+   HOW TO TUNE
+     Every number below is a variable. Change a variable, the whole app follows.
+     The defaults are the "compact" set; the comment next to each says what the
+     design system used to hard-code, so you can dial back one thing at a time.
+
+   SPECIFICITY
+     Rules are written under `.sn-page` / `.sn-card` so they beat the module
+     stylesheets no matter which one the bundler loads first. `!important` is
+     used in exactly three places, each marked `[!]`:
+       • react-select's control height, which is an INLINE style and cannot be
+         overridden any other way;
+       • `.sn-filters-body`, because provider.css sets its padding with
+         `!important` itself;
+       • nothing else.
+   ============================================================================ */
+
+:root {
+  /* ── page shell ─────────────────────────────────────────────────────────── */
+  --dens-page-top: 0.7rem;          /* was 1.25rem  */
+  --dens-page-x: clamp(0.85rem, 1.8vw, 1.6rem);  /* was clamp(1rem, 2.5vw, 2.5rem) */
+  --dens-page-bottom: 1.1rem;       /* was 2rem     */
+  --dens-head-margin: 0.55rem;      /* was 1.25rem  */
+  --dens-head-gap: 0.7rem;          /* was 1rem     */
+  --dens-stack-gap: 0.7rem;         /* was 1.25rem  */
+  --dens-foot-margin: 0.15rem;
+
+  /* ── cards ──────────────────────────────────────────────────────────────── */
+  --dens-card-gap: 0.7rem;          /* was 1.25rem (margin-bottom) */
+  --dens-card-head-y: 0.45rem;      /* was 1rem    */
+  --dens-card-head-x: 0.85rem;      /* was 1.25rem */
+  --dens-card-pad: 0.8rem;          /* was 1.25rem */
+  --dens-card-head-gap: 0.5rem;     /* was 0.75rem */
+
+  /* ── filters ────────────────────────────────────────────────────────────── */
+  --dens-filter-gap: 0.45rem;       /* was 0.85rem */
+  --dens-filter-grid-y: 0.5rem;     /* was 0.85rem (provider.css: 1rem) */
+  --dens-filter-grid-x: 0.7rem;     /* was 0.85rem (provider.css: 1.25rem) */
+  --dens-filter-col: 11.5rem;       /* was 14rem — narrower columns = fewer rows */
+  --dens-filter-body-top: 0.3rem;   /* was 1.25rem (provider.css: 1rem) */
+
+  /* ── fields & forms ─────────────────────────────────────────────────────── */
+  --dens-field-gap: 0.12rem;        /* was 0.3rem */
+  --dens-label-gap: 0.1rem;         /* was 0.35rem (provider.css) */
+  --dens-message-lane: 0.85rem;     /* was 1rem — the reserved lane, kept */
+  --dens-message-gap: 0.12rem;      /* was 0.3rem */
+  --dens-control-h: 36px;           /* was 41px (inputs) / 41px (react-select) */
+  --dens-control-font: 0.82rem;     /* was 0.85rem */
+  --dens-form-gap-y: 0.55rem;       /* was 0.9rem */
+  --dens-form-gap-x: 0.7rem;        /* was 1rem   */
+  --dens-form-col: 13rem;           /* was 15rem  */
+  --dens-section-pad: 0.55rem;      /* was 0.9rem */
+
+  /* ── tables ─────────────────────────────────────────────────────────────── */
+  --dens-th-y: 0.45rem;             /* was 0.9rem  */
+  --dens-th-x: 0.65rem;             /* was 1rem    */
+  --dens-td-y: 0.4rem;              /* was 0.75rem (Bootstrap) */
+  --dens-td-x: 0.65rem;
+  --dens-th-font: 0.68rem;          /* was 0.72rem */
+  --dens-td-font: 0.82rem;          /* was 0.875rem */
+  --dens-pager-pad: 0.35rem 0.65rem;/* table footer row */
+
+  /* ── dialog ─────────────────────────────────────────────────────────────── */
+  --dens-dialog-head: 0.7rem 0.9rem;/* was 1rem 1.25rem */
+  --dens-dialog-body: 0.85rem;      /* was 1.25rem */
+  --dens-dialog-foot: 0.6rem 0.9rem;/* was 0.9rem 1.25rem */
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   1 · THE PAGE SHELL
+   The two big offenders: 1.25rem above the title and 2rem below the last card,
+   plus a 1.25rem gap that every page paid twice (stack gap AND card margin).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.sn-page {
+  padding: var(--dens-page-top) var(--dens-page-x) var(--dens-page-bottom);
+}
+
+.sn-page__head {
+  margin-bottom: var(--dens-head-margin);
+  gap: var(--dens-head-gap);
+}
+
+.sn-page__title {
+  margin-bottom: 0.1rem;
+  font-size: 1.32rem;
+}
+
+.sn-page__subtitle {
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.sn-stack {
+  gap: var(--dens-stack-gap);
+}
+
+/* A card inside a stack was getting the stack gap AND its own margin-bottom. */
+.sn-stack > .sn-card {
+  margin-bottom: 0;
+}
+
+.sn-card {
+  margin-bottom: var(--dens-card-gap);
+}
+
+.sn-page__foot {
+  margin: var(--dens-foot-margin) 0 0;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   2 · CARDS — head and body
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.sn-card__head {
+  padding: var(--dens-card-head-y) var(--dens-card-head-x);
+  gap: var(--dens-card-head-gap);
+}
+
+.sn-card__title {
+  font-size: 0.92rem;
+}
+
+.sn-card__hint {
+  margin-top: 0.05rem;
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.sn-card__body {
+  padding: var(--dens-card-pad);
+}
+
+/* The card that holds the filter bar reads as ONE band: no rule between the
+   title and the fields, and no second helping of padding under it. */
+.sn-card:has(.sn-filters) .sn-card__head {
+  padding-bottom: 0.15rem;
+  border-bottom: 0;
+}
+
+.sn-card:has(.sn-filters) .sn-card__body {
+  padding-top: 0.35rem;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   3 · FILTERS — the part that was "covering the whole page"
+   Four things were costing ~120px of viewport before the table started:
+     • 1.25rem of body padding around the fields
+     • 0.85rem gaps, twice (the form's own gap and the grid's)
+     • 14rem minimum columns, which forced a third row on most screens
+     • a 41px control with a 1rem label gap and a 1rem message lane under it
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.sn-page .sn-filters,
+.sn-card .sn-filters {
+  gap: var(--dens-filter-gap);
+  padding-top: 0;
+}
+
+.sn-page .sn-filters__grid,
+.sn-card .sn-filters__grid {
+  grid-template-columns: repeat(auto-fit, minmax(var(--dens-filter-col), 1fr));
+  gap: var(--dens-filter-grid-y) var(--dens-filter-grid-x);
+}
+
+.sn-page .sn-filters__foot,
+.sn-card .sn-filters__foot {
+  gap: var(--dens-message-gap);
+  margin-top: 0;
+}
+
+.sn-page .sn-filters__actions,
+.sn-card .sn-filters__actions {
+  gap: 0.4rem;
+}
+
+/* [!] provider.css sets this with !important, so this one needs it too. */
+.sn-page .sn-filters-body,
+.sn-card .sn-filters-body {
+  padding-top: var(--dens-filter-body-top) !important;
+}
+
+.sn-filters__hint,
+.sn-page .sn-filters__hint {
+  font-size: 0.76rem;
+}
+
+/* Patients keeps its own filter classes; same treatment. */
+.sn-page .pat-filters__grid {
+  grid-template-columns: repeat(auto-fit, minmax(var(--dens-filter-col), 1fr));
+  gap: var(--dens-filter-grid-y) var(--dens-filter-grid-x);
+}
+
+.sn-page .pat-filter {
+  gap: 0.15rem;
+}
+
+.sn-page .pat-filter__label {
+  font-size: 0.74rem;
+}
+
+.sn-page .pat-filters__foot {
+  margin-top: 0.5rem;
+  padding-top: 0.45rem;
+  gap: 0.5rem;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   4 · FIELDS, FORMS AND CONTROLS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.sn-page .sn-field,
+.sn-card .sn-field,
+.sn-dialog .sn-field {
+  gap: var(--dens-field-gap);
+  margin-bottom: 0;
+}
+
+.sn-page .sn-field__label,
+.sn-card .sn-field__label,
+.sn-dialog .sn-field__label {
+  margin-bottom: var(--dens-label-gap);
+  font-size: 0.74rem;
+}
+
+/* The lane is still reserved (nothing jumps when an error appears) — it is just
+   a little shorter, and it sits closer to the control. */
+.sn-page .sn-field__error,
+.sn-card .sn-field__error,
+.sn-dialog .sn-field__error,
+.sn-page .sn-select__error,
+.sn-card .sn-select__error {
+  margin-top: var(--dens-message-gap);
+  min-height: var(--dens-message-lane);
+  font-size: 0.71rem;
+  line-height: 1.2;
+}
+
+.sn-page .sn-form-grid,
+.sn-card .sn-form-grid,
+.sn-dialog .sn-form-grid {
+  grid-template-columns: repeat(auto-fit, minmax(var(--dens-form-col), 1fr));
+  gap: var(--dens-form-gap-y) var(--dens-form-gap-x);
+}
+
+/* Text inputs and native selects: one height for the whole app. */
+.sn-page input.form-control,
+.sn-card input.form-control,
+.sn-dialog input.form-control,
+.sn-page select.form-select,
+.sn-card select.form-select,
+.sn-dialog select.form-select,
+.sn-page .pat-input {
+  height: var(--dens-control-h);
+  min-height: var(--dens-control-h);
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+  font-size: var(--dens-control-font);
+}
+
+/* [!] react-select sets the control height as an INLINE style (41px / 34px),
+   which no selector can beat without !important. Keeping it here — one rule,
+   both sizes — is what stops every dropdown from being 5px taller than the
+   input next to it. */
+.sn-page .sn-select .sn-select__control,
+.sn-card .sn-select .sn-select__control,
+.sn-dialog .sn-select .sn-select__control {
+  min-height: var(--dens-control-h) !important;
+  height: var(--dens-control-h) !important;
+}
+
+.sn-page .sn-select .sn-select__value-container,
+.sn-card .sn-select .sn-select__value-container,
+.sn-dialog .sn-select .sn-select__value-container {
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+  font-size: var(--dens-control-font);
+}
+
+/* A checkbox field was reserving a full control's height + label to line up two
+   columns; with the tighter grid it only needs the label row. */
+.sn-page .sn-field--check,
+.sn-dialog .sn-field--check {
+  padding-top: 0;
+  align-self: end;
+}
+
+.sn-page .sn-field--check .sn-check,
+.sn-dialog .sn-field--check .sn-check {
+  min-height: var(--dens-control-h);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   5 · TABLES — the rows themselves, and the footer under them
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.sn-page .table thead th,
+.sn-card .table thead th,
+.sn-page .hk-data-table thead th {
+  padding: var(--dens-th-y) var(--dens-th-x);
+  font-size: var(--dens-th-font);
+}
+
+.sn-page .table > tbody > tr > td,
+.sn-card .table > tbody > tr > td,
+.sn-page .hk-data-table > tbody > tr > td {
+  padding: var(--dens-td-y) var(--dens-td-x);
+  font-size: var(--dens-td-font);
+}
+
+/* module tables that style their own cells */
+.sn-page .pat-table thead th,
+.sn-page .mod-table thead th,
+.sn-page .patients-table thead th {
+  padding: var(--dens-th-y) var(--dens-th-x);
+  font-size: var(--dens-th-font);
+}
+
+.sn-page .pat-table tbody td,
+.sn-page .mod-table tbody td,
+.sn-page .patients-table td {
+  padding: var(--dens-td-y) var(--dens-td-x);
+  font-size: var(--dens-td-font);
+}
+
+/* the edit affordance inside a name cell was 0.2rem of extra padding per row */
+.sn-page .table .sn-primary-cell {
+  padding-top: 0.05rem;
+  padding-bottom: 0.05rem;
+}
+
+/* The HkDataTable footer is a Bootstrap <Row> right after the table. */
+.sn-page .sn-card > .row,
+.sn-page.sn-users .sn-card > .row {
+  padding: var(--dens-pager-pad);
+  margin: 0;
+  row-gap: 0.3rem;
+}
+
+.sn-page .sn-card .sn-empty {
+  padding: 1.15rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   6 · TABS · SECTIONS · ACCORDIONS · SKELETON · ALERTS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.sn-tabs {
+  margin-bottom: 0.5rem;
+}
+
+.sn-tabs__list {
+  padding-bottom: 0.3rem;
+  gap: 0.3rem;
+}
+
+.sn-tabs__tab {
+  padding: 0.28rem 0.7rem;
+  font-size: 0.78rem;
+}
+
+.sn-section {
+  padding: var(--dens-section-pad) 0;
+}
+
+.sn-section__head {
+  margin-bottom: 0.35rem;
+}
+
+.sn-section__title {
+  margin-bottom: 0.05rem;
+  font-size: 0.82rem;
+}
+
+.sn-accordion {
+  gap: 0.45rem;
+}
+
+.sn-accordion__trigger {
+  padding: 0.5rem 0.75rem;
+}
+
+.sn-accordion__panel {
+  padding: 0.7rem;
+}
+
+.sn-accordion__group + .sn-accordion__group {
+  margin-top: 0.65rem;
+}
+
+.sn-accordion__group-title {
+  margin-bottom: 0.35rem;
+}
+
+.sn-skeleton {
+  gap: 0.45rem;
+  padding: var(--dens-card-pad);
+}
+
+.sn-skeleton__row {
+  height: 1.7rem;
+}
+
+.sn-alert {
+  margin-bottom: var(--dens-stack-gap);
+  padding: 0.6rem 0.8rem;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   7 · DIALOG — denser, but still comfortable to type in
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.sn-dialog__head {
+  padding: var(--dens-dialog-head);
+  gap: 0.7rem;
+}
+
+.sn-dialog__body {
+  padding: var(--dens-dialog-body);
+}
+
+.sn-dialog__foot {
+  padding: var(--dens-dialog-foot);
+  gap: 0.4rem;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   8 · NARROW SCREENS
+   The shared sheet loosens things at 640px; the compact pass keeps its own
+   values, one step tighter again, because a phone has the least room.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 640px) {
+  .sn-page {
+    padding: 0.65rem 0.65rem 0.9rem;
+  }
+
+  .sn-card__head,
+  .sn-card__body,
+  .sn-dialog__body {
+    padding: 0.6rem 0.65rem;
+  }
+
+  .sn-page .sn-filters__grid,
+  .sn-card .sn-filters__grid,
+  .sn-page .pat-filters__grid {
+    gap: 0.4rem 0.6rem;
+  }
+
+  .sn-card__head {
+    padding-bottom: 0.4rem;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   9 · OPT-OUT
+   Add `sn-density-loose` to <body> to keep the new page padding but give the
+   tables and fields their old comfortable rhythm back — useful if the manager
+   wants the list pages tight and the form pages airy.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.sn-density-loose {
+  --dens-th-y: 0.9rem;
+  --dens-th-x: 1rem;
+  --dens-td-y: 0.75rem;
+  --dens-td-x: 1rem;
+  --dens-control-h: 41px;
+  --dens-form-gap-y: 0.9rem;
+  --dens-field-gap: 0.3rem;
+  --dens-message-lane: 1rem;
+}

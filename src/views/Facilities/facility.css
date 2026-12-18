@@ -1,0 +1,870 @@
+/* ============================================================================
+   facility.css — the Facilities page, now SCOPED
+   ========================================================================== */
+
+/* ── form-section accordions ────────────────────────────────────────────
+   Lifted VERBATIM from the Provider page, which is the page that has this
+   right. The two details that matter, both from that file:
+
+     · the head rule is written `.sn-prov .sn-ui.sn-accordion__section
+       .sn-accordion__head` — the extra class is not decoration, it is what
+       outranks the theme's own `.sn-ui` rule. Without it the head keeps the
+       theme background and shows as a pale slab at its right edge, because
+       our `background` and `overflow: hidden` never applied at all.
+     · the trigger paints a FULL bar (`#f7f3ee !important`) and inherits the
+       head radius, so no transparent edge is left for the shell to show
+       through.
+
+   Same colours, same measures, same fix — do not "simplify" these selectors. */
+.sn-prov .sn-accordion__section {
+  position: relative;
+  overflow: visible !important;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.sn-prov .sn-ui.sn-accordion__section .sn-accordion__head {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #f7f3ee; /* same warm tone as open header in screenshot */
+  border-radius: 0.75rem;
+  overflow: hidden; /* keeps bg inside rounded corners — no half slab */
+}
+
+.sn-prov .sn-accordion__section:has(.sn-accordion__trigger--open) .sn-accordion__head,
+.sn-prov .sn-accordion__section--open .sn-accordion__head {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.sn-prov .sn-accordion__heading {
+  flex: 1 1 auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.sn-prov .sn-accordion__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.85rem 1rem 0.85rem 0.85rem;
+  border: 0;
+  border-radius: inherit;
+  background: #f7f3ee !important; /* full bar color — no transparent right edge */
+  color: inherit;
+  text-align: left;
+  box-shadow: none !important;
+}
+
+.sn-prov .sn-accordion__trigger:hover,
+.sn-prov .sn-accordion__trigger:focus,
+.sn-prov .sn-accordion__trigger:focus-visible {
+  background: #f3eee7 !important;
+  outline: none;
+  box-shadow: none !important;
+}
+
+.sn-prov .sn-accordion__trigger--open {
+  background: #f7f3ee !important;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.sn-prov .sn-accordion__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: rgba(23, 100, 82, 0.1);
+  color: var(--brand-primary-text, #0b5c4a);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.sn-prov .sn-accordion__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sn-prov .sn-accordion__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sn-prov .sn-accordion__chevron {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-secondary, #6c757d);
+  transition: transform 0.15s ease;
+}
+
+.sn-prov .sn-accordion__chevron--open {
+  transform: rotate(180deg);
+}
+
+.sn-prov .sn-accordion__panel {
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom-left-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+  overflow: visible !important;
+}
+
+.sn-prov .sn-accordion__panel[hidden] {
+  display: none !important;
+}
+
+
+:root {
+  --prov-danger: #c0392b;
+  --prov-danger-soft: #fdf3ee;
+  --prov-ok: #0b7a57;
+}
+
+.sn-prov .sn-filters {
+  padding-top: 0.85rem;
+}
+
+.sn-prov .sn-filters__grid {
+  gap: 1rem 1.25rem;
+}
+
+.sn-prov .sn-filters-body {
+  padding-top: 1rem !important;
+}
+
+.sn-prov .sn-field {
+  position: relative;
+  margin-bottom: 0.35rem;
+}
+
+.sn-prov .sn-field--check {
+  display: flex;
+  align-items: center;
+  padding-top: 1.45rem;
+}
+
+.sn-prov .sn-field__label {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.sn-prov .sn-field__required {
+  margin-left: 0.25rem;
+  color: var(--prov-danger);
+  font-weight: 700;
+}
+
+.sn-prov .sn-field__error {
+  position: static;
+  top: auto;
+  left: auto;
+  margin: 0.26rem 0 0;
+  padding: 0;
+  min-height: 0.95rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--prov-danger);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  z-index: auto;
+}
+
+.sn-prov .sn-field--invalid .form-control,
+.sn-prov .sn-field--invalid .form-select {
+  border-color: var(--prov-danger) !important;
+}
+
+.sn-prov .sn-field--invalid .form-control:focus,
+.sn-prov .sn-field--invalid .form-select:focus {
+  border-color: var(--prov-danger) !important;
+  box-shadow: 0 0 0 0.2rem rgba(192, 57, 43, 0.12) !important;
+}
+
+.sn-prov .sn-accordion,
+.sn-prov .sn-accordion__section,
+.sn-prov .sn-form-grid,
+.sn-prov .sn-card,
+.sn-prov .sn-card__body {
+  overflow: visible !important;
+}
+
+.sn-prov .sn-accordion__section:focus-within {
+  z-index: 30;
+}
+
+.sn-prov .sn-combo {
+  position: relative;
+}
+
+.sn-prov .sn-combo .form-select,
+.sn-prov .form-select {
+  color: #212529;
+  background-color: #ffffff;
+}
+
+.sn-prov .sn-combo__menu {
+  z-index: 99999 !important;
+  background: #ffffff !important;
+  border: 1px solid #ced4da !important;
+  border-radius: 0.375rem !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important;
+}
+
+.sn-prov .sn-tabs--sub {
+  margin-bottom: 0.35rem;
+}
+
+.sn-prov .sn-tabs--sub .sn-tabs__list {
+  gap: 0.25rem;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.sn-prov .sn-tabs--sub .sn-tabs__tab {
+  padding: 0.25rem 0.65rem;
+  font-size: 0.76rem;
+  border: 1px solid var(--card-border, #e7e0d8);
+  background: #fffefc;
+}
+
+.sn-prov .sn-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sn-prov .sn-tabs__tab--error {
+  border-color: var(--prov-danger);
+  color: var(--prov-danger);
+}
+
+.sn-prov .sn-tabs__badge,
+.sn-prov .sn-accordion__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: 50rem;
+  background: var(--prov-danger);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.sn-prov .sn-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.sn-prov .sn-check__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.sn-prov .sn-check__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 1.5px solid #c3b8ab;
+  border-radius: 0.3rem;
+  background: #fffefc;
+  color: transparent;
+}
+
+.sn-prov .sn-check__input:checked + .sn-check__box {
+  border-color: var(--action-primary, #0b7a57);
+  background: var(--action-primary, #0b7a57);
+  color: #fff;
+}
+
+.sn-prov .sn-check__input:focus-visible + .sn-check__box {
+  outline: 2px solid var(--action-border, #0b7a57);
+  outline-offset: 2px;
+}
+
+.sn-prov .sn-check__label {
+  color: var(--text-primary, #212529);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.sn-prov .sn-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sn-prov .sn-input-group__control {
+  padding-right: 2.5rem;
+}
+
+.sn-prov .sn-input-group__action {
+  position: absolute;
+  right: 0.25rem;
+}
+
+.sn-prov .sn-th__sort {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.55;
+}
+
+.sn-prov .sn-th__sort:hover,
+.sn-prov .sn-th__sort--active {
+  opacity: 1;
+  color: var(--brand-primary-text, #0b5c4a);
+}
+
+.sn-prov .sn-row--inactive > td {
+  background: #fbf8f4;
+}
+
+.sn-prov .sn-icon-danger:hover:not(:disabled) {
+  background: var(--prov-danger-soft);
+  color: var(--prov-danger);
+}
+
+.sn-prov .sn-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--card-border, #e7e0d8);
+  background: rgba(255, 253, 252, 0.9);
+}
+
+.sn-prov .sn-dirty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--action-primary, #0b7a57);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.sn-prov .sn-dirty__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--action-primary, #0b7a57);
+}
+
+.sn-prov .sn-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.1rem 0.9rem 1.25rem;
+  border-top: 1px solid var(--card-border, #e7e0d8);
+  color: var(--text-secondary, #6c757d);
+  font-size: 0.82rem;
+}
+
+.sn-prov .sn-pager__status {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.sn-prov .sn-pager__note {
+  color: var(--text-secondary, #6c757d);
+  font-size: 0.74rem;
+}
+
+.sn-prov .sn-pager__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sn-prov .sn-pager__label {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.sn-prov .sn-pager__size {
+  width: auto;
+  min-width: 4.5rem;
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.sn-prov .sn-pager__page {
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+.sn-prov .sn-dialog__panel--confirm {
+  width: min(30rem, 100%);
+  max-height: none;
+}
+
+.sn-prov .sn-dialog__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+}
+
+.sn-prov .sn-dialog__icon--danger {
+  background: var(--prov-danger-soft);
+  color: var(--prov-danger);
+}
+
+.sn-prov .sn-dialog__icon--warn {
+  background: #fdf8ec;
+  color: #8a5a00;
+}
+
+.sn-prov .sn-dialog__text {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary, #6c757d);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.sn-prov .sn-dialog__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--card-border, #e7e0d8);
+}
+
+.sn-prov .sn-empty__title {
+  margin: 0 0 0.25rem;
+  color: var(--text-primary, #212529);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.sn-prov .sn-empty__text {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.sn-prov .sn-pill__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (max-width: 640px) {
+  .sn-prov .sn-pager,
+  .sn-prov .sn-form-foot {
+    padding: 0.75rem;
+  }
+
+  .sn-prov .sn-pager__controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   Fac-page additions
+   ────────────────────────────────────────────────────────────────────────
+   Scoped under `.fac-page`, which only the Facilities page root carries, so
+   none of this reaches the Provider page (both roots also carry `sn-prov`).
+
+   1. the filters live in an accordion — no "Find a facility" heading;
+   2. the register gives every data column the same width;
+   3. ID and Facility Name are two columns, and Status is not one of them.
+   ════════════════════════════════════════════════════════════════════════ */
+
+.fac-page .fac-accordion,.fac-page .fac-filters { min-width: 0; }
+
+/* ── the filters accordion, dressed like the Insurance page ──────────────
+   The Insurance page never touches `.sn-accordion__*`; it lets the shared
+   component draw itself, and that is the look we want for the page-level
+   filter panel.
+
+   The rules above paint the FORM sections beige (a deliberate Provider skin),
+   so this block undoes that for the filters accordion only. Every selector
+   carries `.sn-ui.sn-accordion__section` as well, otherwise it loses to the
+   head rule above and the beige comes back. */
+
+.fac-page .fac-filters .sn-accordion__section {
+  background: #fff;
+  border: 1px solid #e8e3da;
+  border-radius: 0.75rem;
+  overflow: hidden !important;
+}
+
+.fac-page .fac-filters .sn-ui.sn-accordion__section .sn-accordion__head,
+.fac-page .fac-filters .sn-ui.sn-accordion__section .sn-accordion__head:hover {
+  background: transparent;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.fac-page .fac-filters .sn-ui.sn-accordion__section .sn-accordion__trigger,
+.fac-page .fac-filters .sn-ui.sn-accordion__section .sn-accordion__trigger:hover,
+.fac-page .fac-filters .sn-ui.sn-accordion__section .sn-accordion__trigger:focus,
+.fac-page .fac-filters .sn-ui.sn-accordion__section .sn-accordion__trigger:focus-visible,
+.fac-page .fac-filters .sn-ui.sn-accordion__section .sn-accordion__trigger:active,
+.fac-page .fac-filters .sn-ui.sn-accordion__section .sn-accordion__trigger--open {
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.fac-page .fac-filters .sn-ui.sn-accordion__section .sn-accordion__trigger {
+  padding: 0.8rem 1rem;
+  border-radius: 0;
+}
+
+/* a hairline between the header and the panel, as on Insurance */
+.fac-page .fac-filters .sn-accordion__panel {
+  border-top: 1px solid #eee9e1;
+  border-radius: 0;
+}
+
+/* The accordion shell is the same component the form sections use; only the
+   body needs its own padding, because FiltersBar has none of its own. */
+.fac-page .fac-filters .sn-accordion__panel { padding: 0; }
+
+.fac-page .fac-filters__body {
+  padding: 1rem 1.15rem 1.25rem;
+}
+
+/* FiltersBar lays its fields out on a 3-column grid; keep the gap even and let
+   it fall to two then one column on small screens. */
+/* The four filters sit on ONE row: Facility ID · Facility Name · NPI · Practice.
+
+   `FiltersBar` writes `grid-template-columns` as an INLINE style from its
+   `columns` prop, and an inline style beats any stylesheet rule — so the row
+   stays 2 × 2 no matter what the prop says unless the rule is forced here.
+   Forcing it means this file alone is enough; the prop is belt and braces. */
+.fac-page .fac-filters__body .sn-filters__grid {
+  gap: 1rem 1.15rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+/* The row only folds when it genuinely cannot fit: two across below 768px,
+   one below 576px. Above that it stays a single line of four. */
+@media (max-width: 767.98px) {
+  .fac-page .fac-filters__body .sn-filters__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .fac-page .fac-filters__body .sn-filters__grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .fac-page .fac-filters__body {
+    padding: 0.85rem 0.9rem 1rem;
+  }
+}
+
+/* ── the register ─────────────────────────────────────────────────────────
+   A port of the Insurance register, rule for rule: every cell centred with
+   `!important` (the theme's own alignment is opinionated), ellipsis rather
+   than wrapping, the primary column pulled to the left edge, and the widths
+   pinned so the columns cannot breathe with the content. Anything the theme
+   already draws — the header band, the sort arrows, the chip, the badges, the
+   pager — is left alone, which is exactly what makes Insurance look right. */
+
+.fac-page .facilities-register {
+  width: 100%;
+  table-layout: fixed;
+  margin-bottom: 0;
+}
+
+.fac-page .facilities-register th,
+.fac-page .facilities-register td {
+  box-sizing: border-box;
+  padding-inline: 0.75rem;
+  overflow: hidden;
+  text-align: center !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fac-page .facilities-register thead th {
+  vertical-align: middle;
+}
+
+/* Column widths — ID is a short label, not a data column, so it gets a fixed
+   84px instead of its share; the five data columns split what is left equally
+   and the icon column keeps 96px. */
+.fac-page .facilities-register th:nth-child(1),
+.fac-page .facilities-register td:nth-child(1) {
+  width: 84px;
+}
+
+.fac-page .facilities-register th:nth-child(n+2):nth-child(-n+6),
+.fac-page .facilities-register td:nth-child(n+2):nth-child(-n+6) {
+  width: calc((100% - 84px - 96px) / 5);
+}
+
+.fac-page .facilities-register th:nth-child(7),
+.fac-page .facilities-register td:nth-child(7) {
+  width: 96px;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* The name is the primary column: left-aligned, chip hugging the left edge,
+   exactly like the plan name on Insurance. The cell itself stays transparent —
+   `sn-col--primary` would tint the whole column, and the chip already carries
+   that tint. */
+.fac-page .facilities-register th:nth-child(2),
+.fac-page .facilities-register td:nth-child(2) {
+  text-align: left !important;
+  padding-left: 0.75rem;
+}
+
+.fac-page .facilities-register tbody td:nth-child(2) .sn-primary-cell,
+.fac-page .facilities-register tbody td:nth-child(2) .sn-primary-cell--button {
+  margin-left: 0;
+  margin-right: auto;
+  max-width: 100%;
+}
+
+.fac-page .facilities-register td.sn-col--primary,
+.fac-page .facilities-register td.sn-col--primary--link,
+.fac-page .facilities-register td.sn-col--primary::before,
+.fac-page .facilities-register td.sn-col--primary--link::before,
+.fac-page .facilities-register td.sn-col--primary::after,
+.fac-page .facilities-register td.sn-col--primary--link::after {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* ID reads as a number: tabular figures, muted, centred in its column. */
+.fac-page .facilities-register td.fac-col--id,
+.fac-page .facilities-register td.fac-col--id > * {
+  color: #6f7a7d;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Delete is the destructive action: red at rest, the theme keeps the hover. */
+.fac-page .facilities-register .sn-icon-danger {
+  color: #d9534f;
+}
+
+/* HkDataTable's pagination footer sits inside the card, under a hairline. */
+.fac-page .sn-card .sn-pager {
+  border-top: 1px solid #f0ebe3;
+}
+
+/* ── scroll wrapper, copied from the Insurance register ────────────────────
+   HkDataTable's responsive wrapper encloses only the table, so the scrollbar
+   sits immediately below the rows and above the pagination footer. The outer
+   box never scrolls; it only guarantees a scroll container exists. */
+
+.fac-page .facilities-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.fac-page .facilities-table-scroll .table-responsive {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #8b918e #f3eee7;
+}
+
+.fac-page .facilities-table-scroll .table-responsive::-webkit-scrollbar { height: 12px; }
+
+.fac-page .facilities-table-scroll .table-responsive::-webkit-scrollbar-track {
+  border-radius: 8px;
+  background: #f3eee7;
+}
+
+.fac-page .facilities-table-scroll .table-responsive::-webkit-scrollbar-thumb {
+  border: 2px solid #f3eee7;
+  border-radius: 8px;
+  background: #8b918e;
+}
+
+.fac-page .facilities-table-scroll table {
+  width: 100%;
+  min-width: 900px !important;
+  table-layout: fixed;
+}
+
+/* ══ server pager footer (facilities register) ══════════════════════════════
+   Same anatomy as the Insurance (.ins-pagebar) and Provider (.prov-pagebar)
+   footers. GET /Facilities/getFacilities answers ONE page at a time, so this
+   footer is the only control that talks to the server and every count in it
+   comes from the response — never from the rows on screen. */
+.fac-page .fac-pagebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid #e8e0d7;
+  background: #fff;
+  color: #71817c;
+  font-size: 0.78rem;
+}
+
+.fac-page .fac-pagebar__summary {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.fac-page .fac-pagebar__summary strong {
+  color: #153f38;
+  font-weight: 700;
+}
+
+.fac-page .fac-pagebar__busy {
+  color: #71817c;
+}
+
+.fac-page .fac-pagebar__controls,
+.fac-page .fac-pagebar__rows,
+.fac-page .fac-pagebar__pages {
+  display: flex;
+  align-items: center;
+}
+
+.fac-page .fac-pagebar__controls {
+  justify-content: flex-end;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.fac-page .fac-pagebar__rows {
+  gap: 0.5rem;
+  margin: 0 0.35rem 0 0;
+  white-space: nowrap;
+}
+
+.fac-page .fac-pagebar__select {
+  flex: 0 0 6.25rem;
+  width: 6.25rem;
+}
+
+.fac-page .fac-pagebar__pages {
+  gap: 0.3rem;
+}
+
+.fac-page .fac-pagebar__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 2.05rem;
+  height: 2rem;
+  padding: 0 0.55rem;
+  border: 1px solid #e7ded4;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #173f38;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.fac-page .fac-pagebar__button--nav {
+  padding: 0 0.55rem;
+}
+
+.fac-page .fac-pagebar__button:hover:not(:disabled):not(.is-current) {
+  border-color: #d6c5b4;
+  background: #fbf8f4;
+}
+
+.fac-page .fac-pagebar__button.is-current {
+  background: var(--action-primary, #b64b20);
+  color: #fff;
+  cursor: default;
+}
+
+.fac-page .fac-pagebar__button:disabled {
+  background: #fcfbf9;
+  color: #9aa7a2;
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+.fac-page .fac-pagebar__button:focus-visible {
+  outline: 2px solid rgba(204, 80, 27, 0.24);
+  outline-offset: 1px;
+}
+
+.fac-page .fac-pagebar__ellipsis {
+  min-width: 1rem;
+  color: #71817c;
+  text-align: center;
+}
+
+/* The API already paged this result; hide HkDataTable's own local pager so the
+   card never shows two of them. */
+.fac-page .facilities-table-scroll .hk-data-table > .row:last-child,
+.fac-page .facilities-table-scroll .table + .row,
+.fac-page .facilities-table-scroll .table-responsive + .row,
+.fac-page .facilities-table-scroll .custom-pagination {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .fac-page .fac-pagebar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .fac-page .fac-pagebar__controls {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .fac-page .fac-pagebar__rows { margin-right: 0; }
+  .fac-page .fac-pagebar__pages { flex-wrap: wrap; }
+  .fac-page .fac-pagebar__button { min-width: 1.9rem; padding: 0 0.45rem; }
+}

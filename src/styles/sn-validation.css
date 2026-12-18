@@ -1,0 +1,209 @@
+/* ============================================================================
+   sn-validation.css — the error presentation layer
+   ----------------------------------------------------------------------------
+   COPY TO:  src/styles/sn-validation.css
+   IMPORT ONCE, after sanonode-modules.css:
+
+       import './styles/sanonode-modules.css'
+       import './styles/sn-validation.css'      ← add this line
+
+   WHAT THIS DOES
+   Makes every module's field errors read the way the Register-a-patient dialog
+   already does:
+
+       ⚠ First Name is required.
+       ^ warning triangle, same colour as the text, in its own lane under the
+         input, with the input itself outlined in the same red on a soft fill.
+
+   WHY IT IS CSS-ONLY (one class the JSX has to provide)
+   Every form in the app already renders its message into an element with one of
+   two shared class names — `.sn-field__error` (FormField and both hand-written
+   Field components) or `.sn-select__error` (the dropdown wrapper). So the icon,
+   the colour, the weight and the input outline can all be attached from here,
+   and no module has to be rewritten. The only thing the JSX supplies is
+   `sn-field--invalid` on the wrapper, which tells this sheet that the control
+   above the message is the one to outline. `FormField` gains that one class;
+   Providers' own `Field` has had it all along.
+
+   WHAT IT DELIBERATELY DOES NOT DO
+     • It never positions the message. Nothing here is `position: absolute`, so
+       it cannot repeat the round-9 bug where a message was lifted out of the
+       flow and printed on top of the next field. Providers' own sheet keeps its
+       own lock (`.sn-prov .sn-field__error`) and is untouched.
+     • It changes nothing when there is no error. Every selector below is either
+       the message element itself (empty, in its lane, invisible) or a
+       `--invalid` / `is-invalid` state that only exists while a field is wrong.
+       Colours, fonts and spacing of valid fields are exactly as they were.
+     • It sets no `!important` at all. Every declaration wins on specificity
+       (two classes against one) or is the only rule of its kind — see section 2
+       for the reasoning, including why react-select's own styling loses to it.
+   ============================================================================ */
+
+:root {
+  /* One error colour for the whole app. The chain starts at whatever the theme
+     exposes and ends at the red measured from the Patients dialog (#b83a32), so
+     the layer looks right even on a page that defines none of these. */
+  --sn-invalid: var(--sano-danger, var(--pat-danger, var(--usr-danger, var(--prov-danger, #b83a32))));
+  --sn-invalid-soft: #fff8f6;  /* the input's fill while invalid */
+  --sn-invalid-ring: rgba(184, 58, 50, 0.16);
+  --sn-invalid-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z'/%3E%3Cpath d='M12 9v4.6'/%3E%3Cpath d='M12 17.3h.01'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------------
+   1. THE MESSAGE ITSELF
+   Same lane as before, now with an icon and the dialog's type.
+
+   `flex` so the triangle and the text sit on one line and the text wraps under
+   itself, not under the icon. `min-height` keeps the lane reserved while the
+   message is empty, so a field growing an error moves nothing (round-9 rule).
+   `white-space: normal` + `overflow-wrap` so a long message wraps instead of
+   running across the next column.
+   --------------------------------------------------------------------------- */
+
+.sn-field__error,
+.sn-select__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.32rem;
+  margin: 0.26rem 0 0;
+  padding: 0;
+  min-height: 0.95rem;
+  color: var(--sn-invalid);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The triangle. Drawn in `currentColor`, so it is exactly as red as the text
+   beside it — change the colour above and the icon follows. Only painted when
+   there is something in the element, so the reserved lane stays clean. */
+.sn-field__error:not(:empty)::before,
+.sn-select__error:not(:empty)::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 0.78rem;
+  height: 0.78rem;
+  margin-top: 0.11rem;
+  background-color: currentColor;
+  -webkit-mask: var(--sn-invalid-icon) center / 100% 100% no-repeat;
+  mask: var(--sn-invalid-icon) center / 100% 100% no-repeat;
+}
+
+/* An empty lane keeps its height and nothing else. */
+.sn-field__error:empty,
+.sn-select__error:empty {
+  min-height: 0.95rem;
+}
+
+/* ---------------------------------------------------------------------------
+   2. THE CONTROL WHILE IT IS WRONG
+   Red outline on the soft fill, for every kind of control the modules render:
+   a plain input (which covers a textarea too — both carry `.form-control`)
+   and the two react-select wrappers. `is-invalid` is included because Bootstrap's own class gives the
+   border but not the fill, and some fields only carry that one.
+
+   NO `!important` IN THIS FILE — and why that is safe:
+     • `.sn-field--invalid .form-control` is two classes (0,2,0); Bootstrap's
+       `.is-invalid` is one, and Bootstrap's `.was-validated` rules never fire
+       because every form here is `noValidate`. 
+     • react-select does not put border or background in a `style` attribute;
+       its defaults arrive as a single generated emotion class (0,1,0), and
+       Providers' own `rsStyles` only raises the menu's z-index, so this rule
+       outranks it on specificity alone.
+     • Nothing else in the app styles `.sn-rs__control` — checked across
+       provider.css, practice.css, users.css and sanonode-modules.css.
+   If a later sheet ever outranks this, repeat the class on one selector
+   (`.sn-rs__control.sn-rs__control`) rather than reaching for `!important`.
+   --------------------------------------------------------------------------- */
+
+.sn-field--invalid .form-control,
+.sn-field--invalid .form-select,
+.sn-field--invalid .sn-rs__control,
+.sn-field--invalid .sn-select__control,
+.sn-field--invalid .is-invalid,
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--sn-invalid);
+  background-color: var(--sn-invalid-soft);
+}
+
+/* react-select: the resting state, the hover state and the open menu all stay
+   red, and the outer ring replaces its default blue one. */
+.sn-field--invalid .sn-rs__control,
+.sn-field--invalid .sn-select__control {
+  box-shadow: 0 0 0 1px var(--sn-invalid) inset;
+}
+
+.sn-field--invalid .sn-rs__control:hover,
+.sn-field--invalid .sn-select__control:hover {
+  border-color: var(--sn-invalid);
+  background-color: var(--sn-invalid-soft);
+}
+
+.sn-field--invalid .sn-rs__control--is-focused,
+.sn-field--invalid .sn-select__control--is-focused {
+  border-color: var(--sn-invalid);
+  background-color: var(--sn-invalid-soft);
+  box-shadow: 0 0 0 1px var(--sn-invalid) inset, 0 0 0 0.18rem var(--sn-invalid-ring);
+}
+
+/* Focus keeps the red and adds a quiet ring instead of the brand ring. */
+.sn-field--invalid .form-control:focus,
+.sn-field--invalid .form-select:focus,
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+  border-color: var(--sn-invalid);
+  box-shadow: 0 0 0 0.18rem var(--sn-invalid-ring);
+}
+
+/* The SSN reveal button is an input-group addon: keep the group reading as one
+   invalid control instead of a red box glued to a neutral one. */
+.sn-field--invalid .input-group > .form-control:not(:last-child),
+.sn-field--invalid .sn-input-group__control:not(:last-child) {
+  border-right-color: var(--sn-invalid);
+}
+
+/* ---------------------------------------------------------------------------
+   3. THE LABEL'S ASTERISK
+   `.sn-field__required` is already a styled span in the Providers form and in
+   every module built on the shared Field. FormField now emits the same span
+   instead of a bare " *", so the marker is red, spaced and aligned everywhere —
+   mandatory fields only, no "optional" text anywhere.
+   --------------------------------------------------------------------------- */
+
+.sn-field__required {
+  margin-left: 0.28rem;
+  color: var(--sn-invalid);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------------
+   4. THE SUMMARY LINE AND THE SECTION COUNT
+   Practice uses `sn-pill--warn`, Providers a `sn-tabs__badge`; both already
+   exist. This only guarantees they cannot lose the error colour if a sheet is
+   loaded without its module's own CSS.
+   --------------------------------------------------------------------------- */
+
+.sn-pill--warn {
+  color: var(--sn-invalid);
+  border-color: var(--sn-invalid);
+}
+
+.sn-tabs__tab--error,
+.sn-accordion__section--invalid .sn-accordion__trigger {
+  color: var(--sn-invalid);
+}
+
+/* ---------------------------------------------------------------------------
+   5. SMALL SCREENS
+   The message wraps; the icon keeps its size.
+   --------------------------------------------------------------------------- */
+
+@media (max-width: 575px) {
+  .sn-field__error,
+  .sn-select__error {
+    font-size: 0.7rem;
+  }
+}

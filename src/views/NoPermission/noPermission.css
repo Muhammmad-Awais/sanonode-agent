@@ -1,0 +1,142 @@
+/* Standalone no-permission screen. Existing theme tokens take precedence. */
+.np-page {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  display: flex;
+  padding: 40px 20px;
+  color: var(--text-primary, #193b33);
+  background: #e5f1ea;
+}
+.np-page *, .np-page *::before, .np-page *::after { box-sizing: border-box; }
+.np-inner { width: 100%; max-width: 492px; margin: auto; flex-shrink: 0; }
+.np-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 26px;
+  color: var(--text-primary, #103f33);
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+.np-brand__mark {
+  position: relative;
+  width: 29px;
+  height: 29px;
+  flex: none;
+  border: 7px solid #31b89a;
+  border-right-color: #0c6a53;
+  border-radius: 50%;
+}
+.np-card {
+  padding: 38px 36px 30px;
+  border: 1px solid var(--card-border, #e6e8e1);
+  border-radius: 20px;
+  background: var(--card-bg, #fff);
+  box-shadow: 0 18px 55px rgba(24, 56, 44, .09), 0 2px 7px rgba(24, 56, 44, .035);
+  text-align: center;
+}
+.np-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 20px;
+  border: 1px solid #d4e9df;
+  border-radius: 20px;
+  color: #146a50;
+  background: #e9f5ef;
+}
+.np-icon__lock {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--card-bg, #fff);
+  border-radius: 50%;
+  color: #fff;
+  background: #176b52;
+}
+.np-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  color: var(--brand-warning, #996326);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.np-eyebrow__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.np-title {
+  margin: 0;
+  color: var(--text-primary, #163d33);
+  font-size: clamp(23px, 4vw, 27px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+.np-subtitle {
+  max-width: 365px;
+  margin: 13px auto 24px;
+  color: var(--text-secondary, #677a71);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.np-meta {
+  overflow: hidden;
+  border: 1px solid var(--card-border, #e7ede8);
+  border-radius: 13px;
+  background: var(--surface-soft, #f8faf8);
+  text-align: left;
+}
+.np-meta__row { display: flex; align-items: center; gap: 12px; padding: 13px 15px; }
+.np-meta__row + .np-meta__row { border-top: 1px solid var(--card-border, #e7ede8); }
+.np-meta__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e3ebe5;
+  border-radius: 10px;
+  background: #fff;
+  color: #668578;
+}
+.np-meta__content { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.np-meta__label { color: var(--text-secondary, #71867b); font-size: 11px; line-height: 1.2; }
+.np-meta__content strong { color: var(--text-primary, #28493e); font-size: 13px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.np-contact {
+  margin: 22px 0 0;
+  color: var(--text-primary, #193b33);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.np-footnote {
+  max-width: 350px;
+  margin: 17px auto 0;
+  color: var(--text-secondary, #788b80);
+  font-size: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 480px) {
+  .np-page { padding: 28px 16px; }
+  .np-brand { margin-bottom: 20px; }
+  .np-card { padding: 30px 22px 25px; border-radius: 17px; }
+}

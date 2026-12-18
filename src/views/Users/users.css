@@ -1,0 +1,1020 @@
+/* ==========================================================================
+   Users module — additive styles only.
+
+   Everything structural (cards, the HkDataTable register, filters, fields,
+   dialogs, pills, tabs, snackbars, skeleton) comes from the shared design
+   system, exactly as on Patients and Practice. This file only adds the few
+   pieces the Users screen needs — the dialog panel, the practice-links cards,
+   the toast stack — and re-declares the helpers it depends on so the module
+   also works where a sibling page's CSS is not loaded. Colours are unchanged:
+   the same tokens and hexes already used across the other modules.
+   ========================================================================== */
+
+.sn-users {
+  --usr-danger: #c0392b;
+  --usr-danger-soft: #fdf3ee;
+  --usr-ok: #0b7a57;
+  --usr-ok-soft: #f0f8f4;
+  --usr-warn: #8a5a00;
+  --usr-warn-soft: #fdf8ec;
+  --usr-info: #1d4e89;
+  --usr-info-soft: #eef4fb;
+}
+
+/* ── cell helpers used by the table ─────────────────────────────────────── */
+
+.sn-users .sn-mono {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.sn-users .sn-ellipsis {
+  max-width: 15rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sn-users .sn-pill__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sn-users .sn-skeleton {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.1rem 1.25rem;
+}
+
+.sn-users .sn-skeleton__row {
+  height: 1.9rem;
+  border-radius: 0.45rem;
+  background: linear-gradient(90deg, #f4eee7 0%, #faf6f1 50%, #f4eee7 100%);
+  background-size: 200% 100%;
+  animation: sn-users-skeleton 1.2s ease-in-out infinite;
+}
+
+@keyframes sn-users-skeleton {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-users .sn-skeleton__row {
+    animation: none;
+  }
+}
+
+/* ── the table ────────────────────────────────────────────────────────────
+   HkDataTable's markup is already styled by the shared design system
+   (.sn-card .table thead th, tbody td, hover, .sn-col--primary), which is what
+   makes the Users table look like the Patients and Practice ones. The only
+   module-specific rule is the danger tint on the remove button.              */
+
+.sn-users .hk-data-table .del-button:hover:not(:disabled),
+.sn-users .hk-data-table .del-button:focus-visible {
+  color: var(--usr-danger);
+  background-color: var(--usr-danger-soft);
+}
+
+/* ── fields and checks, re-declared from the shared contract ─────────────── */
+
+.sn-users .sn-field__required {
+  margin-left: 0.25rem;
+  color: var(--usr-danger);
+  font-weight: 700;
+}
+
+.sn-users .sn-field--invalid .form-control,
+.sn-users .sn-field--invalid .form-select {
+  border-color: var(--usr-danger);
+}
+
+.sn-users .sn-field--invalid .form-control:focus,
+.sn-users .sn-field--invalid .form-select:focus {
+  border-color: var(--usr-danger);
+  box-shadow: 0 0 0 0.2rem rgba(192, 57, 43, 0.12);
+}
+
+.sn-users .sn-field--half {
+  grid-column: span 1;
+}
+
+.sn-users .sn-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.sn-users .sn-check__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.sn-users .sn-check__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 1.5px solid #c3b8ab;
+  border-radius: 0.3rem;
+  background: #fffefc;
+  color: transparent;
+}
+
+.sn-users .sn-check__input:checked + .sn-check__box {
+  border-color: var(--action-primary);
+  background: var(--action-primary);
+  color: #fff;
+}
+
+.sn-users .sn-check__input:focus-visible + .sn-check__box {
+  outline: 2px solid var(--action-border);
+  outline-offset: 2px;
+}
+
+.sn-users .sn-check__label {
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.sn-users .sn-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sn-users .sn-input-group__addon {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+/* ── dialog: user panel, tabs, footer ────────────────────────────────────── */
+
+.sn-users .sn-dialog__panel--user {
+  width: min(56rem, 100%);
+  max-height: min(92vh, 50rem);
+}
+
+.sn-users .sn-dialog__tabs {
+  margin: 0;
+  padding: 0.6rem 1.25rem 0;
+  background: var(--card-bg);
+}
+
+.sn-users .sn-dialog__tabs .sn-tabs__list {
+  border-bottom: 1px solid var(--card-border);
+}
+
+.sn-users .sn-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sn-users .sn-tabs__tab--error {
+  border-color: var(--usr-danger);
+  color: var(--usr-danger);
+}
+
+.sn-users .sn-tabs__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: 50rem;
+  background: var(--usr-danger);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.sn-users .sn-dialog__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+}
+
+.sn-users .sn-dialog__icon--danger {
+  background: var(--usr-danger-soft);
+  color: var(--usr-danger);
+}
+
+.sn-users .sn-dialog__icon--warn {
+  background: var(--usr-warn-soft);
+  color: var(--usr-warn);
+}
+
+.sn-users .sn-dialog__icon--ok {
+  background: var(--usr-ok-soft);
+  color: var(--usr-ok);
+}
+
+.sn-users .sn-dialog__panel--confirm {
+  width: min(30rem, 100%);
+  max-height: none;
+}
+
+.sn-users .sn-dialog__text {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.sn-users .sn-dialog__text--muted {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.sn-users .sn-dialog__body .sn-alert {
+  margin-bottom: 0.9rem;
+  margin-top: 10px;
+}
+
+.sn-users .sn-section {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.sn-users .sn-section:first-child {
+  padding-top: 0;
+}
+
+.sn-users .sn-section:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.sn-users .sn-section__head {
+  margin-bottom: 0.6rem;
+}
+
+/* ── practice links tab ──────────────────────────────────────────────────── */
+
+.sn-users .sn-links {
+  display: grid;
+  gap: 1rem;
+}
+
+.sn-users .sn-links__card {
+  border: 1px solid var(--card-border);
+  border-radius: 0.85rem;
+  overflow: hidden;
+}
+
+.sn-users .sn-links__card .sn-card__head {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.sn-users .sn-links__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.85rem 1rem;
+  align-items: start;
+}
+
+.sn-users .sn-links__add {
+  display: flex;
+  align-items: flex-end;
+  /* the button always sits on its own line, hard against the right edge */
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+}
+
+.sn-users .sn-links__add .btn {
+  height: 2.55rem;
+}
+
+.sn-users .sn-links__confirm {
+  margin-right: 0.15rem;
+  color: var(--usr-danger);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sn-users .sn-links__card .sn-empty {
+  padding: 1.4rem 1rem;
+}
+
+/* ── "User Information": one section, every field under it ───────────────── */
+/* The shared .sn-form-grid is auto-fit and would spread 15 fields over four
+   narrow columns inside a dialog; here it is a steady two-column form, and the
+   Account status block takes the full width. */
+
+.sn-users .sn-dialog .sn-form-grid--user {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sn-users .sn-dialog .sn-form-grid--user > .sn-field--check,
+.sn-users .sn-dialog .sn-form-grid--user > .sn-field--wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 575px) {
+  .sn-users .sn-dialog .sn-form-grid--user {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* snackbar stack: moved to components/sn/sn-ui.css (shared Snackbar). */
+
+/* ── narrow screens ──────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .sn-users .sn-links__add {
+    align-items: stretch;
+    justify-content: stretch;
+  }
+
+  .sn-users .sn-links__add .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sn-users .sn-ellipsis {
+    max-width: 9rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE — the register at every width
+   --------------------------------------------------------------------------
+   One DOM, two layouts, decided by CSS:
+     ≥ 768px  .usr-results__wide   → HkDataTable (unchanged)
+     < 768px  .usr-results__narrow → the same rows as cards
+   Nothing here changes a colour, a font or a radius: the cards reuse the card
+   border, the badge, the primary-cell green and the same 8-row page size.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.usr-results__narrow {
+  display: none;
+}
+
+/* ── the table stops being crushed before it switches to cards ───────────── */
+.sn-users .sn-card .table-responsive {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sn-users .hk-data-table {
+  margin-bottom: 0;
+}
+
+/* free text wraps; ids, numbers and actions never break mid-word */
+.sn-users .hk-data-table > thead > tr > th,
+.sn-users .hk-data-table > tbody > tr > td {
+  white-space: nowrap;
+}
+
+.sn-users .hk-data-table .usr-col--wrap {
+  min-width: 8rem;
+  max-width: 16rem;
+  white-space: normal;
+}
+
+.sn-users .hk-data-table .usr-col--email {
+  min-width: 11rem;
+}
+
+.sn-users .hk-data-table .usr-col--actions {
+  width: 1%;
+}
+
+/* the name column stays put while the rest scrolls sideways */
+@media (max-width: 1199.98px) {
+  .sn-users .hk-data-table > tbody > tr > .sn-col--primary {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #fff;
+  }
+
+  .sn-users .hk-data-table > thead > tr > th.sn-col--primary {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: #f1eae1;
+  }
+
+  .sn-users .hk-data-table > tbody > tr:hover > .sn-col--primary {
+    background: var(--hk-bg-hover, #f6f1ea);
+  }
+}
+
+/* the pager wraps under the count instead of pushing the card wider */
+.sn-users .sn-card > .row {
+  row-gap: 0.5rem;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+}
+
+.sn-users .custom-pagination {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+/* ── the card view ──────────────────────────────────────────────────────── */
+
+.usr-cards {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.9rem;
+  list-style: none;
+}
+
+.usr-card {
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 0.85rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.usr-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.usr-card__name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-primary-text, #004d40);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.usr-card__name:hover {
+  text-decoration: underline;
+}
+
+.usr-card__name:focus-visible {
+  outline: 2px solid var(--action-primary, #176452);
+  outline-offset: 2px;
+  border-radius: 0.3rem;
+}
+
+.usr-card__id {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.usr-card__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.9rem;
+  margin: 0.75rem 0 0;
+}
+
+.usr-card__meta dt {
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.usr-card__meta dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.usr-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.usr-card__actions .btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.sn-users .usr-card__danger {
+  color: var(--usr-danger);
+}
+
+.sn-users .usr-card__danger:hover:not(:disabled) {
+  border-color: var(--usr-danger);
+  background: var(--usr-danger-soft);
+  color: var(--usr-danger);
+}
+
+@media (max-width: 359.98px) {
+  .usr-card__meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── the card view's pager ──────────────────────────────────────────────── */
+
+.usr-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem 0.9rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.usr-pager__status {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.usr-pager__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.usr-pager__count {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── narrow: the switch + the page furniture ────────────────────────────── */
+
+@media (max-width: 767.98px) {
+  .usr-results__wide {
+    display: none;
+  }
+
+  .usr-results__narrow {
+    display: block;
+  }
+}
+
+@media (max-width: 575.98px) {
+  /* header: title, then two full-width buttons */
+  .sn-users .sn-page__head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sn-users .sn-page__head > div:last-child {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .sn-users .sn-page__head > div:last-child .btn {
+    flex: 1 1 8rem;
+    justify-content: center;
+  }
+
+  /* filters: the count above, the two buttons side by side and full width */
+  .sn-users .sn-filters__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sn-users .sn-filters__foot > div {
+    gap: 0.5rem;
+  }
+
+  .sn-users .sn-filters__foot .btn {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  /* card heads wrap, and the legend pills drop under the title */
+  .sn-users .sn-card__head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sn-users .sn-page__foot {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PASSWORD REVEAL (the eye on a password field)
+   --------------------------------------------------------------------------
+   The button sits inside the control, its own 2rem target, and the input gets
+   room on the right so a long password never runs underneath it. Nothing about
+   the field's height changes: the button is absolutely positioned inside the
+   existing 41px control, so the reserved error lane below stays put.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.sn-users .sn-field--reveal .sn-field__control {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.sn-users .sn-field--reveal .form-control {
+  padding-right: 2.6rem;
+}
+
+/* Password managers love to drop their own icon in the same corner; keeping ours
+   in the flow of the control and above it avoids two icons on top of each other. */
+.sn-users .sn-field__reveal {
+  position: absolute;
+  top: 50%;
+  right: 0.3rem;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.sn-users .sn-field__reveal:hover:not(:disabled) {
+  color: var(--action-primary);
+  background: var(--hk-bg-hover, #f6f1ea);
+}
+
+.sn-users .sn-field__reveal:focus-visible {
+  outline: 2px solid var(--action-border, #176452);
+  outline-offset: 1px;
+  color: var(--action-primary);
+}
+
+.sn-users .sn-field__reveal:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* A revealed field is visually marked, so it is obvious the text is on screen. */
+.sn-users .sn-field__reveal[aria-pressed='true'] {
+  color: var(--action-primary);
+}
+
+/* Touch: a 2rem square is the minimum comfortable target; give it a little more
+   on a phone without moving the input's text away. */
+@media (max-width: 575.98px) {
+  .sn-users .sn-field__reveal {
+    right: 0.15rem;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .sn-users .sn-field--reveal .form-control {
+    padding-right: 2.75rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE MESSAGE LANE IS PART OF THE FLOW (and stays that way)
+   --------------------------------------------------------------------------
+   Symptom this prevents: an error message printed ON TOP of the next field's
+   label — "Enter the full name." sitting across "Email Address".
+
+   Cause was never this module. src/views/Providers/provider.css carried a
+   page-local "field size lock" written with unscoped selectors:
+
+       .sn-field__error { position: absolute; top: calc(100% + 2px); }
+
+   CSS is global: the moment that page's stylesheet was in the bundle, every
+   error in the app — this dialog included — was pulled out of the flow and
+   painted over the field below it. provider.css is now scoped under `.sn-prov`,
+   which fixes it at the source.
+
+   These three declarations are the belt to that braces: inside the Users module
+   the lane is *always* static and reserved, whatever another module loads later.
+   Specificity (0,2,0) beats a plain `.sn-field__error` (0,1,0), so this holds
+   even if the offending sheet is imported last. Nothing visual changes: the
+   lane was already reserved at this height.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.sn-users .sn-field__error {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  margin: 0.12rem 0 0;
+  padding: 0;
+  min-height: 0.85rem;
+  font-size: 0.71rem;
+  line-height: 1.25;
+  text-align: left;
+  /* an error is prose, not a label: let it wrap instead of running across the
+     neighbouring column with white-space: nowrap */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+
+/* The same guard for the dropdown's own lane, which SnSelect renders itself. */
+.sn-users .sn-select__error {
+  position: static;
+  top: auto;
+  left: auto;
+  margin: 0.12rem 0 0;
+  min-height: 0.85rem;
+  white-space: normal;
+}
+
+/* A checkbox field lines up with the label row, not 1.45rem below it. */
+.sn-users .sn-field--check {
+  padding-top: 0;
+  align-self: end;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PAGINATION BAR (Results card footer) — "Option A"
+   [Showing a–b of N]            [Rows per page ▾]  ‹ Prev [1] 2 3 Next ›
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.sn-users .usr-pagebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 1.1rem;
+  border-top: 1px solid var(--card-border, #e5ded4);
+  background: color-mix(in srgb, var(--card-bg, #fffdfc) 92%, var(--page-bg, #f5f1ea));
+}
+
+.sn-users .usr-pagebar__info {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted, #6b7a76);
+}
+.sn-users .usr-pagebar__info b {
+  color: var(--text-primary, #163f38);
+  font-weight: 600;
+}
+.sn-users .usr-pagebar__busy {
+  color: var(--text-muted, #6b7a76);
+}
+
+.sn-users .usr-pagebar__right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-left: auto;
+}
+
+.sn-users .usr-pagebar__rows {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted, #6b7a76);
+}
+.sn-users .usr-pagebar__rows .form-select {
+  width: auto;
+  min-width: 4.25rem;
+  height: 2rem;
+  padding: 0 1.75rem 0 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-primary, #163f38);
+  border: 1px solid var(--card-border, #e5ded4);
+  border-radius: 0.5rem;
+  background-color: var(--card-bg, #fff);
+  box-shadow: none;
+}
+
+.sn-users .usr-pagebar__pages {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sn-users .usr-pagebar__dots {
+  min-width: 1.25rem;
+  text-align: center;
+  color: var(--text-muted, #6b7a76);
+  font-size: 0.85rem;
+}
+
+.sn-users .usr-pagebar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--card-border, #e5ded4);
+  border-radius: 0.5rem;
+  background: var(--card-bg, #fff);
+  color: var(--text-primary, #163f38);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.sn-users .usr-pagebar__btn--nav {
+  padding: 0 0.7rem;
+  font-weight: 600;
+}
+.sn-users .usr-pagebar__btn:hover:not(:disabled):not(.is-current) {
+  border-color: var(--action-primary, #d6531b);
+  color: var(--action-primary, #d6531b);
+  background: var(--brand-primary-soft, #f7ece5);
+}
+.sn-users .usr-pagebar__btn.is-current {
+  background: var(--action-primary, #d6531b);
+  border-color: var(--action-primary, #d6531b);
+  color: #fff;
+  font-weight: 600;
+  cursor: default;
+}
+.sn-users .usr-pagebar__btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.sn-users .usr-pagebar__btn:focus-visible {
+  outline: 2px solid var(--action-border, var(--action-primary, #d6531b));
+  outline-offset: 1px;
+}
+
+@media (max-width: 767.98px) {
+  .sn-users .usr-pagebar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sn-users .usr-pagebar__right {
+    margin-left: 0;
+    justify-content: space-between;
+  }
+  .sn-users .usr-pagebar__btn--nav span {
+    display: none;
+  }
+}
+
+/* HkDataTable's own footer ("10 of 10" + arrows) is redundant with the server
+   pager underneath — hide it in the Users register only. */
+.sn-users .usr-results__wide--server-paged .hk-data-table > .row:last-child,
+.sn-users .usr-results__wide--server-paged .table + .row,
+.sn-users .usr-results__wide--server-paged .table-responsive + .row,
+.sn-users .usr-results__wide--server-paged .custom-pagination {
+  display: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PRACTICE ACCESS PICKERS (Practice / Role / Provider) — dropdown menu
+   The menu is portaled to <body>, so these rules are keyed on the pickers' own
+   classNamePrefix. Fixed height + its own scrollbar; never taller than ~5½ rows.
+   ══════════════════════════════════════════════════════════════════════════ */
+.usr-link-select__menu-portal {
+  z-index: 6500 !important;
+}
+.usr-link-select__menu {
+  overflow: hidden;
+}
+.usr-link-select__menu-list,
+/* react-select also ids the list from the control's inputId — these match even
+   if the shared Select ignores classNamePrefix. */
+#react-select-usr-link-practice-listbox,
+#react-select-usr-link-role-listbox,
+#react-select-usr-link-provider-listbox,
+div[id^='react-select-usr-link-'][id$='-listbox'] {
+  max-height: 150px !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--card-border, #d8d4cb) transparent;
+}
+.usr-link-select__menu-list::-webkit-scrollbar,
+div[id^='react-select-usr-link-'][id$='-listbox']::-webkit-scrollbar {
+  width: 8px;
+}
+.usr-link-select__menu-list::-webkit-scrollbar-thumb,
+div[id^='react-select-usr-link-'][id$='-listbox']::-webkit-scrollbar-thumb {
+  background: var(--card-border, #d8d4cb);
+  border-radius: 8px;
+}
+.usr-link-select__option {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+/* Leave breathing room under the "Add a practice" card so the dialog can
+   scroll far enough for the pickers to sit clear of the footer. */
+.sn-users-dialog .sn-links,
+.sn-links {
+  padding-bottom: 0.5rem;
+}
+
+/* =========================================================
+   USERS FILTERS — 10PX HEIGHT FORCE FIX
+   ========================================================= */
+
+/* 1. Main Card Box */
+.sn-users .usr-filters-card {
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02) !important;
+  overflow: hidden !important;
+  margin-bottom: 1rem !important;
+}
+
+/* 2. FORM TAG RESET (Sabse Bada Culprit Jo Height Badha Raha Tha) */
+.sn-users form.sn-filters:has(.usr-filters__toggle) {
+  display: block !important;      
+  padding: 0 !important;          
+  margin: 0 !important;
+  gap: 0 !important;
+  min-height: 0 !important;       
+  height: auto !important;        
+}
+
+/* 3. BUTTON (Filters Header) — FORCED 10PX HEIGHT */
+.sn-users .usr-filters__toggle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  
+  /* HEIGHT 10PX */
+  height: 10px !important;       
+  min-height: 10px !important;
+  max-height: 10px !important;
+  line-height: 1 !important;
+  
+  /* Padding left-right sirf 12px rakhi hai taaki text kinare se na chipke */
+  padding: 0 12px !important; 
+  margin: 0 !important;
+  
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  outline: none !important;
+}
+
+.sn-users .usr-filters__toggle span {
+  color: #4a307a !important;
+  font-weight: 600 !important;
+  font-size: 16px ; 
+  line-height: 1 !important;
+  transform: translateY(7px); /* <--- Text ko neeche shift karne ke liye */
+}
+.sn-users .usr-filters__chevron {
+  color: #4a307a !important;
+  width: 20px !important;        /* <--- Arrow ki width badhai */
+  height: 20px !important;       /* <--- Arrow ki height badhai */
+  transform: translateY(10px) ; /* Text ke saath align karne ke liye */
+  transition: transform 0.2s ease ;
+}
+
+/* Jab open ho toh arrow ghoome */
+.sn-users .usr-filters__chevron.is-open {
+  transform: translateY(1px) rotate(180deg) !important; 
+}
+
+/* 6. Body aur Grid ko tab hi space dena jab open ho */
+.sn-users .sn-filters:has(.usr-filters__toggle) .sn-filters__grid {
+  padding: 20px 16px 0 16px !important;
+}
+
+.sn-users .sn-filters:has(.usr-filters__toggle) .sn-filters__foot {
+  padding: 10px 16px 16px 16px !important;
+}
