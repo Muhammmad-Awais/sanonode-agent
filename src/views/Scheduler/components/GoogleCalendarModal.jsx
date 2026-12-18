@@ -241,7 +241,6 @@ export default function GoogleCalendarModal({
         display: 'flex',
         flexDirection: 'column',
         width: 'min(560px, 92vw)',
-        maxHeight: '90vh',
         background: 'var(--sch-surface, #fffdfc)',
         border: `1px solid var(--sch-border, #e5ded4)`,
         borderRadius: '16px',

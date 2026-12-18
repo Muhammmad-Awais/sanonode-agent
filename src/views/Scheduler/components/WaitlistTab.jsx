@@ -4,8 +4,8 @@ import { schedulerApi } from '../schedulerApi'
 import { selectStyles } from '../constants'
 import { useAsyncList, normalizeWaitlist } from './tabData'
 
-export default function WaitlistTab({ providers = [], selectedProviderId, onNotify, onError, onChanged, canAdd = true, canEdit = true }) {
-  const { rows: entries, loading, reload } = useAsyncList(schedulerApi.getWaitlist, normalizeWaitlist)
+export default function WaitlistTab({ onBook, providers = [], selectedProviderId, onNotify, onError, onChanged, canAdd = true, canEdit = true }) {
+  const { rows: entries, loading, reload } = useAsyncList(schedulerApi.getWaitlist, normalizeWaitlist, onError)
   const [autoOfferSms, setAutoOfferSms] = useState(false)
   const [priorityRule, setPriorityRule] = useState('Clinical Urgency + Wait Time')
   const validProviders = useMemo(
@@ -70,8 +70,23 @@ export default function WaitlistTab({ providers = [], selectedProviderId, onNoti
       await fn()
       onNotify?.(okMessage)
       await refresh()
+      return true
     } catch (error) {
       onError?.(error)
+    }
+  }
+
+  const saveRules = async (rule, sms) => {
+    if (busy || !canEdit) return
+    setBusy(true)
+    try {
+      await schedulerApi.saveWaitlistRules({ rankingRule: rule, autoOfferSms: sms })
+      setPriorityRule(rule)
+      setAutoOfferSms(sms)
+    } catch (error) {
+      onError?.(error)
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -79,7 +94,7 @@ export default function WaitlistTab({ providers = [], selectedProviderId, onNoti
     e.preventDefault()
     if (!selectedPatient?.value || busy) return
     setBusy(true)
-    await run(
+    const added = await run(
       () =>
         schedulerApi.addWaitlistEntry({
           patientId: Number(selectedPatient.value) || selectedPatient.value,
@@ -94,8 +109,10 @@ export default function WaitlistTab({ providers = [], selectedProviderId, onNoti
       'Patient added to waitlist',
       'Unable to add to the waitlist.'
     )
-    setSelectedPatient(null)
-    setPhone('')
+    if (added) {
+      setSelectedPatient(null)
+      setPhone('')
+    }
     setBusy(false)
   }
 
@@ -108,11 +125,11 @@ export default function WaitlistTab({ providers = [], selectedProviderId, onNoti
             <select
               className="form-select form-select-sm"
               style={{ width: 220 }}
+              disabled={!canEdit || busy}
               value={priorityRule}
               onChange={e => {
                 const nextRule = e.target.value
-                setPriorityRule(nextRule)
-                schedulerApi.saveWaitlistRules({ rankingRule: nextRule, autoOfferSms }).catch(() => {})
+                saveRules(nextRule, autoOfferSms)
               }}
             >
               <option>Clinical Urgency + Wait Time</option>
@@ -123,11 +140,11 @@ export default function WaitlistTab({ providers = [], selectedProviderId, onNoti
               <input
                 type="checkbox"
                 className="form-check-input"
+                disabled={!canEdit || busy}
                 checked={autoOfferSms}
                 onChange={e => {
                   const nextSms = e.target.checked
-                  setAutoOfferSms(nextSms)
-                  schedulerApi.saveWaitlistRules({ rankingRule: priorityRule, autoOfferSms: nextSms }).catch(() => {})
+                  saveRules(priorityRule, nextSms)
                 }}
               />
               <span className="small fw-medium">Auto-offer cancelled slots by SMS</span>
@@ -292,35 +309,10 @@ export default function WaitlistTab({ providers = [], selectedProviderId, onNoti
                   <td>{e.preferredWindow || '—'}</td>
                   <td><span className="badge bg-info text-dark">{e.status}</span></td>
                   <td className="d-flex gap-2">
-                    {canEdit && (
-                      <>
-                        <button
-                          type="button"
-                          className="btn btn-outline-primary btn-sm"
-                          onClick={() =>
-                            run(
-                              () => schedulerApi.offerWaitlistSlot(e, { channel: 'sms' }),
-                              'Waitlist entry updated (offer recorded).',
-                              'Unable to offer the slot.'
-                            )
-                          }
-                        >
-                          Offer Slot (SMS)
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-success btn-sm"
-                          onClick={() =>
-                            run(
-                              () => schedulerApi.acceptWaitlistSlot(e),
-                              'Waitlist entry updated (accept recorded).',
-                              'Unable to accept the slot.'
-                            )
-                          }
-                        >
-                          One-Tap Accept
-                        </button>
-                      </>
+                    {canEdit && onBook && (
+                      <button type="button" className="btn btn-outline-primary btn-sm"
+                        disabled={!e.patientId || !e.providerId || !e.version}
+                        onClick={() => onBook(e)}>Book appointment</button>
                     )}
                   </td>
                 </tr>

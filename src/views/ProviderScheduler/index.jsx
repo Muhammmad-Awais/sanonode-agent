@@ -534,7 +534,7 @@ export default function ProviderScheduler() {
     ...new Set(weekly.filter((d) => d.enabled).map((d) => Number(d.slotMinutes)).filter(Boolean))
   ]
   const perDaySlotMismatch = perDaySlotDurations.length > 1
-  const templateSlotDuration = perDaySlotDurations[0] ?? Number(weekly[0]?.slotMinutes) ?? null
+  const templateSlotDuration = perDaySlotDurations[0] ?? (Number(weekly[0]?.slotMinutes) || null)
   const workingDayCount = weekly.filter((d) => d.enabled).length
   const overbookedDays = weekly
     .filter((d) => d.enabled && Number(d.maxConcurrent) > 1)
@@ -813,7 +813,7 @@ export default function ProviderScheduler() {
                 endTime: String(row.endTime || '').slice(0, 5),
                 reason: String(row.reason || '').trim()
               }))
-            : [{ ...blockRow, id: `local-${Date.now()}-${pid}` }]
+            : [{ ...blockRow, id: `local-${offKey}` }]
 
           const cache = loadAllBlockedTimes().filter(
             (row) => String(row?.providerId) !== String(pid) ||
@@ -1090,6 +1090,7 @@ export default function ProviderScheduler() {
 
   const requestCoverage = async () => {
     if (!selectedProvider) return notify('Select the provider who needs cover first.', 'warning')
+    if (!coverTo?.id || coverTo.id === selectedProvider.id) return notify('Select a different covering provider.', 'warning')
     if (!coverStart) return notify('Pick the first day to cover.', 'warning')
     if (coverEnd && coverEnd < coverStart) return notify('The end date is before the start date.', 'warning')
     if (isLocked) return notify(lockMessage, 'warning')
@@ -1137,18 +1138,20 @@ export default function ProviderScheduler() {
 
   const utilStats = useMemo(() => {
     const rows = utilizationRows.map((r) => {
-      const idleSlots = Math.max(0, r.available - r.booked)
+      const free = Math.max(0, Number(r.free ?? (r.available - r.booked)))
+      const minutes = r.idleMinutes ?? (r.slotMinutes ? free * r.slotMinutes : free ? null : 0)
       return {
         ...r,
         util: r.available ? Math.round((r.booked / r.available) * 100) : 0,
-        idleHrs: (idleSlots * 0.25).toFixed(1), // 15-minute slots
+        free,
+        idleMinutes: minutes == null ? null : Number(minutes),
         overPct: r.available ? ((r.overbooked / r.available) * 100).toFixed(1) : '0.0',
       }
     })
     const booked = rows.reduce((s, r) => s + r.booked, 0)
     const available = rows.reduce((s, r) => s + r.available, 0)
     const overbooked = rows.reduce((s, r) => s + r.overbooked, 0)
-    const idle = rows.reduce((s, r) => s + Number(r.idleHrs), 0)
+    const idle = rows.some(r => r.idleMinutes == null) ? null : rows.reduce((s, r) => s + r.idleMinutes, 0)
     return { rows, booked, available, overbooked, idle, util: available ? Math.round((booked / available) * 100) : 0 }
   }, [utilizationRows])
 
@@ -1244,10 +1247,17 @@ export default function ProviderScheduler() {
     }
   }, [selectedProvider, reloads.coverage, reportError])
 
+  useEffect(() => {
+    if (activeTab !== 'utilization') return
+    const refresh = () => bump('utilization')
+    window.addEventListener('focus', refresh)
+    return () => window.removeEventListener('focus', refresh)
+  }, [activeTab, bump])
+
   /* Utilization providerId par depend karti hai (0 nahi — MD §1). */
   useEffect(() => {
-    if (!selectedProvider?.id) {
-      setUtilizationRows([])
+    setUtilizationRows([])
+    if (!selectedProvider?.id || activeTab !== 'utilization') {
       return undefined
     }
     let alive = true
@@ -1262,7 +1272,7 @@ export default function ProviderScheduler() {
     return () => {
       alive = false
     }
-  }, [selectedProvider, reloads.utilization, reportError])
+  }, [selectedProvider, activeTab, reloads.utilization, reportError])
 
   /* ── Swagger mein NAHI — real requests (Network tab se payload) ───────── */
   const runMissing = async (key, label, fn, okMessage) => {
@@ -1415,7 +1425,6 @@ export default function ProviderScheduler() {
           {sidebarOrder.map((cardKey) => {
             const isOpen = sidebarOpen[cardKey] !== false
             const wrapProps = {
-              key: cardKey,
               draggable: true,
               onDragStart: () => setDraggedCard(cardKey),
               onDragOver: (e) => e.preventDefault(),
@@ -1426,7 +1435,7 @@ export default function ProviderScheduler() {
 
             if (cardKey === 'nav') {
               return (
-                <div {...wrapProps} style={{ position: 'relative' }}>
+                <div key={cardKey} {...wrapProps} style={{ position: 'relative' }}>
                   <div className="ps-side-card__head ps-side-card__head--clickable" onClick={() => toggleSideCard('nav')}>
                     <span><span className="ps-drag-handle">⋮⋮</span> Provider Scheduler</span>
                     <span
@@ -1504,7 +1513,7 @@ export default function ProviderScheduler() {
                 (p) => !q || String(p.name || '').toLowerCase().includes(q)
               )
               return (
-                <div {...wrapProps}>
+                <div key={cardKey} {...wrapProps}>
                   <div className="ps-side-card__head ps-side-card__head--clickable" onClick={() => toggleSideCard('providers')}>
                     <span><span className="ps-drag-handle">⋮⋮</span> Provider</span>
                     <span className="ps-side-card__headright">
@@ -1573,7 +1582,7 @@ export default function ProviderScheduler() {
 
             if (cardKey === 'provider') {
               return (
-                <div {...wrapProps}>
+                <div key={cardKey} {...wrapProps}>
                   <div className="ps-side-card__head ps-side-card__head--clickable" onClick={() => toggleSideCard('provider')}>
                     <span><span className="ps-drag-handle">⋮⋮</span> Quick Actions</span>
                     <span>{isOpen ? '▾' : '▸'}</span>
@@ -1595,7 +1604,7 @@ export default function ProviderScheduler() {
 
             if (cardKey === 'facility') {
               return (
-                <div {...wrapProps}>
+                <div key={cardKey} {...wrapProps}>
                   <div className="ps-side-card__head ps-side-card__head--clickable" onClick={() => toggleSideCard('facility')}>
                     <span><span className="ps-drag-handle">⋮⋮</span> Facility / Location</span>
                     <span>{isOpen ? '▾' : '▸'}</span>
@@ -1641,7 +1650,7 @@ export default function ProviderScheduler() {
                 .map((p) => ({ value: p.id, label: p.name, provider: p }))
               const selectedCopyOpt = copyTarget ? { value: copyTarget.id, label: copyTarget.name, provider: copyTarget } : null
               return (
-                <div {...wrapProps}>
+                <div key={cardKey} {...wrapProps}>
                   <div className="ps-side-card__head ps-side-card__head--clickable" onClick={() => toggleSideCard('copy')}>
                     <span><span className="ps-drag-handle">⋮⋮</span> Copy Template</span>
                     <span>{isOpen ? '▾' : '▸'}</span>
@@ -1696,7 +1705,7 @@ export default function ProviderScheduler() {
 
             if (cardKey === 'online') {
               return (
-                <div {...wrapProps}>
+                <div key={cardKey} {...wrapProps}>
                   <div className="ps-side-card__head ps-side-card__head--clickable" onClick={() => toggleSideCard('online')}>
                     <span><span className="ps-drag-handle">⋮⋮</span> Online Booking</span>
                     <span>{isOpen ? '▾' : '▸'}</span>
@@ -2463,6 +2472,14 @@ export default function ProviderScheduler() {
                         <div className="ps-item__meta">
                           {c.dates} · {c.affected} affected appointments
                         </div>
+                        {c.appointments.length > 0 && (
+                          <details className="ps-item__meta">
+                            <summary>View affected appointments</summary>
+                            {c.appointments.map((a, i) => (
+                              <div key={i}>{a.patient} · {a.date} {a.time} · {c.from} → {c.to}</div>
+                            ))}
+                          </details>
+                        )}
                         <div className="ps-steps">
                           <span className="ps-step ps-step--done"><Icon name="check" size={11} /> Requested</span>
                           <span className={`ps-step ${c.status === 'Approved' ? 'ps-step--done' : ''}`}>
@@ -2487,7 +2504,7 @@ export default function ProviderScheduler() {
                               type="button"
                               className="ps-btn ps-btn--danger-ghost"
                               onClick={() => declineCoverage(c)}
-                              disabled={saving === `coverage-decline-${c.id}`}
+                              disabled={!!saving}
                             >
                               {saving === `coverage-decline-${c.id}` ? 'Declining…' : 'Decline'}
                             </button>
@@ -2495,7 +2512,7 @@ export default function ProviderScheduler() {
                               type="button"
                               className="ps-btn ps-btn--primary ps-btn--sm"
                               onClick={() => approveCoverage(c)}
-                              disabled={saving === `coverage-approve-${c.id}`}
+                              disabled={!!saving}
                             >
                               {saving === `coverage-approve-${c.id}` ? 'Approving…' : 'Approve'}
                             </button>
@@ -2521,12 +2538,14 @@ export default function ProviderScheduler() {
                   <button type="button" className="ps-btn ps-btn--ghost ps-btn--sm" onClick={loadBookingLink} disabled={saving === 'booking-link'}>
                     <Icon name="info" /> {saving === 'booking-link' ? 'Loading…' : 'Booking link'}
                   </button>
+                  <button type="button" className="ps-btn ps-btn--ghost ps-btn--sm" onClick={() => bump('utilization')}>Refresh</button>
                   <button type="button" className="ps-btn ps-btn--ghost ps-btn--sm" onClick={exportUtil} disabled={saving === 'util-export'}>
                     <Icon name="save" /> {saving === 'util-export' ? 'Exporting…' : 'Export CSV'}
                   </button>
                 </div>
               </div>
 
+              {!utilStats.rows.length ? <div className="ps-empty">No utilization data available.</div> : <>
               <div className="ps-kpis">
                 <div className="ps-kpi">
                   <div className="ps-kpi__label">Overall utilization</div>
@@ -2535,7 +2554,7 @@ export default function ProviderScheduler() {
                 </div>
                 <div className="ps-kpi">
                   <div className="ps-kpi__label">Idle time</div>
-                  <div className="ps-kpi__value">{utilStats.idle.toFixed(1)}h</div>
+                  <div className="ps-kpi__value">{utilStats.idle == null ? '—' : `${utilStats.idle} min`}</div>
                   <div className="ps-kpi__sub">Open, unbooked time</div>
                 </div>
                 <div className="ps-kpi">
@@ -2556,7 +2575,8 @@ export default function ProviderScheduler() {
                     <tr>
                       <th>Provider</th>
                       <th>Booked</th>
-                      <th>Available</th>
+                      <th>Total slots</th>
+                      <th>Free</th>
                       <th>Idle time</th>
                       <th>Overbooked</th>
                       <th>Utilization</th>
@@ -2575,7 +2595,8 @@ export default function ProviderScheduler() {
                           </td>
                           <td>{u.booked}</td>
                           <td>{u.available}</td>
-                          <td>{u.idleHrs}h</td>
+                          <td>{u.free}</td>
+                          <td>{u.idleMinutes == null ? '—' : `${u.idleMinutes} min`}</td>
                           <td>
                             {u.overbooked > 0 ? <span className="ps-badge ps-badge--warn">{u.overbooked} · +{u.overPct}%</span> : <span className="ps-badge">0</span>}
                           </td>
@@ -2593,6 +2614,7 @@ export default function ProviderScheduler() {
                   </tbody>
                 </table>
               </div>
+              </>}
             </>
           )}
         </div>

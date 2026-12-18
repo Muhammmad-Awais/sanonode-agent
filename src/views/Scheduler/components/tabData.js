@@ -42,9 +42,11 @@ export function useAsyncList(loader, normalize, onError) {
   const loaderRef = useRef(loader)
   const normalizeRef = useRef(normalize)
   const onErrorRef = useRef(onError)
-  loaderRef.current = loader
-  normalizeRef.current = normalize
-  onErrorRef.current = onError
+  useEffect(() => {
+    loaderRef.current = loader
+    normalizeRef.current = normalize
+    onErrorRef.current = onError
+  }, [loader, normalize, onError])
 
   const reload = useCallback(async () => {
     setLoading(true)
@@ -96,12 +98,14 @@ export function normalizeType(raw) {
 
 export function normalizeWaitlist(raw) {
   if (!raw || typeof raw !== 'object') return null
-  const id = idOf(raw)
+  const id = idOf({ id: raw.waitlistId ?? raw.id ?? raw.publicId })
   const patient = text(raw.patient ?? raw.patientName ?? raw.patientDisplayName, 120)
   if (!id || !patient) return null
   return {
     id,
     patient,
+    patientId: raw.patientId,
+    providerId: raw.providerId,
     phone: text(raw.phone ?? raw.smsPhone, 40),
     provider: text(raw.provider ?? raw.providerName ?? raw.providerDisplayName, 120),
     type: text(raw.type ?? raw.appointmentType, 120),

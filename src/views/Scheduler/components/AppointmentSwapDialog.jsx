@@ -57,13 +57,18 @@ export default function AppointmentSwapDialog({
       setServerBlockedTimes([])
       return () => { alive = false }
     }
+    setDaySchedule(null)
+    setAvailableSlots([])
+    setServerBlockedTimes([])
     getCalendarTime({ providerId: pid, startDate: dt, endDate: dt })
       .then((res) => {
         if (!alive) return
         const days = Array.isArray(res?.days) ? res.days : (Array.isArray(res?.data?.days) ? res.data.days : [])
-        setDaySchedule(days[0] || null)
+        setDaySchedule(days.find(day => day.date === dt) || null)
       })
-      .catch(() => { if (alive) setDaySchedule(null) })
+      .catch(() => {
+        if (alive) notify('Unable to verify provider hours. Please retry.', 'error')
+      })
     setSlotsLoading(true)
     getAvailableSlots({
       providerId: pid,
@@ -105,10 +110,16 @@ export default function AppointmentSwapDialog({
           setForm((prev) => ({ ...prev, sTime: '', eTime: '' }))
         }
       })
-      .catch(() => { if (alive) { setAvailableSlots([]); setServerBlockedTimes([]) } })
+      .catch(() => {
+        if (alive) {
+          setAvailableSlots([])
+          setForm(prev => ({ ...prev, sTime: '', eTime: '' }))
+          notify('Unable to check availability. Select another date or retry.', 'error')
+        }
+      })
       .finally(() => { if (alive) setSlotsLoading(false) })
     return () => { alive = false }
-  }, [open, form.providerId, form.appointmentDate, appointment?.id, appointment?.appointmentTypeId])
+  }, [open, form.providerId, form.appointmentDate, appointment?.id, appointment?.appointmentTypeId, notify])
 
   const scheduleConflictError = useMemo(() => {
     const dt = String(form.appointmentDate || '').slice(0, 10)
@@ -135,7 +146,12 @@ export default function AppointmentSwapDialog({
     return ''
   }, [daySchedule, form.appointmentDate, form.sTime, form.eTime])
 
+  const slotAllowed = daySchedule?.date === form.appointmentDate && !slotsLoading && availableSlots.some(slot =>
+    slot.startTime === form.sTime && slot.endTime === form.eTime
+  ) && !serverBlockedTimes.some(block => form.sTime < block.endTime && block.startTime < form.eTime)
+
   const submit = async () => {
+    if (busy || !slotAllowed) return
     const next = {}
     if (!form.providerId) next.providerId = 'Please select a provider.'
     if (!/^\d{4}-\d{2}-\d{2}$/.test(form.appointmentDate)) next.appointmentDate = 'Please enter a valid date.'
@@ -205,6 +221,7 @@ export default function AppointmentSwapDialog({
             aria-label='Provider'
             menuPortalTarget={typeof document !== 'undefined' ? document.body : null}
             styles={selectStyles}
+            isDisabled={busy}
             options={providerOptions}
             value={providerOptions.find(p => String(p.value) === String(form.providerId)) || null}
             onChange={opt => update('providerId', opt?.value ? String(opt.value) : '')}
@@ -220,6 +237,7 @@ export default function AppointmentSwapDialog({
           <div className='sched-field'>
             <label className='sched-label' htmlFor='swap-date'>Date *</label>
             <Form.Control
+              disabled={busy}
               id='swap-date'
               type='date'
               size='sm'
@@ -361,7 +379,7 @@ export default function AppointmentSwapDialog({
           size='sm'
           className='sched-btn sched-btn--swap'
           onClick={submit}
-          disabled={busy || slotsLoading || !form.sTime || !form.eTime || !!scheduleConflictError}
+          disabled={busy || !slotAllowed || !form.sTime || !form.eTime || !!scheduleConflictError}
         >
           {busy ? <Spinner size='sm' animation='border' /> : <Icon icon='check' size={16} />}
           <span>Move</span>

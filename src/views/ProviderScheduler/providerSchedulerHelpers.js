@@ -229,6 +229,7 @@ export function normalizeProviders(raw) {
 
 /** GET weekly-template → internal day rows (7, hamesha complete). */
 export function normalizeWeeklyTemplate(raw) {
+  const outer = raw || {}
   const body = unwrap(raw) || {}
   const rows = Array.isArray(body.days) ? body.days : Array.isArray(body) ? body : []
   const slotDuration = positiveInt(body.slotDuration)
@@ -430,6 +431,12 @@ export function normalizeCoverage(raw) {
       const end = isoDate(row?.endDate ?? row?.end) || start
       const source = String(row?.sourceProviderName ?? row?.fromProviderName ?? row?.from ?? '').slice(0, 120)
       const cover = String(row?.coverProviderName ?? row?.toProviderName ?? row?.to ?? '').slice(0, 120)
+      const details = Array.isArray(row.appointments) ? row.appointments : row.affectedAppointments
+      const appointments = Array.isArray(details) ? details.filter(a => a && typeof a === 'object').map(a => ({
+        patient: String(a.patientDisplayName ?? a.patientName ?? '—').slice(0, 120),
+        date: isoDate(a.appointmentDate ?? a.date),
+        time: hhmm(a.startTime ?? a.sTime)
+      })) : []
       const rawStatus = String(row?.status ?? 'Pending').slice(0, 40)
       const status = /approv|accept/i.test(rawStatus)
         ? 'Approved'
@@ -443,7 +450,8 @@ export function normalizeCoverage(raw) {
         start,
         end,
         dates: start ? (start === end ? fmtDate(start) : `${fmtDate(start)} to ${fmtDate(end)}`) : '',
-        affected: Number(row?.affectedAppointments ?? row?.affected ?? 0) || 0,
+        appointments,
+        affected: Number(row.affectedCount ?? (Array.isArray(row.affectedAppointments) ? appointments.length : row.affectedAppointments) ?? row.affected) || appointments.length,
         status,
         noticeSent: Boolean(row?.noticeSent ?? row?.patientsNotified),
         reassigned: Boolean(row?.reassigned ?? row?.appointmentsReassigned),
@@ -454,14 +462,18 @@ export function normalizeCoverage(raw) {
 }
 
 export function normalizeUtilization(raw) {
-  return asArray(raw)
-    .map((row) => {
+  const body = unwrap(raw)
+  const rows = Array.isArray(body?.providers) ? body.providers : body?.providerName ? [body] : asArray(raw)
+  return rows.map((row) => {
       const provider = String(row?.provider ?? row?.providerName ?? row?.providerDisplayName ?? '').slice(0, 120)
       if (!provider) return null
       return {
         provider,
         booked: Number(row?.booked ?? row?.bookedSlots ?? 0) || 0,
-        available: Number(row?.available ?? row?.availableSlots ?? 0) || 0,
+        available: Number(row.totalSlots ?? row.totalAvailableSlots ?? row.available ?? row.availableSlots) || 0,
+        free: row.freeSlots ?? row.remainingSlots,
+        idleMinutes: row.idleMinutes ?? row.idleTimeMinutes,
+        slotMinutes: positiveInt(row.slotMinutes ?? row.slotDuration),
         overbooked: Number(row?.overbooked ?? row?.overbookedSlots ?? 0) || 0
       }
     })

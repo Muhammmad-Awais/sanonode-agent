@@ -332,11 +332,21 @@ export function normalizeAppointment(raw, approvedHosts = APPROVED_MEETING_HOSTS
     id: String(id),
     patientDisplayName: toDisplayText(raw.patientDisplayName ?? raw.patientName, 'Appointment'),
     providerDisplayName: toDisplayText(raw.providerDisplayName ?? raw.providerName),
+    originalProviderId: raw.originalProviderId ?? raw.sourceProviderId,
+    coveringProviderId: raw.coveringProviderId ?? raw.coverProviderId,
+    originalProviderName: toDisplayText(raw.originalProviderName ?? raw.sourceProviderName),
+    coveringProviderName: toDisplayText(raw.coveringProviderName ?? raw.coverProviderName),
+    coverageStatus: toDisplayText(raw.coverageStatus),
+    visitType: toDisplayText(raw.visitType),
     providerId: isOpaqueId(raw.providerId) ? String(raw.providerId) : '',
     patientId: isOpaqueId(raw.patientId) ? String(raw.patientId) : '',
     start,
     end,
-    telehealth: Boolean(raw.telehealth ?? raw.isTelehealth),
+    telehealth: Boolean(raw.telehealth ?? raw.isTelehealth ?? /telehealth/i.test(raw.visitType || '')),
+    reason: String(raw.reason ?? raw.appointmentReason ?? '').slice(0, 200),
+    sendReminder: typeof raw.sendReminder === 'boolean' ? raw.sendReminder : undefined,
+    reminderChannels: Array.isArray(raw.reminderChannels)
+      ? raw.reminderChannels.map(ch => String(ch).toLowerCase()).filter(ch => ['email', 'sms'].includes(ch)) : [],
     isRecurring: Boolean(raw.isRecurring ?? Number(raw.rcNumber ?? raw.occurrenceCount ?? 0) > 0),
     frequency: toDisplayText(raw.frequency),
 
@@ -421,6 +431,17 @@ export function normalizeGoogleEvents(data) {
     .slice(0, 500)
 }
 
+// Only report delivery outcomes explicitly returned by the server, not booking success.
+export function notificationSummary(response) {
+  const data = response?.data ?? response
+  return ['email', 'sms'].flatMap(channel => {
+    const value = data?.[`${channel}Status`] ?? data?.notifications?.[channel]?.status
+    const status = String(value ?? '').toLowerCase()
+    if (!['failed', 'undelivered', 'bounced', 'queued', 'pending', 'sent', 'delivered'].includes(status)) return []
+    return [`${channel === 'sms' ? 'SMS' : 'Email'}: ${status}`]
+  }).join(' · ')
+}
+
 export function validateDraft(d) {
   const e = {}
   if (!isOpaqueId(d.providerId) || String(d.providerId) === '0') e.providerId = 'Please select a provider.'
@@ -447,11 +468,11 @@ export function validateDraft(d) {
     if (startDT.isValid() && startDT.isBefore(moment())) e.sTime = 'Start time cannot be in the past.'
   }
 
-  if (d.isRecurring) {
+  if (!d.id && d.isRecurring) {
     if (!FREQUENCY_OPTIONS.some(f => f.value === d.frequency)) e.frequency = 'Please select a frequency.'
     const n = Number(d.rcNumber)
-    if (!Number.isInteger(n) || n < 1 || n > SCHEDULER_SETTINGS.maxOccurrenceCount) {
-      e.rcNumber = `Enter between 1 and ${SCHEDULER_SETTINGS.maxOccurrenceCount} appointments.`
+    if (!Number.isInteger(n) || n < 2 || n > SCHEDULER_SETTINGS.maxOccurrenceCount) {
+      e.rcNumber = `Enter between 2 and ${SCHEDULER_SETTINGS.maxOccurrenceCount} appointments.`
     }
   }
   return e
@@ -610,7 +631,7 @@ export function normalizeCalendarTime(raw, requestedIds = []) {
     /* Single provider: sirf usi ka data (booking validation isi par chalti hai).
        Multiple: sab selected providers ka union. */
     const scoped = single ? providers.filter((row) => row.providerId === wanted[0]) : providers
-    const rows = scoped.length ? scoped : providers
+    const rows = scoped
     const active = rows.filter((row) => row.working && !row.timeOff && !row.invalidSchedule)
 
     return {

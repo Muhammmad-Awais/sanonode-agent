@@ -16,6 +16,7 @@ import {
   selectStyles
 } from '../constants'
 import {
+  notificationSummary,
   validateDraft,
   isApprovedMeetingUrl,
   isOpaqueId,
@@ -23,6 +24,7 @@ import {
   safeClientMessage
 } from '../schedulerHelpers'
 import {
+  addWaitlistEntry,
   listProviders,
   listPatients,
   getAppointmentTypes,
@@ -94,6 +96,8 @@ export default function AppointmentDialog({
   open,
   onClose,
   selection,
+  canWaitlist,
+  canCreateSeries,
   practiceId,
   onSaved,
   notify,
@@ -116,9 +120,11 @@ export default function AppointmentDialog({
   const [slotsOpen, setSlotsOpen] = useState(false)
 
   const onCloseRef = useRef(onClose)
-  onCloseRef.current = onClose
   const onSessionExpiredRef = useRef(onSessionExpired)
-  onSessionExpiredRef.current = onSessionExpired
+  useEffect(() => {
+    onCloseRef.current = onClose
+    onSessionExpiredRef.current = onSessionExpired
+  }, [onClose, onSessionExpired])
 
   const isEdit = Boolean(draft.id)
 
@@ -146,6 +152,7 @@ export default function AppointmentDialog({
   useEffect(() => {
     if (!open) return undefined
     let alive = true
+    setSlotsOpen(Boolean(selection?.draft?.waitlistId))
     setErrors({})
     setConfirmMode('')
     setSwapOpen(false)
@@ -208,6 +215,9 @@ export default function AppointmentDialog({
             sTime: detail.sTime,
             eTime: detail.eTime,
             telehealth: detail.telehealth,
+            reason: detail.reason,
+            sendReminder: detail.sendReminder,
+            reminderChannels: detail.reminderChannels,
             isRecurring: detail.isRecurring,
             frequency: detail.frequency || 'Weekly',
             rcNumber: String(detail.rcNumber || 1),
@@ -215,9 +225,7 @@ export default function AppointmentDialog({
             providerLabel: detail.providerDisplayName,
             patientLabel: detail.patientDisplayName,
             isSync: Boolean(detail.isSync),
-            initialIsSync: Boolean(detail.isSync),
-            syncAdminCalendar: Boolean(detail.syncAdminCalendar),
-            initialSyncAdminCalendar: Boolean(detail.syncAdminCalendar)
+            syncAdminCalendar: Boolean(detail.syncAdminCalendar)
           })
         })
         .catch(error => {
@@ -237,6 +245,11 @@ export default function AppointmentDialog({
       const defaultProviderId = String(jwtUser?.providerId || '')
       setDraft({
         ...blankDraft(),
+        isRecurring: Boolean(picked.isRecurring && canCreateSeries),
+        patientId: picked.patientId ? String(picked.patientId) : '',
+        patientLabel: picked.patientLabel,
+        waitlistId: picked.waitlistId,
+        waitlistExpectedVersion: picked.waitlistExpectedVersion,
         appointmentDate: picked.appointmentDate || moment().format('YYYY-MM-DD'),
         sTime: start,
         eTime: end,
@@ -247,7 +260,7 @@ export default function AppointmentDialog({
     return () => {
       alive = false
     }
-  }, [open, selection, practiceId, notify, reportError])
+  }, [open, selection, practiceId, notify, reportError, canCreateSeries])
 
   useEffect(() => {
     if (!open || !draft.providerId) {
@@ -407,7 +420,37 @@ export default function AppointmentDialog({
     draft.sTime !== draft.initialSTime ||
     draft.eTime !== draft.initialETime
 
+  const joinWaitlist = async () => {
+    if (!canWaitlist || busy || !draft.providerId || !draft.patientId) return
+    setBusy(true)
+    try {
+      await addWaitlistEntry({ patientId: draft.patientId, providerId: draft.providerId,
+        priority: draft.priority || 'normal', preferredWindow: draft.appointmentDate })
+      notify('Patient added to waitlist.', 'success')
+      onSaved?.()
+      onClose?.()
+    } catch (error) {
+      reportError(error, 'Unable to add to the waitlist.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const submit = async () => {
+    if (busy) return
+    if (draft.sendReminder && !draft.reminderChannels?.length) {
+      notify('Select SMS or email for reminders.', 'warning')
+      return
+    }
+    if (draft.seriesParentDate && draft.appointmentDate <= draft.seriesParentDate) {
+      notify('Choose a first visit after the original appointment.', 'warning')
+      return
+    }
+    if (draft.waitlistId && (slotsLoading || !availableSlots.some(slot => slot.startTime === draft.sTime && slot.endTime === draft.eTime))) {
+      notify('Select an available slot to book this waitlist entry.', 'warning')
+      setSlotsOpen(true)
+      return
+    }
     const nextErrors = validateDraft(draft)
     if (!scheduleTouched) {
       delete nextErrors.appointmentDate
@@ -468,25 +511,19 @@ export default function AppointmentDialog({
       const isActiveType = appointmentTypes.some((t) => String(t.value) === String(draft.appointmentTypeId))
       // Per contract: include status in update body when explicitly changed; omit when not changing
       const statusToSend = draft.id && draft.status && draft.status !== draft.initialStatus ? draft.status : undefined
-      const isSyncToSend = draft.id
-  ? (draft.isSync !== draft.initialIsSync ? draft.isSync : undefined)
-  : (draft.isSync === true ? true : undefined)
-      const syncAdminCalendarToSend = draft.id
-  ? (draft.syncAdminCalendar !== draft.initialSyncAdminCalendar ? draft.syncAdminCalendar : undefined)
-  : (draft.syncAdminCalendar === true ? true : undefined)
       const appointmentTypeIdValue = isActiveType ? Number(draft.appointmentTypeId) : undefined
       const expectedVersionValue = draft.id ? (draft.expectedVersion || undefined) : undefined
-      await saveAppointment({
+      const result = await saveAppointment({
         ...draft,
         expectedVersion: expectedVersionValue,
         visitType: draft.visitType || (draft.telehealth ? 'Telehealth' : 'In-Person'),
         reason: draft.reason || '',
         appointmentTypeId: appointmentTypeIdValue,
-        isSync: isSyncToSend,
-        syncAdminCalendar: syncAdminCalendarToSend,
         status: statusToSend
       })
       notify(draft.id ? 'Appointment updated.' : 'Appointment booked.', 'success')
+      const delivery = notificationSummary(result)
+      if (delivery) notify(delivery, /failed|undelivered|bounced/.test(delivery) ? 'warning' : 'info')
       onSaved?.()
       onClose?.()
     } catch (error) {
@@ -509,8 +546,7 @@ export default function AppointmentDialog({
         mode,
         patientId: draft.patientId,
         expectedVersion: draft.expectedVersion || undefined,
-        appointmentDate: draft.appointmentDate,
-        providerId: draft.providerId
+        appointmentDate: draft.initialDate
       })
       const cancelled = Number(result?.cancelled) || 1
       const failed = Number(result?.failed) || 0
@@ -537,12 +573,7 @@ export default function AppointmentDialog({
     if (win) win.opener = null
   }
 
-  const deleteDescription =
-    confirmMode === 'all'
-      ? 'All appointments in this recurring series will be cancelled.'
-      : confirmMode === 'future'
-        ? 'This appointment and every upcoming appointment in the series will be cancelled.'
-        : 'Only this appointment will be cancelled. The slot becomes free immediately.'
+  const deleteDescription = 'Only this appointment will be cancelled.'
 
   return (
     <>
@@ -597,7 +628,7 @@ export default function AppointmentDialog({
                 }}
                 placeholder='Select Provider'
                 hasError={!!errors.providerId}
-                isDisabled={detailLoading || busy}
+                isDisabled={detailLoading || busy || !!draft.waitlistId}
                 getOptionValue={o => String(o?.value ?? '')}
                 getOptionLabel={o => String(o?.label ?? '')}
               />
@@ -677,7 +708,7 @@ export default function AppointmentDialog({
                       : `Type patient ${patientSearchBy.toUpperCase()} to search…`
                 }
                 hasError={!!errors.patientId}
-                isDisabled={!draft.providerId || detailLoading || busy}
+                isDisabled={!draft.providerId || detailLoading || busy || !!draft.waitlistId || isEdit}
                 getOptionValue={o => String(o?.value ?? '')}
                 getOptionLabel={o => String(o?.label ?? '')}
                 filterOption={(option, input) => {
@@ -787,10 +818,8 @@ export default function AppointmentDialog({
                 isDisabled={detailLoading || busy || !isEdit}
                 onChange={opt => {
                   const val = opt?.value || 'scheduled'
-                  update('status', val)
-                  if (val === 'rescheduled' && isEdit) {
-                    setSwapOpen(true)
-                  }
+                  if (val === 'rescheduled' && isEdit) setSwapOpen(true)
+                  else update('status', val)
                 }}
               />
             </div>
@@ -1149,16 +1178,32 @@ export default function AppointmentDialog({
             </div>
           )}
 
-          <Form.Check
-            type='checkbox'
-            id='appt-recurring'
-            checked={draft.isRecurring}
-            onChange={e => update('isRecurring', e.target.checked)}
-            label={<span className='sched-check-label'><Icon icon='repeat' size={15} /> Recurring Schedule</span>}
-            disabled={detailLoading || busy}
-          />
-
-          {draft.isRecurring && (
+          {!isEdit && !draft.waitlistId && !draft.seriesParentDate && canWaitlist && (
+            <div className='d-flex gap-2 align-items-center flex-wrap my-2'>
+              <label htmlFor='wait-priority'>Waitlist priority</label>
+              <select className='form-select form-select-sm w-auto' id='wait-priority' disabled={busy}
+                value={draft.priority || 'normal'} onChange={e => update('priority', e.target.value)}>
+                <option value='high'>High</option><option value='normal'>Normal</option><option value='low'>Low</option>
+              </select>
+              <Button size='sm' variant='outline-primary' disabled={busy || !draft.patientId || !draft.providerId} onClick={joinWaitlist}>Add to waitlist</Button>
+            </div>
+          )}
+          {isEdit && draft.isRecurring && <p>Changes apply to this appointment only.</p>}
+          {isEdit && !draft.isRecurring && canCreateSeries && (
+            <Button size='sm' variant='outline-primary' disabled={detailLoading || busy} onClick={() => {
+              setErrors({})
+              setDraft(prev => ({ ...prev, id: undefined, expectedVersion: undefined, status: 'scheduled',
+                seriesParentDate: prev.initialDate, appointmentDate: '', isRecurring: true,
+                meetingUrl: '', frequency: 'Weekly', rcNumber: '4' }))
+            }}>Schedule recurring follow-ups</Button>
+          )}
+          {draft.seriesParentDate && <p>Original appointment unchanged. Choose the first follow-up after {draft.seriesParentDate}. The count excludes the original visit.</p>}
+          {!isEdit && !draft.waitlistId && !draft.seriesParentDate && canCreateSeries && (
+            <Form.Check type='checkbox' id='appt-recurring' checked={draft.isRecurring}
+              onChange={e => update('isRecurring', e.target.checked)}
+              label='Recurring Schedule' disabled={detailLoading || busy} />
+          )}
+          {!isEdit && draft.isRecurring && (
             <div className='sched-form-grid'>
               <div className='sched-field'>
                 <label className='sched-label' htmlFor='appt-frequency'>Frequency *</label>
@@ -1212,14 +1257,14 @@ export default function AppointmentDialog({
                   onClick={() => setSwapOpen(true)}
                   disabled={busy}
                 >
-                  <Icon icon='swap' size={15} /> <span>Swap</span>
+                  <Icon icon='swap' size={15} /> <span>Move</span>
                 </Button>
                 <Dropdown onSelect={mode => setConfirmMode(mode)}>
                   <Dropdown.Toggle variant='light' size='sm' className='sched-btn sched-btn--danger-outline' disabled={busy}>
                     <Icon icon='trash' size={15} /> <span>Delete</span>
                   </Dropdown.Toggle>
                   <Dropdown.Menu>
-                    {DELETE_MODES.map(mode => (
+                    {DELETE_MODES.filter(mode => mode.value === 'single').map(mode => (
                       <Dropdown.Item key={mode.value} eventKey={mode.value}>
                         <Icon icon={mode.icon} size={14} /> {mode.label}
                       </Dropdown.Item>
@@ -1278,16 +1323,10 @@ export default function AppointmentDialog({
       <AppointmentSwapDialog
         open={swapOpen}
         onClose={() => setSwapOpen(false)}
-        appointment={{
-          id: draft.id,
-          providerId: draft.providerId,
-          appointmentDate: draft.appointmentDate,
-          sTime: draft.sTime,
-          eTime: draft.eTime
-        }}
+        appointment={draft}
         providers={providers}
         notify={notify}
-        onSaved={onSaved}
+        onSaved={() => { onSaved?.(); onClose?.() }}
         onSessionExpired={onSessionExpired}
       />
     </>

@@ -133,6 +133,7 @@ export default function Scheduler({
     if (!shouldShowMessage(text)) return
     if (severity === 'error') notify.error(text)
     else if (severity === 'warn' || severity === 'warning') notify.warning(text)
+    else if (severity === 'success') notify.success(text)
     else notify.info(text)
   }, [])
 
@@ -332,13 +333,6 @@ export default function Scheduler({
         }
       }
 
-      // Debug: log match result (one line)
-      console.log('[Scheduler] Auto-select attempt:', {
-        loggedInProviderId,
-        options: providerOptions.map(p => ({ value: p.value, label: p.label })),
-        matched: match ? { value: match.value, label: match.label } : null,
-      })
-
       if (match) {
         setSelectedProviderIds([String(match.value)])
       }
@@ -426,7 +420,8 @@ export default function Scheduler({
     let rows = appointmentQuery.appointments || []
     if (selectedProviderIds.length >= 2) {
       const wanted = new Set(selectedProviderIds)
-      rows = rows.filter(a => wanted.has(String(a.providerId)))
+      rows = rows.filter(a => [a.providerId, a.originalProviderId, a.coveringProviderId]
+        .some(id => id != null && wanted.has(String(id))))
     }
     if (selectedTypeIds.length > 0) {
       const wantedTypes = new Set(selectedTypeIds)
@@ -438,7 +433,7 @@ export default function Scheduler({
         (a.visitType && wantedLabels.has(String(a.visitType).toLowerCase()))
       ))
     }
-    return rows
+    return [...new Map(rows.map(row => [row.id, row])).values()]
   }, [appointmentQuery.error, appointmentQuery.appointments, selectedProviderIds, selectedTypeIds, appointmentTypes])
 
   const statusCounts = useMemo(() => {
@@ -554,6 +549,7 @@ export default function Scheduler({
         statusLabel: STATUS_OPTIONS.find(o => o.value === a.status)?.label || '',
         patientDisplayName: a.patientDisplayName,
         providerDisplayName: a.providerDisplayName,
+        coverage: [a.coverageStatus, [a.originalProviderName, a.coveringProviderName].filter(Boolean).join(' → ')].filter(Boolean).join(' · '),
         telehealth: a.telehealth,
         palette: CALENDAR_PALETTE[Math.abs(Number(a.id) || 0) % CALENDAR_PALETTE.length],
         timeRange: formatTimeRange(a.start, a.end)
@@ -665,6 +661,7 @@ export default function Scheduler({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0, flexWrap: 'wrap' }}>
+            {p.coverage && <small>{p.coverage}</small>}
             {p.telehealth && <Icon icon='video' size={10} />}
             <span style={{ fontWeight: 700, fontSize: 11, color: palette.dark, lineHeight: 1.15, overflowWrap: 'break-word', whiteSpace: 'pre-wrap' }}>
               {p.patientDisplayName}
@@ -703,6 +700,7 @@ export default function Scheduler({
         </span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 9, fontWeight: 700, flexWrap: 'wrap', opacity: 0.9 }}>
           {p.timeRange && <span style={{ whiteSpace: 'pre-wrap' }}>{p.timeRange}</span>}
+          {p.coverage && <span>{p.coverage}</span>}
           {p.providerDisplayName && <span style={{ whiteSpace: 'pre-wrap' }}>• {p.providerDisplayName}</span>}
           {!isGoogle && statusText && (
             <span style={{ padding: '0px 4px', borderRadius: 4, background: 'rgba(255,255,255,0.7)', border: `1px solid ${palette.main}` }}>
@@ -880,8 +878,9 @@ export default function Scheduler({
     setCalendarTitle(calendar?.view?.title || '')
   }
 
-  const openCreate = () => {
+  const openCreate = (defaults = {}) => {
     if (!hasRightFlag('scheduler_calendar_add', false)) return
+    setActivePage('calendar')
     const start = moment().add(15, 'minutes').startOf('minute')
     const end = start.clone().add(SCHEDULER_SETTINGS.defaultAppointmentMinutes, 'minutes')
     const date = start.format('YYYY-MM-DD')
@@ -891,7 +890,8 @@ export default function Scheduler({
         appointmentDate: date,
         sTime: start.format('HH:mm'),
         eTime: end.format('YYYY-MM-DD') === date ? end.format('HH:mm') : '23:45',
-        providerId: effectiveTabProviderId > 0 ? String(selectedProvider.value) : ''
+        providerId: effectiveTabProviderId > 0 ? String(effectiveTabProviderId) : '',
+        ...defaults
       }
     })
   }
@@ -1327,7 +1327,7 @@ export default function Scheduler({
                           type='button'
                           title='Add Appointment'
                           aria-label='Add Appointment'
-                          onClick={openCreate}
+                          onClick={() => openCreate()}
                           style={{
                             width: 24,
                             height: 24,
@@ -1349,7 +1349,7 @@ export default function Scheduler({
                         type='button'
                         title='Refresh Calendar'
                         aria-label='Refresh Calendar'
-                        onClick={() => { setRefreshKey(k => k + 1); notify.success('Calendar refreshed.') }}
+                        onClick={() => { setRefreshKey(k => k + 1); refresh() }}
                         style={{
                           width: 24,
                           height: 24,
@@ -1439,7 +1439,7 @@ export default function Scheduler({
 
             if (cardKey === 'quickJump') {
               return (
-                <div {...wrapProps}>
+                <div key={cardKey} {...wrapProps}>
                   <div className='sched-side-card__head sched-side-card__head--clickable' onClick={() => toggleSideCard('quickJump')}>
                     <span><span className='sched-drag-handle'>⋮⋮</span> Quick Jump</span>
                     <span className='d-flex align-items-center gap-2'>
@@ -1475,7 +1475,7 @@ export default function Scheduler({
                 return !q || String(p.label || '').toLowerCase().includes(q)
               })
               return (
-                <div {...wrapProps}>
+                <div key={cardKey} {...wrapProps}>
                   <div
                     className='sched-side-card__head sched-side-card__head--clickable'
                     onClick={() => { if (!providersLockedOpen) toggleSideCard('providers') }}
@@ -1608,7 +1608,7 @@ export default function Scheduler({
 
             if (cardKey === 'appointmentTypes') {
               return (
-                <div {...wrapProps}>
+                <div key={cardKey} {...wrapProps}>
                   <div className='sched-side-card__head sched-side-card__head--clickable' onClick={() => toggleSideCard('appointmentTypes')}>
                     <span><span className='sched-drag-handle'>⋮⋮</span> Appointment Types</span>
                     <span className='d-flex align-items-center gap-2'>
@@ -1689,7 +1689,7 @@ export default function Scheduler({
 
             if (cardKey === 'summary') {
               return (
-                <div {...wrapProps}>
+                <div key={cardKey} {...wrapProps}>
                   <div className='sched-side-card__head sched-side-card__head--clickable' onClick={() => toggleSideCard('summary')}>
                     <span><span className='sched-drag-handle'>⋮⋮</span> Summary (this view)</span>
                     <span>{isOpen ? '▾' : '▸'}</span>
@@ -1768,7 +1768,7 @@ export default function Scheduler({
 
             if (cardKey === 'waitlist' && canWaitlist) {
               return (
-                <div {...wrapProps}>
+                <div key={cardKey} {...wrapProps}>
                   <div className='sched-side-card__head sched-side-card__head--clickable' onClick={() => toggleSideCard('waitlist')}>
                     <span><span className='sched-drag-handle'>⋮⋮</span> Waitlist</span>
                     <span className='d-flex align-items-center gap-2'>
@@ -1808,7 +1808,7 @@ export default function Scheduler({
 
             if (cardKey === 'resources' && canBlocks) {
               return (
-                <div {...wrapProps}>
+                <div key={cardKey} {...wrapProps}>
                   <div className='sched-side-card__head sched-side-card__head--clickable' onClick={() => toggleSideCard('resources')}>
                     <span><span className='sched-drag-handle'>⋮⋮</span> Blocked Times</span>
                     <span>{isOpen ? '▾' : '▸'}</span>
@@ -1835,7 +1835,7 @@ export default function Scheduler({
             if (cardKey === 'smart') {
               if (!canWaitlist) return null
               return (
-                <div {...wrapProps}>
+                <div key={cardKey} {...wrapProps}>
                   <div className='sched-side-card__head sched-side-card__head--clickable' onClick={() => toggleSideCard('smart')}>
                     <span><span className='sched-drag-handle'>⋮⋮</span> Quick Actions</span>
                     <span>{isOpen ? '▾' : '▸'}</span>
@@ -1867,7 +1867,7 @@ export default function Scheduler({
               canDelete={hasRightFlag('scheduler_types_delete', false)}
               showFhir={hasRightFlag('fhir_view', false)}
               showCareTeam={hasRightFlag('careTeam_view', false)}
-              onNotify={(msg) => notify(msg, 'success')}
+              onNotify={(msg) => showMessage(msg, 'success')}
               onError={reportError}
             />
           )}
@@ -1875,21 +1875,22 @@ export default function Scheduler({
             <WaitlistTab
               providers={providerOptions}
               selectedProviderId={effectiveProviderIdForTabs}
+              onBook={hasRightFlag('scheduler_calendar_add', false) ? entry => openCreate({
+                patientId: entry.patientId, patientLabel: entry.patient, providerId: entry.providerId,
+                waitlistId: entry.id, waitlistExpectedVersion: entry.version
+              }) : null}
               onChanged={waitlistData.reload}
               canAdd={hasRightFlag('scheduler_waitlist_add', false)}
               canEdit={hasRightFlag('scheduler_waitlist_edit', false)}
               canDelete={hasRightFlag('scheduler_waitlist_delete', false)}
-              onNotify={(msg) => notify(msg, 'success')}
+              onNotify={(msg) => showMessage(msg, 'success')}
               onError={reportError}
             />
           )}
           {activePage === 'recurring' && hasRightFlag('scheduler_recurring_view', false) && (
             <RecurringGroupTab
-              canAdd={hasRightFlag('scheduler_recurring_add', false)}
-              canEdit={hasRightFlag('scheduler_recurring_edit', false)}
-              canDelete={hasRightFlag('scheduler_recurring_delete', false)}
-              onNotify={(msg) => notify(msg, 'success')}
-              onError={reportError}
+              onCreate={hasRightFlag('scheduler_recurring_add', false) && hasRightFlag('scheduler_calendar_add', false)
+                ? () => openCreate({ isRecurring: true }) : null}
             />
           )}
           {activePage === 'reminders' && hasRightFlag('scheduler_reminders_view', false) && (
@@ -1898,7 +1899,7 @@ export default function Scheduler({
               canAdd={hasRightFlag('scheduler_reminders_add', false)}
               canEdit={hasRightFlag('scheduler_reminders_edit', false)}
               canDelete={hasRightFlag('scheduler_reminders_delete', false)}
-              onNotify={(msg) => notify(msg, 'success')}
+              onNotify={(msg) => showMessage(msg, 'success')}
               onError={reportError}
             />
           )}
@@ -1908,7 +1909,7 @@ export default function Scheduler({
               canAdd={hasRightFlag('scheduler_online_booking_add', false)}
               canEdit={hasRightFlag('scheduler_online_booking_edit', false)}
               canDelete={hasRightFlag('scheduler_online_booking_delete', false)}
-              onNotify={(msg) => notify(msg, 'success')}
+              onNotify={(msg) => showMessage(msg, 'success')}
               onError={reportError}
             />
           )}
@@ -1917,7 +1918,7 @@ export default function Scheduler({
               canAdd={hasRightFlag('scheduler_telehealth_add', false)}
               canEdit={hasRightFlag('scheduler_telehealth_edit', false)}
               canDelete={hasRightFlag('scheduler_telehealth_delete', false)}
-              onNotify={(msg) => notify(msg, 'success')}
+              onNotify={(msg) => showMessage(msg, 'success')}
               onError={reportError}
             />
           )}
@@ -2182,9 +2183,11 @@ export default function Scheduler({
         <AppointmentDialog
           open
           onClose={() => { setDialog(null); refresh(); }}
+          canWaitlist={canWaitlist && hasRightFlag('scheduler_waitlist_add', false)}
+          canCreateSeries={hasRightFlag('scheduler_recurring_add', false) && hasRightFlag('scheduler_calendar_add', false)}
           selection={dialog}
           practiceId={selectedPractice?.value || effectivePracticeId}
-          onSaved={refresh}
+          onSaved={() => { if (canWaitlist) waitlistData.reload() }}
           notify={showMessage}
           onSessionExpired={onSessionExpired}
         />

@@ -196,9 +196,7 @@ function readAccessToken() {
       const token = authStorage.getAccessToken()
       if (typeof token === 'string' && token) return token
     }
-  } catch {
-
-  }
+  } catch { /* Optional runtime hook unavailable. */ }
   return ''
 }
 
@@ -446,9 +444,7 @@ async function request(path, opts = {}) {
       csrfMustRefresh = true
       try {
         runtime.invalidateCsrf?.()
-      } catch {
-
-      }
+      } catch { /* Optional runtime hook unavailable. */ }
       const retryToken = await resolveCsrf(signal)
 
       if (retryToken) {
@@ -473,9 +469,7 @@ async function request(path, opts = {}) {
     reportSessionExpired()
     try {
       runtime.onUnauthorized?.(error)
-    } catch {
-
-    }
+    } catch { /* Optional runtime hook unavailable. */ }
     throw error
   }
 
@@ -682,6 +676,9 @@ export async function saveAppointment(draft) {
       appointmentTypeId: draft.appointmentTypeId || null,
       frequency: String(draft.frequency || 'weekly').toLowerCase(),
       sessions: Number(draft.rcNumber),
+      syncAdminCalendar: draft.syncAdminCalendar,
+      sendReminder: draft.sendReminder,
+      reminderChannels: draft.reminderChannels,
       isSync: draft.isSync === true
     })
   }
@@ -710,43 +707,17 @@ const cancelAppointmentById = (patientIdValue, appointmentIdValue, expectedVersi
   })
 }
 
-/* Ek hi series ke baqi appointments (same patient + same start time) — calendar se. */
-const findSeriesAppointments = async ({ providerId: providerIdValue, fromDate, toDate, patientId: patientIdValue, startTime, excludeId }) => {
-  const pid = positiveInt(providerIdValue)
-  if (!pid) return []
-  const qs = new URLSearchParams()
-  qs.set('fromDate', fromDate)
-  qs.set('toDate', toDate)
-  qs.set('providerId', String(pid))
-  const data = await request(`${ENDPOINTS.search}?${qs.toString()}`, {
-    method: 'GET',
-    context: 'Loading recurring appointments'
-  })
-  const skipStatus = ['cancelled', 'canceled', 'no-show', 'noshow', 'no_show']
-  return normalizeAppointments(data, APPROVED_MEETING_HOSTS).filter((row) => {
-    if (String(row.id) === String(excludeId)) return false
-    if (String(row.patientId) !== String(patientIdValue)) return false
-    if (startTime && row.start.slice(11, 16) !== startTime) return false
-    return !skipStatus.includes(String(row.status || '').toLowerCase())
-  })
-}
-
-/**
- * Appointment "delete" = backend cancel (soft delete).
- * mode: 'single' | 'future' | 'all' — future/all par series ke baqi appointments bhi cancel hote hain.
- * patientId / expectedVersion na mile to appointment detail se liye jate hain.
- */
+// Never infer series membership from a shared patient and start time.
 export async function deleteAppointment({
   id,
   mode = 'single',
   patientId = null,
   expectedVersion = '',
-  appointmentDate = '',
-  providerId: providerIdValue = null
+  appointmentDate = ''
 } = {}) {
   assertUsableMode()
   const appointmentId = positiveInt(id)
-  const scope = ['single', 'future', 'all'].includes(mode) ? mode : 'single'
+  if (mode !== 'single') throw new Error('Series cancellation requires server support.')
   if (!appointmentId) throw new Error('Invalid appointment.')
   if (syntheticMode()) {
     await delay(160)
@@ -756,56 +727,16 @@ export async function deleteAppointment({
 
   let pid = positiveInt(patientId)
   let version = String(expectedVersion || '').trim()
-  let date = isoDate(appointmentDate)
-  let provider = positiveInt(providerIdValue)
-
-  /* Cancel endpoint ko patientId + version chahiye — detail se poora kar lete hain. */
-  let detail = null
-  if (!pid || !version || !date || !provider) {
-    detail = await getAppointment(String(appointmentId), date || undefined)
+  if (!pid || !version) {
+    const detail = await getAppointment(String(appointmentId), isoDate(appointmentDate) || undefined)
     if (!detail) throw new Error('This appointment could not be found. Please refresh the calendar and try again.')
     pid = pid || positiveInt(detail.patientId)
     version = version || detail.version
-    date = date || detail.appointmentDate
-    provider = provider || positiveInt(detail.providerId)
   }
   if (!pid) throw new Error('The patient for this appointment could not be loaded. Please refresh and try again.')
 
   await cancelAppointmentById(pid, appointmentId, version)
-  const result = { cancelled: 1, failed: 0 }
-  if (scope === 'single') return result
-
-  /* Series ke baqi appointments (agla ~90 din; calendar API ki max range). */
-  if (!detail) detail = await getAppointment(String(appointmentId), date || undefined).catch(() => null)
-  const startTime = String(detail?.sTime || '').slice(0, 5)
-  const from = date || new Date().toISOString().slice(0, 10)
-  const toDate = new Date(`${from}T00:00:00`)
-  toDate.setDate(toDate.getDate() + 90)
-  const to = toDate.toISOString().slice(0, 10)
-
-  let siblings = []
-  try {
-    siblings = await findSeriesAppointments({
-      providerId: provider,
-      fromDate: from,
-      toDate: to,
-      patientId: pid,
-      startTime,
-      excludeId: appointmentId
-    })
-  } catch {
-    siblings = []
-  }
-
-  for (const row of siblings) {
-    try {
-      await cancelAppointmentById(pid, row.id, row.version)
-      result.cancelled += 1
-    } catch {
-      result.failed += 1
-    }
-  }
-  return result
+  return { cancelled: 1, failed: 0 }
 }
 
 export async function swapAppointment(draft) {
@@ -1160,9 +1091,7 @@ export const addWaitlistEntry = (payload = {}) => {
   return request('/Scheduler/waitlist', { body, context: 'Adding waitlist entry' })
 }
 
-/** POST /Scheduler/waitlist/{id}/withdraw — SchedulerWaitlistWithdrawRequest.
- *  "Offer"/"Accept" ka alag endpoint swagger mein NAHI hai — dono withdraw par map
- *  karte hain (backend ko slot offer/accept ka koi endpoint chahiye: MD §17). */
+/** Withdraw only; this endpoint does not confirm a booking. */
 export const withdrawWaitlist = (id, expectedVersion = '') => {
   const body = { idempotencyKey: newIdempotencyKey('waitlist-withdraw') }
   if (expectedVersion) body.expectedVersion = expectedVersion
@@ -1198,7 +1127,12 @@ export const createRecurringAppointments = (payload = {}) => {
     visitType: String(payload.visitType || payload.kind || '').trim().slice(0, 200),
     reason: String(payload.reason || payload.title || '').trim().slice(0, 1000),
     idempotencyKey: newIdempotencyKey('recurring'),
+    isSync: payload.isSync === true,
     syncAdminCalendar: payload.syncAdminCalendar === true
+  }
+  if (typeof payload.sendReminder === 'boolean') {
+    body.sendReminder = payload.sendReminder
+    if (payload.sendReminder) body.reminderChannels = payload.reminderChannels
   }
   const typeId = positiveInt(payload.appointmentTypeId)
   if (typeId) body.appointmentTypeId = typeId
@@ -1610,10 +1544,6 @@ export const saveBlockTime = payload => {
   if (!id) throw new Error('Provider ID is required.')
   return createProviderTimeOff(id, payload)
 }
-export const offerWaitlistSlot = (entry, payload = {}) =>
-  withdrawWaitlist(entry?.id, entry?.version ?? payload.expectedVersion)
-export const acceptWaitlistSlot = (entry, payload = {}) =>
-  withdrawWaitlist(entry?.id, entry?.version ?? payload.expectedVersion)
 /* Recurring form ka data (`title`, `kind`, `capacity`) DTO mein nahi hai — is liye
    POST /Scheduler/recurring-appointments par wohi bhejte hain jo UI se milta hai;
    jo DTO mein nahi, wo backend reject karta hai ya ignore karta hai (MD §9). */
@@ -1722,8 +1652,6 @@ export const schedulerApi = {
   deleteAppointmentType,
   addWaitlistEntry,
   withdrawWaitlist,
-  offerWaitlistSlot,
-  acceptWaitlistSlot,
   createRecurringAppointments,
   createRecurringSeries,
   createProviderTimeOff,
