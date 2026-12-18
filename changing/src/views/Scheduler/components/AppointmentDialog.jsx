@@ -39,6 +39,8 @@ import {
   workflowSchedulerAppointment
 } from '../schedulerApi'
 
+const waitPriorities = ['High', 'Normal', 'Low'].map(label => ({ label, value: label.toLowerCase() }))
+
 function highlightMatch(text, query) {
   const str = String(text || '')
   const q = String(query || '').trim()
@@ -1179,13 +1181,20 @@ export default function AppointmentDialog({
           )}
 
           {!isEdit && !draft.waitlistId && !draft.seriesParentDate && canWaitlist && (
-            <div className='d-flex gap-2 align-items-center flex-wrap my-2'>
-              <label htmlFor='wait-priority'>Waitlist priority</label>
-              <select className='form-select form-select-sm w-auto' id='wait-priority' disabled={busy}
-                value={draft.priority || 'normal'} onChange={e => update('priority', e.target.value)}>
-                <option value='high'>High</option><option value='normal'>Normal</option><option value='low'>Low</option>
-              </select>
-              <Button size='sm' variant='outline-primary' disabled={busy || !draft.patientId || !draft.providerId} onClick={joinWaitlist}>Add to waitlist</Button>
+            <div className='d-flex flex-wrap align-items-center gap-2 my-3 p-2 rounded-3'
+              style={{ border: '1px solid var(--sch-border, #e5ded4)', background: 'var(--sch-tertiary, #faf8f5)' }}>
+              <label className='sched-label mb-0 me-1' htmlFor='wait-priority'>Waitlist priority</label>
+              <div style={{ minWidth: 128, flex: '1 0 128px', maxWidth: 190 }}>
+                <ReactSelect inputId='wait-priority' styles={selectStyles} options={waitPriorities}
+                  isSearchable={false} isDisabled={busy} menuPlacement='auto'
+                  menuPortalTarget={typeof document !== 'undefined' ? document.body : null}
+                  value={waitPriorities.find(option => option.value === (draft.priority || 'normal'))}
+                  onChange={option => update('priority', option.value)} />
+              </div>
+              <Button type='button' size='sm' className='sched-btn sched-btn--primary ms-auto'
+                disabled={busy || !draft.patientId || !draft.providerId} onClick={joinWaitlist}>
+                Add to waitlist
+              </Button>
             </div>
           )}
           {isEdit && draft.isRecurring && <p>Changes apply to this appointment only.</p>}
